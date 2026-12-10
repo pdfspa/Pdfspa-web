@@ -1,0 +1,7 @@
+{
+  "name": "pdfspa-web",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./"
+  }
+}
