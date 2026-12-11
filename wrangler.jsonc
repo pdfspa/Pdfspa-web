@@ -2,7 +2,8 @@
   "name": "pdfspa-web",
   "compatibility_date": "2026-12-11",
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    "html_handling": "auto-trailing-slash"
   }
 }
 
