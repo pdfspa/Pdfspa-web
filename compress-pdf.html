@@ -82,7 +82,7 @@
   </main>
   <footer>&copy; 2026 pdfspa.com &bull; 100% Client-Side Privacy</footer>
   <script>
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cloudflare.com';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https:' + '/' + '/https://cloudflare.com';
     let chosenFile = null, scale = 1.2, quality = 0.6;
     document.querySelectorAll('.preset-btn').forEach(btn => {
       btn.addEventListener('click', () => {
