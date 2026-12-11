@@ -81,3 +81,65 @@
     </div>
   </main>
   <footer>&copy; 2026 pdfspa.com &bull; 100% Client-Side Privacy</footer>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cloudflare.com';
+    let chosenFile = null, scale = 1.2, quality = 0.6;
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        scale = parseFloat(btn.dataset.scale);
+        quality = parseFloat(btn.dataset.quality);
+      });
+    });
+    document.getElementById('pdfInput').addEventListener('change', (e) => {
+      chosenFile = e.target.files[0];
+      if (!chosenFile) return;
+      document.getElementById('selectedName').textContent = `${chosenFile.name} (${(chosenFile.size / 1024 / 1024).toFixed(2)} MB)`;
+      document.getElementById('controls').style.display = 'block';
+      document.getElementById('resultBox').style.display = 'none';
+    });
+    document.getElementById('compressBtn').addEventListener('click', async () => {
+      if (!chosenFile) return;
+      const btn = document.getElementById('compressBtn');
+      const status = document.getElementById('statusMsg');
+      const resultBox = document.getElementById('resultBox');
+      try {
+        btn.disabled = true;
+        status.textContent = 'Compressing pages locally in your browser...';
+        const arrayBuffer = await chosenFile.arrayBuffer();
+        const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const outPdf = await PDFLib.PDFDocument.create();
+        for (let i = 1; i <= pdfDoc.numPages; i++) {
+          status.textContent = `Optimizing page ${i} of ${pdfDoc.numPages}...`;
+          const page = await pdfDoc.getPage(i);
+          const viewport = page.getViewport({ scale });
+          const canvas = document.createElement('canvas');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+          const imgData = canvas.toDataURL('image/jpeg', quality);
+          const jpgImage = await outPdf.embedJpg(imgData);
+          const pdfPage = outPdf.addPage([viewport.width, viewport.height]);
+          pdfPage.drawImage(jpgImage, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+        }
+        const outBytes = await outPdf.save();
+        const oldMB = (chosenFile.size / 1024 / 1024).toFixed(2);
+        const newMB = (outBytes.byteLength / 1024 / 1024).toFixed(2);
+        const blob = new Blob([outBytes], { type: 'application/pdf' });
+        const link = document.createElement('a');
+        link.href = window['URL'].createObjectURL(blob);
+        link.download = 'compressed-' + chosenFile.name;
+        link.click();
+        status.textContent = '';
+        resultBox.innerHTML = `Reduced from <strong>${oldMB} MB</strong> to <strong>${newMB} MB</strong>` + (parseFloat(newMB) < 2.0 ? ' &mdash; Ready for UAE Visa / ICP / GDRFA (&lt;2MB)!' : ' &mdash; Try "Max Compression" if you need it even smaller.');
+        resultBox.style.display = 'block';
+        btn.disabled = false;
+      } catch (err) {
+        status.textContent = 'Could not compress this PDF. Make sure it is not password-protected.';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
