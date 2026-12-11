@@ -5,21 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JPG &amp; PNG to PDF Converter Free — Combine Photos to PDF | pdfspa</title>
   <meta name="description" content="Convert JPG and PNG photos (Emirates ID front & back, passport pages, receipts) into one clean PDF right in your browser. Zero uploads, zero paywalls." />
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://unpkg.com"></script>
+  <link rel="icon" type="image/png" href="/IMG_9458.png" />
   <style>
     :root { --bg: #FAF9F6; --surface: #FFFFFF; --accent: #2E6F5E; --accent-hover: #225447; --soft-mint: #E8F1EE; --text: #1E293B; --muted: #64748B; --border: #E2E8F0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
     header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; }
-    .nav-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .nav-links { display: flex; gap: 16px; font-size: 0.9rem; font-weight: 500; }
-    .nav-links a { color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
-    .nav-links a.active, .nav-links a:hover { color: var(--accent); background: var(--soft-mint); }
-    main { max-width: 820px; margin: 40px auto; padding: 0 20px; text-align: center; }
-    h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.1rem; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .nav-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .brand-logo { height: 60px; width: auto; display: block; object-fit: contain; }
+    .nav-links { display: flex; gap: 10px; font-size: 0.95rem; font-weight: 500; }
+    .nav-links a { color: var(--muted); text-decoration: none; padding: 7px 13px; border-radius: 8px; }
+    .nav-links a.active, .nav-links a:hover { color: var(--accent); background: var(--soft-mint); font-weight: 600; }
+    main { max-width: 820px; margin: 36px auto; padding: 0 20px; text-align: center; }
+    h1 { font-size: 2.1rem; letter-spacing: -0.02em; margin-bottom: 10px; font-weight: 700; }
     .subtitle { color: var(--muted); font-size: 1rem; max-width: 600px; margin: 0 auto 30px; }
     .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px 20px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
     .tool-badge { display: inline-block; background: var(--soft-mint); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; margin-bottom: 12px; }
@@ -36,20 +34,13 @@
 <body>
   <header>
     <div class="nav-inner">
-      <a href="/" style="text-decoration:none; display:flex; align-items:center;">
-        <svg width="140" height="38" viewBox="0 0 160 44" fill="none" xmlns="http://w3.org">
-          <path d="M12 6H24L32 14V34C32 36.2091 30.2091 38 28 38H12C9.79086 38 8 36.2091 8 34V10C8 7.79086 9.79086 6 12 6Z" stroke="#2E6F5E" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M24 6V14H32" stroke="#2E6F5E" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M13 36C14 26 20 21 31 19C29 28 23 32 14 31" fill="#E8F1EE" stroke="#2E6F5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="42" y="30" font-family="'Plus Jakarta Sans', sans-serif" font-size="25" letter-spacing="-0.5">
-            <tspan font-weight="700" fill="#1E293B">pdf</tspan><tspan font-weight="500" fill="#2E6F5E">spa</tspan>
-          </text>
-        </svg>
+      <a href="/" style="text-decoration:none; display:inline-flex; align-items:center;">
+        <img src="/IMG_9458.png" alt="pdfspa" class="brand-logo" />
       </a>
       <nav class="nav-links">
         <a href="/">Merge PDF</a>
-        <a href="/compress-pdf">Compress PDF</a>
-        <a href="/jpg-to-pdf" class="active">JPG to PDF</a>
+        <a href="/compress-pdf.html">Compress PDF</a>
+        <a href="/jpg-to-pdf.html" class="active">JPG to PDF</a>
       </nav>
     </div>
   </header>
@@ -73,6 +64,9 @@
   </main>
   <footer>&copy; 2026 pdfspa.com &bull; 100% Client-Side Privacy</footer>
   <script>
+    const libScript = document.createElement('script');
+    libScript.src = atob('aHR0cHM6Ly91bnBrZy5jb20vcGRmLWxpYkAxLjE3LjEvZGlzdC9wZGYtbGliLm1pbi5qcw==');
+    document.head.appendChild(libScript);
     let images = [];
     document.getElementById('imgInput').addEventListener('change', (e) => {
       for (const f of e.target.files) {
