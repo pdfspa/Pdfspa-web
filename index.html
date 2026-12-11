@@ -94,3 +94,79 @@
     </div>
   </main>
   <footer>&copy; 2026 pdfspa.com &bull; 100% Local &amp; Private</footer>
+    <script>
+    const params = new URLSearchParams(window.location.search);
+    const ref = (params.get('ref') || '').toLowerCase();
+    const banner = document.getElementById('vipBanner');
+    if (ref === 'uaecentre' || ref === 'uaecenter') {
+      banner.textContent = 'Welcome UAE Centre reader! Enjoy unlimited, ad-free PDF tools.';
+      banner.style.display = 'block';
+    } else if (ref === 'gulfmalayali') {
+      banner.textContent = 'Welcome GulfMalayali reader! Enjoy unlimited, ad-free PDF tools.';
+      banner.style.display = 'block';
+    }
+    const fileInput = document.getElementById('fileInput');
+    const dropzone = document.getElementById('dropzone');
+    const fileList = document.getElementById('fileList');
+    const actionArea = document.getElementById('actionArea');
+    const mergeBtn = document.getElementById('mergeBtn');
+    const statusText = document.getElementById('statusText');
+    let selectedFiles = [];
+    function handleFiles(files) {
+      for (const file of files) {
+        if (file.type === 'application/pdf') { selectedFiles.push(file); }
+      }
+      renderFileList();
+    }
+    function renderFileList() {
+      fileList.innerHTML = '';
+      selectedFiles.forEach((file, idx) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${idx + 1}. ${file.name}</span><span style="color:#64748B;">${(file.size / 1024 / 1024).toFixed(2)} MB</span>`;
+        fileList.appendChild(li);
+      });
+      if (selectedFiles.length === 1) {
+        statusText.textContent = 'Add at least 1 more PDF to merge.';
+        actionArea.style.display = 'block';
+        mergeBtn.disabled = true;
+      } else if (selectedFiles.length >= 2) {
+        statusText.textContent = '';
+        actionArea.style.display = 'block';
+        mergeBtn.disabled = false;
+      } else {
+        actionArea.style.display = 'none';
+      }
+    }
+    fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); handleFiles(e.dataTransfer.files); });
+    mergeBtn.addEventListener('click', async () => {
+      try {
+        mergeBtn.disabled = true;
+        statusText.textContent = 'Merging locally in your browser...';
+        const { PDFDocument } = PDFLib;
+        const mergedPdf = await PDFDocument.create();
+        for (const file of selectedFiles) {
+          const bytes = await file.arrayBuffer();
+          const pdf = await PDFDocument.load(bytes);
+          const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+          copiedPages.forEach((page) => mergedPdf.addPage(page));
+        }
+        const mergedBytes = await mergedPdf.save();
+        const blob = new Blob([mergedBytes], { type: 'application/pdf' });
+        const link = document.createElement('a');
+        link.href = window['URL'].createObjectURL(blob);
+        link.download = 'merged-pdfspa.pdf';
+        link.click();
+        statusText.textContent = 'Done! Your merged PDF has downloaded.';
+        mergeBtn.disabled = false;
+      } catch (err) {
+        statusText.textContent = 'Error reading one of the PDFs. Make sure it is not password-protected.';
+        mergeBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
+
