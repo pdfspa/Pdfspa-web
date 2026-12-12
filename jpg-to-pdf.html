@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JPG &amp; PNG to PDF Converter Free — Combine Photos to PDF | pdfspa</title>
   <meta name="description" content="Convert JPG and PNG photos (Emirates ID front & back, passport pages, receipts) into one clean PDF right in your browser. Zero uploads, zero paywalls." />
+  <meta property="og:image" content="https://pdfspa.com" />
   <link rel="icon" type="image/png" href="/IMG_9458.png" />
   <style>
     :root { --bg: #FAF9F6; --surface: #FFFFFF; --accent: #2E6F5E; --accent-hover: #225447; --soft-mint: #E8F1EE; --text: #1E293B; --muted: #64748B; --border: #E2E8F0; }
@@ -12,14 +13,12 @@
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
     header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; }
     .nav-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
-    .brand-logo { height: 60px; width: auto; display: block; object-fit: contain; }
     .nav-links { display: flex; gap: 10px; font-size: 0.95rem; font-weight: 500; }
     .nav-links a { color: var(--muted); text-decoration: none; padding: 7px 13px; border-radius: 8px; }
     .nav-links a.active, .nav-links a:hover { color: var(--accent); background: var(--soft-mint); font-weight: 600; }
-    main { max-width: 820px; margin: 36px auto; padding: 0 20px; text-align: center; }
-    h1 { font-size: 2.1rem; letter-spacing: -0.02em; margin-bottom: 10px; font-weight: 700; }
-    .subtitle { color: var(--muted); font-size: 1rem; max-width: 600px; margin: 0 auto 30px; }
-    .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px 20px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
+    main { max-width: 820px; margin: 24px auto; padding: 0 20px; text-align: center; }
+    .hero-banner { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 24px; display: block; box-shadow: 0 4px 16px rgba(30, 41, 59, 0.04); }
+    .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px 24px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
     .tool-badge { display: inline-block; background: var(--soft-mint); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; margin-bottom: 12px; }
     .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 36px 20px; margin-top: 16px; cursor: pointer; background: var(--bg); transition: 0.2s; }
     .dropzone:hover { border-color: var(--accent); background: var(--soft-mint); }
@@ -35,7 +34,9 @@
   <header>
     <div class="nav-inner">
       <a href="/" style="text-decoration:none; display:inline-flex; align-items:center;">
-        <img src="/IMG_9458.png" alt="pdfspa" class="brand-logo" />
+        <span style="font-size:2.2rem; letter-spacing:-0.03em; line-height:1;">
+          <strong style="font-weight:800; color:#1E293B;">pdf</strong><span style="font-weight:700; color:#2E6F5E;">spa</span>
+        </span>
       </a>
       <nav class="nav-links">
         <a href="/">Merge PDF</a>
@@ -45,10 +46,11 @@
     </div>
   </header>
   <main>
-    <h1>Convert JPG &amp; PNG to PDF</h1>
-    <p class="subtitle">Turn phone photos of your Emirates ID, passport, or receipts into one clean PDF document—100% locally in your browser.</p>
+    <img src="/pdfspa-banner.png" alt="pdfspa — A stress-free spa for your PDFs" class="hero-banner" />
     <div class="tool-card">
       <span class="tool-badge">FREE TOOL &bull; JPG &amp; PNG TO PDF</span>
+      <h1 style="font-size:1.45rem; margin-bottom:6px;">Convert JPG &amp; PNG to PDF</h1>
+      <p style="color:var(--muted); font-size:0.95rem;">Turn phone photos of your Emirates ID, passport, or receipts into one clean PDF document.</p>
       <div class="dropzone" onclick="document.getElementById('imgInput').click()">
         <p style="font-weight:500;">Tap to select JPG or PNG images</p>
         <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">Select multiple photos to combine them into one PDF</p>
