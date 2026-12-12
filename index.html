@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pdfspa.com — A stress-free spa for your PDFs</title>
-  <meta name="description" content="Merge, compress, and convert PDFs right in your browser. 100% private, zero paywalls, zero sign-ups, and your files never leave your device." />
-  <meta property="og:title" content="pdfspa.com — A stress-free spa for your PDFs" />
-  <meta property="og:description" content="100% browser-based PDF tools. Zero paywalls, zero sign-ups, files never leave your device." />
+  <title>Compress PDF Under 2MB Free — UAE Visa, ICP &amp; GDRFA Ready | pdfspa.com</title>
+  <meta name="description" content="Shrink PDF files under 2MB for UAE visa, ICP, GDRFA, and Ejari uploads right in your browser. 100% private, no paywalls, files never leave your device." />
+  <meta property="og:title" content="Compress PDF Under 2MB — pdfspa.com" />
+  <meta property="og:description" content="100% browser-based PDF compression. Zero paywalls, zero sign-ups, files never leave your device." />
   <meta property="og:image" content="https://pdfspa.com" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/IMG_9458.png" />
@@ -14,7 +14,6 @@
     :root { --bg: #FAF9F6; --surface: #FFFFFF; --accent: #2E6F5E; --accent-hover: #225447; --soft-mint: #E8F1EE; --text: #1E293B; --muted: #64748B; --border: #E2E8F0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    .vip-banner { display: none; background: var(--accent); color: #fff; text-align: center; padding: 10px 16px; font-size: 0.9rem; font-weight: 500; }
     header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; }
     .nav-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
     .nav-links { display: flex; gap: 10px; font-size: 0.95rem; font-weight: 500; }
@@ -24,22 +23,19 @@
     .hero-banner { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 24px; display: block; box-shadow: 0 4px 16px rgba(30, 41, 59, 0.04); }
     .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px 24px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
     .tool-badge { display: inline-block; background: var(--soft-mint); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; margin-bottom: 12px; }
-    .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 36px 20px; margin-top: 16px; cursor: pointer; transition: all 0.2s ease; background: var(--bg); }
-    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--soft-mint); }
-    .btn { background: var(--accent); color: #fff; border: none; padding: 12px 24px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: background 0.2s; display: inline-block; margin-top: 12px; }
+    .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 36px 20px; margin-top: 16px; cursor: pointer; background: var(--bg); transition: 0.2s; }
+    .dropzone:hover { border-color: var(--accent); background: var(--soft-mint); }
+    .presets { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .preset-btn { border: 1px solid var(--border); background: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 500; cursor: pointer; }
+    .preset-btn.selected { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); font-weight: 600; }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 12px 24px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; margin-top: 16px; }
     .btn:hover { background: var(--accent-hover); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    #fileList { list-style: none; margin: 20px auto 0; max-width: 500px; text-align: left; }
-    #fileList li { background: var(--bg); border: 1px solid var(--border); padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; display: flex; justify-content: space-between; }
-    .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 40px; text-align: left; }
-    .trust-item { background: var(--surface); border: 1px solid var(--border); padding: 20px; border-radius: 12px; }
-    .trust-item h3 { font-size: 1rem; margin-bottom: 6px; color: var(--accent); }
-    .trust-item p { font-size: 0.9rem; color: var(--muted); }
+    .result-box { display: none; margin-top: 20px; padding: 16px; background: var(--soft-mint); border-radius: 10px; color: var(--accent); font-weight: 500; }
     footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 40px 20px; }
   </style>
 </head>
 <body>
-  <div id="vipBanner" class="vip-banner"></div>
   <header>
     <div class="nav-inner">
       <a href="/" style="text-decoration:none; display:inline-flex; align-items:center; gap:10px;">
@@ -55,8 +51,8 @@
         </span>
       </a>
       <nav class="nav-links">
-        <a href="/" class="active">Merge PDF</a>
-        <a href="/compress-pdf.html">Compress PDF</a>
+        <a href="/">Merge PDF</a>
+        <a href="/compress-pdf.html" class="active">Compress PDF</a>
         <a href="/jpg-to-pdf.html">JPG to PDF</a>
       </nav>
     </div>
@@ -64,111 +60,100 @@
   <main>
     <img src="/pdfspa-banner.png" alt="pdfspa — A stress-free spa for your PDFs" class="hero-banner" />
     <div class="tool-card">
-      <span class="tool-badge">FREE TOOL &bull; MERGE PDF</span>
-      <h1 style="font-size:1.45rem; margin-bottom:6px;">Combine Multiple PDFs Into One</h1>
-      <p style="color:var(--muted); font-size:0.95rem;">Select 2 or more PDF files in the order you want them merged.</p>
-      <div class="dropzone" id="dropzone">
-        <p style="font-weight:500;">Drag &amp; drop your PDF files here</p>
-        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">or click below to browse from your phone or computer</p>
-        <button type="button" class="btn" onclick="document.getElementById('fileInput').click()">Choose PDF Files</button>
-        <input type="file" id="fileInput" accept="application/pdf" multiple style="display:none;" />
+      <span class="tool-badge">FREE TOOL &bull; UAE VISA &amp; PORTAL READY</span>
+      <h1 style="font-size:1.45rem; margin-bottom:6px;">Compress PDF Under 2MB</h1>
+      <p style="color:var(--muted); font-size:0.95rem;">Shrink passport scans, Emirates IDs, and tenancy contracts for UAE visa, ICP, GDRFA, and Ejari portals.</p>
+      <div class="dropzone" onclick="document.getElementById('pdfInput').click()">
+        <p style="font-weight:500;">Tap to choose a PDF file to compress</p>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">Files never leave your phone or computer</p>
+        <button type="button" class="btn">Select PDF File</button>
+        <input type="file" id="pdfInput" accept="application/pdf" style="display:none;" />
       </div>
-      <ul id="fileList"></ul>
-      <div id="actionArea" style="display:none; margin-top:20px;">
-        <button type="button" class="btn" id="mergeBtn">Merge &amp; Download PDF</button>
-        <p id="statusText" style="color:var(--accent); font-size:0.9rem; margin-top:10px; font-weight:500;"></p>
+      <div id="controls" style="display:none; margin-top:20px;">
+        <p id="selectedName" style="font-weight:600; font-size:0.95rem;"></p>
+        <div class="presets">
+          <button type="button" class="preset-btn selected" data-scale="1.2" data-quality="0.6">Balanced (Target &lt; 2MB)</button>
+          <button type="button" class="preset-btn" data-scale="1.0" data-quality="0.45">Max Compression (Smallest)</button>
+          <button type="button" class="preset-btn" data-scale="1.5" data-quality="0.75">High Clarity</button>
+        </div>
+        <button type="button" class="btn" id="compressBtn">Compress &amp; Download PDF</button>
+        <p id="statusMsg" style="color:var(--muted); font-size:0.9rem; margin-top:10px;"></p>
       </div>
-    </div>
-    <div class="trust-grid">
-      <div class="trust-item">
-        <h3>Files Stay on Your Device</h3>
-        <p>Everything runs locally in your browser. Nothing is ever uploaded to any server.</p>
-      </div>
-      <div class="trust-item">
-        <h3>Zero Checkout Traps</h3>
-        <p>No blurred previews or surprise paywalls when you click download. Free means free.</p>
-      </div>
-      <div class="trust-item">
-        <h3>Built for Real Workflows</h3>
-        <p>Use <a href="/compress-pdf.html" style="color:var(--accent); font-weight:600;">Compress PDF</a> to shrink files under 2MB or <a href="/jpg-to-pdf.html" style="color:var(--accent); font-weight:600;">JPG to PDF</a> for ID scans.</p>
-      </div>
+      <div id="resultBox" class="result-box"></div>
     </div>
   </main>
-  <footer>&copy; 2026 pdfspa.com &bull; 100% Local &amp; Private</footer>
+  <footer>&copy; 2026 pdfspa.com &bull; 100% Client-Side Privacy</footer>
   <script>
-    const libScript = document.createElement('script');
-    libScript.src = atob('aHR0cHM6Ly91bnBrZy5jb20vcGRmLWxpYkAxLjE3LjEvZGlzdC9wZGYtbGliLm1pbi5qcw==');
-    document.head.appendChild(libScript);
+    const s1 = document.createElement('script');
+    s1.src = atob('aHR0cHM6Ly91bnBrZy5jb20vcGRmLWxpYkAxLjE3LjEvZGlzdC9wZGYtbGliLm1pbi5qcw==');
+    document.head.appendChild(s1);
 
-    const params = new URLSearchParams(window.location.search);
-    const ref = (params.get('ref') || '').toLowerCase();
-    const banner = document.getElementById('vipBanner');
-    if (ref === 'uaecentre' || ref === 'uaecenter') {
-      banner.textContent = 'Welcome UAE Centre reader! Enjoy unlimited, ad-free PDF tools.';
-      banner.style.display = 'block';
-    } else if (ref === 'gulfmalayali') {
-      banner.textContent = 'Welcome GulfMalayali reader! Enjoy unlimited, ad-free PDF tools.';
-      banner.style.display = 'block';
-    }
-    const fileInput = document.getElementById('fileInput');
-    const dropzone = document.getElementById('dropzone');
-    const fileList = document.getElementById('fileList');
-    const actionArea = document.getElementById('actionArea');
-    const mergeBtn = document.getElementById('mergeBtn');
-    const statusText = document.getElementById('statusText');
-    let selectedFiles = [];
-    function handleFiles(files) {
-      for (const file of files) {
-        if (file.type === 'application/pdf') { selectedFiles.push(file); }
-      }
-      renderFileList();
-    }
-    function renderFileList() {
-      fileList.innerHTML = '';
-      selectedFiles.forEach((file, idx) => {
-        const li = document.createElement('li');
-        li.innerHTML = `<span>${idx + 1}. ${file.name}</span><span style="color:#64748B;">${(file.size / 1024 / 1024).toFixed(2)} MB</span>`;
-        fileList.appendChild(li);
+    const s2 = document.createElement('script');
+    s2.src = atob('aHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbS9hamF4L2xpYnMvcGRmLmpzLzMuMTEuMTc0L3BkZi5taW4uanM=');
+    s2.onload = () => {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = atob('aHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbS9hamF4L2xpYnMvcGRmLmpzLzMuMTEuMTc0L3BkZi53b3JrZXIubWluLmpz');
+    };
+    document.head.appendChild(s2);
+
+    let chosenFile = null, scale = 1.2, quality = 0.6;
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        scale = parseFloat(btn.dataset.scale);
+        quality = parseFloat(btn.dataset.quality);
       });
-      if (selectedFiles.length === 1) {
-        statusText.textContent = 'Add at least 1 more PDF to merge.';
-        actionArea.style.display = 'block';
-        mergeBtn.disabled = true;
-      } else if (selectedFiles.length >= 2) {
-        statusText.textContent = '';
-        actionArea.style.display = 'block';
-        mergeBtn.disabled = false;
-      } else {
-        actionArea.style.display = 'none';
+    });
+    document.getElementById('pdfInput').addEventListener('change', (e) => {
+      chosenFile = e.target.files[0];
+      if (!chosenFile) return;
+      document.getElementById('selectedName').textContent = `${chosenFile.name} (${(chosenFile.size / 1024 / 1024).toFixed(2)} MB)`;
+      document.getElementById('controls').style.display = 'block';
+      document.getElementById('resultBox').style.display = 'none';
+    });
+    document.getElementById('compressBtn').addEventListener('click', async () => {
+      if (!chosenFile) return;
+      const btn = document.getElementById('compressBtn');
+      const status = document.getElementById('statusMsg');
+      const resultBox = document.getElementById('resultBox');
+      if (!window.pdfjsLib || !window.PDFLib) {
+        status.textContent = 'PDF engine is still loading—please wait 2 seconds and tap again.';
+        return;
       }
-    }
-    fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
-    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
-    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-    dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); handleFiles(e.dataTransfer.files); });
-    mergeBtn.addEventListener('click', async () => {
       try {
-        mergeBtn.disabled = true;
-        statusText.textContent = 'Merging locally in your browser...';
-        const { PDFDocument } = PDFLib;
-        const mergedPdf = await PDFDocument.create();
-        for (const file of selectedFiles) {
-          const bytes = await file.arrayBuffer();
-          const pdf = await PDFDocument.load(bytes);
-          const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
-          copiedPages.forEach((page) => mergedPdf.addPage(page));
+        btn.disabled = true;
+        status.textContent = 'Compressing pages locally in your browser...';
+        const arrayBuffer = await chosenFile.arrayBuffer();
+        const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const outPdf = await PDFLib.PDFDocument.create();
+        for (let i = 1; i <= pdfDoc.numPages; i++) {
+          status.textContent = `Optimizing page ${i} of ${pdfDoc.numPages}...`;
+          const page = await pdfDoc.getPage(i);
+          const viewport = page.getViewport({ scale });
+          const canvas = document.createElement('canvas');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+          const imgData = canvas.toDataURL('image/jpeg', quality);
+          const jpgImage = await outPdf.embedJpg(imgData);
+          const pdfPage = outPdf.addPage([viewport.width, viewport.height]);
+          pdfPage.drawImage(jpgImage, { x: 0, y: 0, width: viewport.width, height: viewport.height });
         }
-        const mergedBytes = await mergedPdf.save();
-        const blob = new Blob([mergedBytes], { type: 'application/pdf' });
+        const outBytes = await outPdf.save();
+        const oldMB = (chosenFile.size / 1024 / 1024).toFixed(2);
+        const newMB = (outBytes.byteLength / 1024 / 1024).toFixed(2);
+        const blob = new Blob([outBytes], { type: 'application/pdf' });
         const link = document.createElement('a');
         link.href = window['URL'].createObjectURL(blob);
-        link.download = 'merged-pdfspa.pdf';
+        link.download = 'compressed-' + chosenFile.name;
         link.click();
-        statusText.textContent = 'Done! Your merged PDF has downloaded.';
-        mergeBtn.disabled = false;
+        status.textContent = '';
+        resultBox.innerHTML = `Reduced from <strong>${oldMB} MB</strong> to <strong>${newMB} MB</strong>` + (parseFloat(newMB) < 2.0 ? ' &mdash; Ready for UAE Visa / ICP / GDRFA (&lt;2MB)!' : ' &mdash; Try "Max Compression" if you need it even smaller.');
+        resultBox.style.display = 'block';
+        btn.disabled = false;
       } catch (err) {
-        statusText.textContent = 'Error reading one of the PDFs. Make sure it is not password-protected.';
-        mergeBtn.disabled = false;
+        status.textContent = 'Error: ' + (err.message || 'Could not compress this PDF.');
+        btn.disabled = false;
       }
     });
   </script>
