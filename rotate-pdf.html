@@ -340,3 +340,100 @@
   </script>
 </body>
 </html>
+<script>
+    const { PDFDocument, degrees } = PDFLib;
+
+    const dropzone = document.getElementById("dropzone");
+    const pdfInput = document.getElementById("pdfInput");
+    const selectedFileName = document.getElementById("selectedFileName");
+    const angleSelect = document.getElementById("angleSelect");
+    const pagesInput = document.getElementById("pagesInput");
+    const rotateBtn = document.getElementById("rotateBtn");
+    const statusText = document.getElementById("statusText");
+
+    let currentFile = null;
+
+    dropzone.addEventListener("click", () => pdfInput.click());
+    pdfInput.addEventListener("change", (e) => handleFileSelection(e.target.files && e.target.files[0]));
+    dropzone.addEventListener("dragover", (e) => e.preventDefault());
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      handleFileSelection(e.dataTransfer.files && e.dataTransfer.files[0]);
+    });
+
+    function handleFileSelection(file) {
+      if (!file) return;
+      currentFile = file;
+      selectedFileName.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+      rotateBtn.disabled = false;
+      statusText.textContent = "Ready to rotate.";
+    }
+
+    function parsePageIndices(input, totalPages) {
+      const raw = input.trim();
+      if (!raw) return Array.from({ length: totalPages }, (_, i) => i);
+      const indices = new Set();
+      for (const part of raw.split(",")) {
+        const clean = part.trim();
+        if (!clean) continue;
+        if (clean.includes("-")) {
+          const [a, b] = clean.split("-").map((n) => parseInt(n.trim(), 10));
+          if (!isNaN(a) && !isNaN(b) && a >= 1 && b >= a) {
+            for (let p = a; p <= Math.min(b, totalPages); p++) indices.add(p - 1);
+          }
+        } else {
+          const p = parseInt(clean, 10);
+          if (!isNaN(p) && p >= 1 && p <= totalPages) indices.add(p - 1);
+        }
+      }
+      return Array.from(indices).sort((x, y) => x - y);
+    }
+
+    rotateBtn.addEventListener("click", async () => {
+      if (!currentFile) return;
+      rotateBtn.disabled = true;
+      statusText.textContent = "Rotating PDF pages...";
+
+      try {
+        const bytes = await currentFile.arrayBuffer();
+        const pdfDoc = await PDFDocument.load(bytes);
+        const pages = pdfDoc.getPages();
+        const targets = parsePageIndices(pagesInput.value, pages.length);
+
+        if (!targets.length) {
+          statusText.textContent = `No valid page numbers found (PDF has ${pages.length} page(s)).`;
+          rotateBtn.disabled = false;
+          return;
+        }
+
+        const addAngle = parseInt(angleSelect.value, 10);
+        for (const idx of targets) {
+          const page = pages[idx];
+          const currentAngle = page.getRotation().angle || 0;
+          page.setRotation(degrees((currentAngle + addAngle) % 360));
+        }
+
+        const rotatedBytes = await pdfDoc.save();
+        const blob = new Blob([rotatedBytes], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const baseName = currentFile.name.replace(/\.pdf$/i, "") || "rotated-pdfspa";
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${baseName}-rotated.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+        statusText.textContent = `Done! Rotated ${targets.length} page(s).`;
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = "Could not rotate this PDF. Check that it is valid and not password-protected.";
+      } finally {
+        rotateBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
