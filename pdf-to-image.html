@@ -432,3 +432,128 @@
   </script>
 </body>
 </html>
+<script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const dropzone = document.getElementById("dropzone");
+    const pdfInput = document.getElementById("pdfInput");
+    const selectedFileName = document.getElementById("selectedFileName");
+    const formatSelect = document.getElementById("formatSelect");
+    const scaleSelect = document.getElementById("scaleSelect");
+    const pageRangeInput = document.getElementById("pageRangeInput");
+    const convertBtn = document.getElementById("convertBtn");
+    const statusText = document.getElementById("statusText");
+    const resultsGrid = document.getElementById("resultsGrid");
+
+    let currentFile = null;
+
+    dropzone.addEventListener("click", () => pdfInput.click());
+    pdfInput.addEventListener("change", (e) => handleFileSelection(e.target.files && e.target.files[0]));
+    dropzone.addEventListener("dragover", (e) => e.preventDefault());
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      handleFileSelection(e.dataTransfer.files && e.dataTransfer.files[0]);
+    });
+
+    function handleFileSelection(file) {
+      resultsGrid.innerHTML = "";
+      if (!file) return;
+      currentFile = file;
+      selectedFileName.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+      convertBtn.disabled = false;
+      statusText.textContent = "Ready to convert.";
+    }
+
+    function parsePageRange(input, totalPages) {
+      const raw = input.trim();
+      if (!raw) return Array.from({ length: totalPages }, (_, i) => i + 1);
+      const pages = new Set();
+      for (const part of raw.split(",")) {
+        const clean = part.trim();
+        if (!clean) continue;
+        if (clean.includes("-")) {
+          const [a, b] = clean.split("-").map((n) => parseInt(n.trim(), 10));
+          if (!isNaN(a) && !isNaN(b) && a >= 1 && b >= a) {
+            for (let p = a; p <= Math.min(b, totalPages); p++) pages.add(p);
+          }
+        } else {
+          const p = parseInt(clean, 10);
+          if (!isNaN(p) && p >= 1 && p <= totalPages) pages.add(p);
+        }
+      }
+      return Array.from(pages).sort((x, y) => x - y);
+    }
+
+    convertBtn.addEventListener("click", async () => {
+      if (!currentFile) return;
+      convertBtn.disabled = true;
+      resultsGrid.innerHTML = "";
+      statusText.textContent = "Loading PDF...";
+
+      try {
+        const arrayBuffer = await currentFile.arrayBuffer();
+        const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const targetPages = parsePageRange(pageRangeInput.value, pdfDoc.numPages);
+
+        if (!targetPages.length) {
+          statusText.textContent = `No valid page numbers found (PDF has ${pdfDoc.numPages} page(s)).`;
+          convertBtn.disabled = false;
+          return;
+        }
+
+        const mimeType = formatSelect.value;
+        const ext = formatSelect.options[formatSelect.selectedIndex].dataset.ext;
+        const scale = parseFloat(scaleSelect.value);
+        const baseName = currentFile.name.replace(/\.pdf$/i, "") || "pdfspa-page";
+
+        for (let i = 0; i < targetPages.length; i++) {
+          const pageNum = targetPages[i];
+          statusText.textContent = `Rendering page ${pageNum} (${i + 1} of ${targetPages.length})...`;
+          const page = await pdfDoc.getPage(pageNum);
+          const viewport = page.getViewport({ scale });
+
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(viewport.width);
+          canvas.height = Math.round(viewport.height);
+          await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+
+          const dataUrl =
+            mimeType === "image/jpeg"
+              ? canvas.toDataURL("image/jpeg", 0.92)
+              : canvas.toDataURL("image/png");
+
+          const card = document.createElement("div");
+          card.className = "page-card";
+
+          const img = document.createElement("img");
+          img.src = dataUrl;
+          img.alt = `Page ${pageNum}`;
+
+          const meta = document.createElement("div");
+          meta.className = "page-meta";
+          meta.textContent = `Page ${pageNum} • ${canvas.width}×${canvas.height}px`;
+
+          const dl = document.createElement("a");
+          dl.className = "btn-secondary";
+          dl.href = dataUrl;
+          dl.download = `${baseName}-page-${pageNum}.${ext}`;
+          dl.textContent = `Download ${ext.toUpperCase()}`;
+
+          card.appendChild(img);
+          card.appendChild(meta);
+          card.appendChild(dl);
+          resultsGrid.appendChild(card);
+        }
+
+        statusText.textContent = `Done! Converted ${targetPages.length} page(s).`;
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = "Could not convert this PDF. Check that it is valid and unlocked.";
+      } finally {
+        convertBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
