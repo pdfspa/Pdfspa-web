@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Watermark to PDF — pdfspa.com</title>
+  <meta name="description" content="Stamp text or presets like CONFIDENTIAL, DRAFT, or INTENTIONALLY LEFT BLANK onto PDF pages in your browser. 100% privacy, zero uploads." />
+  <meta property="og:title" content="Add Watermark to PDF — pdfspa.com" />
+  <meta property="og:description" content="Add text watermarks and stamps to PDF pages locally in your browser with zero uploads." />
+  <meta property="og:image" content="https://pdfspa.com/pdfspa-banner.png" />
+  <link rel="icon" href="IMG_9458.png" type="image/png" />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <style>
+    :root {
+      --bg-alabaster: #FAF9F6;
+      --surface-white: #FFFFFF;
+      --sage-primary: #2E6F5E;
+      --sage-dark: #235749;
+      --mint-soft: #E8F1EE;
+      --slate-ink: #1E293B;
+      --slate-muted: #475569;
+      --border-soft: #DCE7E3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg-alabaster);
+      color: var(--slate-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    .site-header {
+      background: var(--surface-white);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 20px;
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      text-decoration: none;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate-ink);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--mint-soft);
+      color: var(--sage-primary);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .hero-wrap {
+      margin-bottom: 22px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-white);
+    }
+
+    .hero-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .tool-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 18px rgba(30, 41, 59, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--mint-soft);
+      color: var(--sage-primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.25; }
+    .lead { margin: 0 0 20px; color: var(--slate-muted); font-size: 15px; }
+
+    .dropzone {
+      border: 2px dashed #9BB8AF;
+      background: var(--bg-alabaster);
+      border-radius: 12px;
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .dropzone input[type="file"] { display: none; }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #C8D6D1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--surface-white);
+      color: var(--slate-ink);
+    }
+
+    .btn-primary {
+      background: var(--sage-primary);
+      color: var(--surface-white);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--sage-dark); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .actions-row {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status { font-size: 14px; color: var(--slate-muted); font-weight: 500; }
+
+    .site-footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--slate-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-title" href="index.html">
+        <strong style="color:#1E293B;">pdf</strong><span style="color:#2E6F5E;">spa</span>
+      </a>
+      <nav class="nav-links" aria-label="Main tools">
+        <a href="index.html">Merge PDF</a>
+        <a href="compress-pdf.html">Compress PDF</a>
+        <a href="jpg-to-pdf.html">JPG to PDF</a>
+        <a href="compress-jpg.html">Compress JPG</a>
+        <a href="pdf-to-image.html">PDF to Image</a>
+        <a href="rotate-pdf.html">Rotate PDF</a>
+        <a class="active" href="watermark-pdf.html">Watermark PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-wrap">
+      <img src="pdfspa-banner.png" alt="pdfspa — Browser-Based, 0% Paywalls, 100% Privacy" />
+    </div>
+
+    <section class="tool-card">
+      <span class="badge">Everyday PDF Spa • 100% Browser-Based</span>
+      <h1>Add Watermark to PDF</h1>
+      <p class="lead">Stamp preset labels or custom text onto selected PDF pages right in your browser. Zero uploads, zero sign-ups, zero paywalls.</p>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" />
+        <p style="margin:0 0 8px;font-weight:600;">Tap or drop a PDF file here</p>
+        <p id="selectedFileName" style="margin:0;font-size:13px;color:#475569;">No PDF selected yet</p>
+      </div>
+
+      <div class="controls">
+        <div>
+          <label for="presetSelect">Stamp Preset</label>
+          <select id="presetSelect">
+            <option value="CONFIDENTIAL" selected>CONFIDENTIAL</option>
+            <option value="INTENTIONALLY LEFT BLANK">INTENTIONALLY LEFT BLANK</option>
+            <option value="DRAFT">DRAFT</option>
+            <option value="COPY">COPY</option>
+            <option value="PAID">PAID</option>
+            <option value="FOR REVIEW">FOR REVIEW</option>
+            <option value="CUSTOM">Custom Text...</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="customTextInput">Watermark Text</label>
+          <input type="text" id="customTextInput" value="CONFIDENTIAL" placeholder="Enter watermark text" />
+        </div>
+
+        <div>
+          <label for="styleSelect">Placement &amp; Angle</label>
+          <select id="styleSelect">
+            <option value="diagonal" selected>Diagonal Center (45°)</option>
+            <option value="horizontal">Horizontal Center (0°)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="pagesInput">Pages to Stamp (optional)</label>
+          <input type="text" id="pagesInput" placeholder="All pages, or e.g. 2, 5-6" />
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn-primary" id="watermarkBtn" disabled>Apply Watermark &amp; Download</button>
+        <span class="status" id="statusText">Select a PDF to begin.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    pdfspa.com • Browser-Based • 0% Paywalls • 100% Privacy
+  </footer>
+  <script>
+    const { PDFDocument, StandardFonts, rgb, degrees } = PDFLib;
+
+    const dropzone = document.getElementById("dropzone");
+    const pdfInput = document.getElementById("pdfInput");
+    const selectedFileName = document.getElementById("selectedFileName");
+    const presetSelect = document.getElementById("presetSelect");
+    const customTextInput = document.getElementById("customTextInput");
+    const styleSelect = document.getElementById("styleSelect");
+    const pagesInput = document.getElementById("pagesInput");
+    const watermarkBtn = document.getElementById("watermarkBtn");
+    const statusText = document.getElementById("statusText");
+
+    let currentFile = null;
+
+    dropzone.addEventListener("click", () => pdfInput.click());
+    pdfInput.addEventListener("change", (e) => handleFileSelection(e.target.files && e.target.files[0]));
+    dropzone.addEventListener("dragover", (e) => e.preventDefault());
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      handleFileSelection(e.dataTransfer.files && e.dataTransfer.files[0]);
+    });
+
+    presetSelect.addEventListener("change", () => {
+      if (presetSelect.value !== "CUSTOM") {
+        customTextInput.value = presetSelect.value;
+      } else {
+        customTextInput.value = "";
+        customTextInput.focus();
+      }
+    });
+
+    function handleFileSelection(file) {
+      if (!file) return;
+      currentFile = file;
+      selectedFileName.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+      watermarkBtn.disabled = false;
+      statusText.textContent = "Ready to watermark.";
+    }
+
+    function parsePageIndices(input, totalPages) {
+      const raw = input.trim();
+      if (!raw) return Array.from({ length: totalPages }, (_, i) => i);
+      const indices = new Set();
+      for (const part of raw.split(",")) {
+        const clean = part.trim();
+        if (!clean) continue;
+        if (clean.includes("-")) {
+          const [a, b] = clean.split("-").map((n) => parseInt(n.trim(), 10));
+          if (!isNaN(a) && !isNaN(b) && a >= 1 && b >= a) {
+            for (let p = a; p <= Math.min(b, totalPages); p++) indices.add(p - 1);
+          }
+        } else {
+          const p = parseInt(clean, 10);
+          if (!isNaN(p) && p >= 1 && p <= totalPages) indices.add(p - 1);
+        }
+      }
+      return Array.from(indices).sort((x, y) => x - y);
+    }
+
+    watermarkBtn.addEventListener("click", async () => {
+      if (!currentFile) return;
+      const watermarkText = customTextInput.value.trim();
+      if (!watermarkText) {
+        statusText.textContent = "Please enter or choose watermark text first.";
+        return;
+      }
+
+      watermarkBtn.disabled = true;
+      statusText.textContent = "Applying watermark...";
+
+      try {
+        const bytes = await currentFile.arrayBuffer();
+        const pdfDoc = await PDFDocument.load(bytes);
+        const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+        const pages = pdfDoc.getPages();
+        const targets = parsePageIndices(pagesInput.value, pages.length);
+
+        if (!targets.length) {
+          statusText.textContent = `No valid page numbers found (PDF has ${pages.length} page(s)).`;
+          watermarkBtn.disabled = false;
+          return;
+        }
+
+        const isBlankNotice = watermarkText.toUpperCase() === "INTENTIONALLY LEFT BLANK";
+        const isDiagonal = styleSelect.value === "diagonal";
+        const angleDeg = isDiagonal ? 45 : 0;
+        const rad = (angleDeg * Math.PI) / 180;
+        const color = isBlankNotice ? rgb(0.28, 0.48, 0.43) : rgb(0.35, 0.42, 0.50);
+        const opacity = isBlankNotice ? 0.34 : 0.22;
+
+        for (const idx of targets) {
+          const page = pages[idx];
+          const { width, height } = page.getSize();
+          const maxWidth = Math.min(width, height) * (isBlankNotice ? 0.68 : 0.72);
+          let fontSize = isBlankNotice ? 22 : 44;
+          let textWidth = font.widthOfTextAtSize(watermarkText, fontSize);
+
+          while (textWidth > maxWidth && fontSize > 12) {
+            fontSize -= 2;
+            textWidth = font.widthOfTextAtSize(watermarkText, fontSize);
+          }
+
+          const textHeight = font.heightAtSize(fontSize);
+          const cx = width / 2;
+          const cy = height / 2;
+
+          // Center the rotated bounding box around (cx, cy)
+          const halfW = textWidth / 2;
+          const halfH = textHeight / 2;
+          const x = cx - halfW * Math.cos(rad) + halfH * Math.sin(rad);
+          const y = cy - halfW * Math.sin(rad) - halfH * Math.cos(rad);
+
+          page.drawText(watermarkText, {
+            x,
+            y,
+            size: fontSize,
+            font,
+            color,
+            opacity,
+            rotate: degrees(angleDeg)
+          });
+        }
+
+        const outBytes = await pdfDoc.save();
+        const blob = new Blob([outBytes], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const baseName = currentFile.name.replace(/\.pdf$/i, "") || "watermarked-pdfspa";
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${baseName}-watermarked.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+        statusText.textContent =
