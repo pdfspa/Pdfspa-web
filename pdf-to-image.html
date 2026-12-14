@@ -3,555 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PDF to JPG &amp; PNG Converter — pdfspa.com</title>
-  <meta name="description" content="Convert PDF pages to JPG or PNG images right in your browser. 100% client-side privacy, zero server uploads, zero paywalls." />
-  <meta property="og:title" content="PDF to JPG &amp; PNG Converter — pdfspa.com" />
-  <meta property="og:description" content="Convert PDF pages to JPG or PNG images locally in your browser with zero uploads." />
-  <meta property="og:image" content="https://pdfspa.com/pdfspa-banner.png" />
-  <link rel="icon" href="IMG_9458.png" type="image/png" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <title>PDF to Image — pdfspa.com</title>
+  <meta name="description" content="Convert PDF pages to JPG or PNG images locally in your browser. 100% private, zero paywalls, and files never leave your device." />
+  <link rel="icon" type="image/png" href="/IMG_9458.png" />
   <style>
-    :root {
-      --bg-alabaster: #FAF9F6;
-      --surface-white: #FFFFFF;
-      --sage-primary: #2E6F5E;
-      --sage-dark: #235749;
-      --mint-soft: #E8F1EE;
-      --slate-ink: #1E293B;
-      --slate-muted: #475569;
-      --border-soft: #DCE7E3;
+    :root { --bg: #FAF9F6; --surface: #FFFFFF; --accent: #2E6F5E; --accent-hover: #225447; --soft-mint: #E8F1EE; --text: #1E293B; --muted: #64748B; --border: #E2E8F0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .vip-banner { display: none; background: var(--accent); color: #fff; text-align: center; padding: 10px 16px; font-size: 0.9rem; font-weight: 500; }
+    header { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; }
+    .nav-inner { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand-link { text-decoration: none; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1; display: inline-flex; align-items: baseline; }
+    .word-pdf { color: #1E293B; font-weight: 800; }
+    .word-spa { color: #2E6F5E; font-weight: 800; }
+    .word-com { color: #C8102E; font-weight: 800; font-size: 1.45rem; }
+    .priv-pill { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--soft-mint); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+    main { max-width: 860px; margin: 18px auto; padding: 0 20px; text-align: center; }
+    .tool-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+    .tile { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 8px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.86rem; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 2px 8px rgba(30, 41, 59, 0.02); }
+    .tile span { font-size: 0.7rem; font-weight: 500; color: var(--muted); }
+    .tile:hover, .tile.active { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
+    .tile.active span { color: var(--accent); }
+    @media (max-width: 560px) {
+      .brand-link { font-size: 1.65rem; }
+      .word-com { font-size: 1.25rem; }
+      .tool-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .tile { padding: 10px 8px; font-size: 0.84rem; border-radius: 10px; }
     }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg-alabaster);
-      color: var(--slate-ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
-    }
-
-    .site-header {
-      background: var(--surface-white);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 14px 20px;
-    }
-
-    .header-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-title {
-      text-decoration: none;
-      font-size: 24px;
-      letter-spacing: -0.02em;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--slate-ink);
-      font-size: 14px;
-      font-weight: 500;
-      padding: 6px 10px;
-      border-radius: 8px;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      background: var(--mint-soft);
-      color: var(--sage-primary);
-      font-weight: 600;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 24px auto 48px;
-      padding: 0 16px;
-    }
-
-    .hero-wrap {
-      margin-bottom: 22px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border-soft);
-      background: var(--surface-white);
-    }
-
-    .hero-wrap img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .tool-card {
-      background: var(--surface-white);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 4px 18px rgba(30, 41, 59, 0.04);
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--mint-soft);
-      color: var(--sage-primary);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 26px;
-      line-height: 1.25;
-    }
-
-    .lead {
-      margin: 0 0 20px;
-      color: var(--slate-muted);
-      font-size: 15px;
-    }
-
-    .dropzone {
-      border: 2px dashed #9BB8AF;
-      background: var(--bg-alabaster);
-      border-radius: 12px;
-      padding: 28px 18px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .dropzone input[type="file"] { display: none; }
-
-    .btn-primary {
-      background: var(--sage-primary);
-      color: var(--surface-white);
-      border: none;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-size: 14.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-primary:hover:not(:disabled) { background: var(--sage-dark); }
-    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .btn-secondary {
-      background: var(--mint-soft);
-      color: var(--sage-primary);
-      border: 1px solid #C6DDD5;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border-soft);
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    select, input[type="text"] {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #C8D6D1;
-      border-radius: 8px;
-      font-size: 14px;
-      background: var(--surface-white);
-      color: var(--slate-ink);
-    }
-
-    .actions-row {
-      margin-top: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .status { font-size: 14px; color: var(--slate-muted); font-weight: 500; }
-
-    .results-grid {
-      margin-top: 24px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 16px;
-    }
-
-    .page-card {
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 12px;
-      background: var(--bg-alabaster);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .page-card img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      background: var(--surface-white);
-      border: 1px solid #E2ECE8;
-    }
-
-    .page-meta { font-size: 12.5px; color: var(--slate-muted); }
-
-    .site-footer {
-      text-align: center;
-      padding: 24px 16px;
-      color: var(--slate-muted);
-      font-size: 13px;
-    }
+    .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
+    .tool-badge { display: inline-block; background: var(--soft-mint); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; margin-bottom: 12px; }
+    .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 32px 20px; margin-top: 16px; cursor: pointer; transition: all 0.2s ease; background: var(--bg); }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--soft-mint); }
+    .controls { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; align-items: center; }
+    select, input[type="number"] { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; background: var(--surface); color: var(--text); }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 12px 24px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: background 0.2s; display: inline-block; margin-top: 12px; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .home-fab { position: fixed; right: 18px; bottom: 18px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 10px 16px; border-radius: 999px; box-shadow: 0 6px 18px rgba(30, 41, 59, 0.18); z-index: 50; }
+    footer { background: var(--surface); border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem; padding: 30px 20px 76px; margin-top: 36px; }
+    .footer-links { max-width: 860px; margin: 0 auto 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
+    .footer-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: var(--accent); text-decoration: underline; }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand-title" href="index.html">
-        <strong style="color:#1E293B;">pdf</strong><span style="color:#2E6F5E;">spa</span>
+  <div id="vipBanner" class="vip-banner"></div>
+  <header>
+    <div class="nav-inner">
+      <a href="/" class="brand-link" aria-label="pdfspa.com Home">
+        <span class="word-pdf">pdf</span><span class="word-spa">spa</span><span class="word-com">.com</span>
       </a>
-      <nav class="nav-links" aria-label="Main tools">
-        <a href="index.html">Merge PDF</a>
-        <a href="compress-pdf.html">Compress PDF</a>
-        <a href="jpg-to-pdf.html">JPG to PDF</a>
-        <a href="compress-jpg.html">Compress JPG</a>
-        <a class="active" href="pdf-to-image.html">PDF to Image</a>
-        <a href="rotate-pdf.html">Rotate PDF</a>
-      </nav>
+      <span class="priv-pill">100% Local &amp; Private</span>
     </div>
   </header>
-
-  <main class="container">
-    <div class="hero-wrap">
-      <img src="pdfspa-banner.png" alt="pdfspa — Browser-Based, 0% Paywalls, 100% Privacy" />
-    </div>
-
-    <section class="tool-card">
-      <span class="badge">Everyday PDF Spa • 100% Browser-Based</span>
-      <h1>PDF to JPG &amp; PNG Converter</h1>
-      <p class="lead">Turn PDF pages into crisp JPG or PNG images locally on your device. Zero uploads, zero sign-ups, zero paywalls.</p>
-
+  <main>
+    <nav class="tool-row" aria-label="PDF Tools">
+      <a href="/" class="tile">Merge PDF<span>Combine files</span></a>
+      <a href="/compress-pdf.html" class="tile">Compress PDF<span>Under 2MB</span></a>
+      <a href="/jpg-to-pdf.html" class="tile">JPG to PDF<span>Photos to PDF</span></a>
+      <a href="/compress-jpg.html" class="tile">Compress JPG<span>Under 500KB</span></a>
+      <a href="/pdf-to-image.html" class="tile active">PDF to Image<span>JPG &amp; PNG pages</span></a>
+      <a href="/rotate-pdf.html" class="tile">Rotate PDF<span>90° / 180° / 270°</span></a>
+      <a href="/watermark-pdf.html" class="tile">Watermark PDF<span>Text &amp; blank stamp</span></a>
+    </nav>
+    <div class="tool-card">
+      <span class="tool-badge">FREE TOOL &bull; PDF TO IMAGE</span>
+      <h1 style="font-size:1.45rem; margin-bottom:6px;">Convert PDF Pages to JPG or PNG</h1>
+      <p style="color:var(--muted); font-size:0.95rem;">Render any PDF page into an image locally in your browser without server uploads.</p>
       <div class="dropzone" id="dropzone">
-        <input type="file" id="pdfInput" accept="application/pdf,.pdf" />
-        <p style="margin:0 0 8px;font-weight:600;">Tap or drop a PDF file here</p>
-        <p id="selectedFileName" style="margin:0;font-size:13px;color:#475569;">No PDF selected yet</p>
+        <p style="font-weight:500;" id="fileLabel">Drag &amp; drop your PDF file here</p>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">or click below to browse from your phone or computer</p>
+        <button type="button" class="btn" id="chooseBtn">Choose PDF File</button>
+        <input type="file" id="fileInput" accept="application/pdf" style="display:none;" />
       </div>
-
       <div class="controls">
-        <div>
-          <label for="formatSelect">Output Format</label>
-          <select id="formatSelect">
-            <option value="image/jpeg" data-ext="jpg">JPG (.jpg)</option>
-            <option value="image/png" data-ext="png">PNG (.png)</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="scaleSelect">Resolution / Quality</label>
-          <select id="scaleSelect">
-            <option value="1.25">Standard (1.25x — lighter file)</option>
-            <option value="2" selected>High Clarity (2.0x — recommended)</option>
-            <option value="3">Ultra Sharp (3.0x — large image)</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="pageRangeInput">Pages to Convert (optional)</label>
-          <input type="text" id="pageRangeInput" placeholder="All pages, or e.g. 1-3, 5" />
-        </div>
+        <select id="formatSelect">
+          <option value="image/jpeg">JPG Image</option>
+          <option value="image/png">PNG Image</option>
+        </select>
+        <input type="number" id="pageNumInput" min="1" value="1" placeholder="Page #" style="width:96px;" />
+        <button type="button" class="btn" id="renderBtn" disabled>Export Page Image</button>
       </div>
-
-      <div class="actions-row">
-        <button class="btn-primary" id="convertBtn" disabled>Convert PDF to Images</button>
-        <span class="status" id="statusText">Select a PDF to begin.</span>
-      </div>
-
-      <div class="results-grid" id="resultsGrid"></div>
-    </section>
+      <p id="statusText" style="color:var(--accent); font-size:0.9rem; margin-top:12px; font-weight:500;"></p>
+    </div>
   </main>
-
-  <footer class="site-footer">
-    pdfspa.com • Browser-Based • 0% Paywalls • 100% Privacy
+  <a href="/" class="home-fab" aria-label="Go to Home">Home</a>
+  <footer>
+    <div class="footer-links" aria-label="Footer navigation">
+      <a href="/about-us.html">About Us</a>
+      <a href="/contact-us.html">Contact Us</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+      <a href="/cookie-policy.html">Cookie Policy</a>
+      <a href="/terms-and-conditions.html">Terms and Conditions</a>
+      <a href="/our-story.html">Our Story</a>
+    </div>
+    <div>&copy; 2026 pdfspa.com &bull; 100% Local &amp; Private</div>
   </footer>
-
   <script>
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const pdfjsScript = document.createElement('script');
+    pdfjsScript.src = atob('aHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbS9hamF4L2xpYnMvcGRmLmpzLzMuMTEuMTc0L3BkZi5taW4uanM=');
+    document.head.appendChild(pdfjsScript);
 
-    const dropzone = document.getElementById("dropzone");
-    const pdfInput = document.getElementById("pdfInput");
-    const selectedFileName = document.getElementById("selectedFileName");
-    const formatSelect = document.getElementById("formatSelect");
-    const scaleSelect = document.getElementById("scaleSelect");
-    const pageRangeInput = document.getElementById("pageRangeInput");
-    const convertBtn = document.getElementById("convertBtn");
-    const statusText = document.getElementById("statusText");
-    const resultsGrid = document.getElementById("resultsGrid");
-
-    let currentFile = null;
-
-    dropzone.addEventListener("click", () => pdfInput.click());
-    pdfInput.addEventListener("change", (e) => handleFileSelection(e.target.files && e.target.files[0]));
-    dropzone.addEventListener("dragover", (e) => e.preventDefault());
-    dropzone.addEventListener("drop", (e) => {
-      e.preventDefault();
-      handleFileSelection(e.dataTransfer.files && e.dataTransfer.files[0]);
-    });
-
-    function handleFileSelection(file) {
-      resultsGrid.innerHTML = "";
-      if (!file) return;
-      currentFile = file;
-      selectedFileName.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
-      convertBtn.disabled = false;
-      statusText.textContent = "Ready to convert.";
+    const params = new URLSearchParams(window.location.search);
+    const ref = (params.get('ref') || '').toLowerCase();
+    const banner = document.getElementById('vipBanner');
+    if (ref === 'uaecentre' || ref === 'uaecenter') {
+      banner.textContent = 'Welcome UAE Centre reader! Enjoy unlimited, ad-free PDF tools.';
+      banner.style.display = 'block';
+    } else if (ref === 'gulfmalayali') {
+      banner.textContent = 'Welcome GulfMalayali reader! Enjoy unlimited, ad-free PDF tools.';
+      banner.style.display = 'block';
     }
 
-    function parsePageRange(input, totalPages) {
-      const raw = input.trim();
-      if (!raw) return Array.from({ length: totalPages }, (_, i) => i + 1);
-      const pages = new Set();
-      for (const part of raw.split(",")) {
-        const clean = part.trim();
-        if (!clean) continue;
-        if (clean.includes("-")) {
-          const [a, b] = clean.split("-").map((n) => parseInt(n.trim(), 10));
-          if (!isNaN(a) && !isNaN(b) && a >= 1 && b >= a) {
-            for (let p = a; p <= Math.min(b, totalPages); p++) pages.add(p);
-          }
-        } else {
-          const p = parseInt(clean, 10);
-          if (!isNaN(p) && p >= 1 && p <= totalPages) pages.add(p);
-        }
+    const fileInput = document.getElementById('fileInput');
+    const chooseBtn = document.getElementById('chooseBtn');
+    const dropzone = document.getElementById('dropzone');
+    const fileLabel = document.getElementById('fileLabel');
+    const formatSelect = document.getElementById('formatSelect');
+    const pageNumInput = document.getElementById('pageNumInput');
+    const renderBtn = document.getElementById('renderBtn');
+    const statusText = document.getElementById('statusText');
+    let selectedFile = null;
+
+    function pickFile(files) {
+      if (files && files[0] && files[0].type === 'application/pdf') {
+        selectedFile = files[0];
+        fileLabel.textContent = selectedFile.name + ' (' + (selectedFile.size / 1024 / 1024).toFixed(2) + ' MB)';
+        pageNumInput.value = '1';
+        renderBtn.disabled = false;
+        statusText.textContent = '';
       }
-      return Array.from(pages).sort((x, y) => x - y);
     }
 
-    convertBtn.addEventListener("click", async () => {
-      if (!currentFile) return;
-      convertBtn.disabled = true;
-      resultsGrid.innerHTML = "";
-      statusText.textContent = "Loading PDF...";
+    chooseBtn.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', (e) => { if (e.target !== chooseBtn) fileInput.click(); });
+    fileInput.addEventListener('change', (e) => pickFile(e.target.files));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); pickFile(e.dataTransfer.files); });
 
+    renderBtn.addEventListener('click', async () => {
       try {
-        const arrayBuffer = await currentFile.arrayBuffer();
-        const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-        const targetPages = parsePageRange(pageRangeInput.value, pdfDoc.numPages);
-
-        if (!targetPages.length) {
-          statusText.textContent = `No valid page numbers found (PDF has ${pdfDoc.numPages} page(s)).`;
-          convertBtn.disabled = false;
+        if (!selectedFile || !window.pdfjsLib) {
+          statusText.textContent = 'Loading PDF renderer... tap again in a second.';
           return;
         }
+        renderBtn.disabled = true;
+        statusText.textContent = 'Rendering page locally in your browser...';
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = atob('aHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbS9hamF4L2xpYnMvcGRmLmpzLzMuMTEuMTc0L3BkZi53b3JrZXIubWluLmpz');
+        const bytes = new Uint8Array(await selectedFile.arrayBuffer());
+        const pdfDoc = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+        const pageNum = Math.min(Math.max(1, Number(pageNumInput.value) || 1), pdfDoc.numPages);
+        pageNumInput.max = String(pdfDoc.numPages);
+        const page = await pdfDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale: 1.75 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        const ctx = canvas.getContext('2d');
+        await page.render({ canvasContext: ctx, viewport }).promise;
 
-        const mimeType = formatSelect.value;
-        const ext = formatSelect.options[formatSelect.selectedIndex].dataset.ext;
-        const scale = parseFloat(scaleSelect.value);
-        const baseName = currentFile.name.replace(/\.pdf$/i, "") || "pdfspa-page";
-
-        for (let i = 0; i < targetPages.length; i++) {
-          const pageNum = targetPages[i];
-          statusText.textContent = `Rendering page ${pageNum} (${i + 1} of ${targetPages.length})...`;
-          const page = await pdfDoc.getPage(pageNum);
-          const viewport = page.getViewport({ scale });
-
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(viewport.width);
-          canvas.height = Math.round(viewport.height);
-          await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
-
-          const dataUrl =
-            mimeType === "image/jpeg"
-              ? canvas.toDataURL("image/jpeg", 0.92)
-              : canvas.toDataURL("image/png");
-
-          const card = document.createElement("div");
-          card.className = "page-card";
-
-          const img = document.createElement("img");
-          img.src = dataUrl;
-          img.alt = `Page ${pageNum}`;
-
-          const meta = document.createElement("div");
-          meta.className = "page-meta";
-          meta.textContent = `Page ${pageNum} • ${canvas.width}×${canvas.height}px`;
-
-          const dl = document.createElement("a");
-          dl.className = "btn-secondary";
-          dl.href = dataUrl;
-          dl.download = `${baseName}-page-${pageNum}.${ext}`;
-          dl.textContent = `Download ${ext.toUpperCase()}`;
-
-          card.appendChild(img);
-          card.appendChild(meta);
-          card.appendChild(dl);
-          resultsGrid.appendChild(card);
-        }
-
-        statusText.textContent = `Done! Converted ${targetPages.length} page(s).`;
+        const mime = formatSelect.value;
+        const ext = mime === 'image/png' ? 'png' : 'jpg';
+        const dataUrl = canvas.toDataURL(mime, 0.92);
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = `page-${pageNum}-pdfspa.${ext}`;
+        link.click();
+        statusText.textContent = `Done! Exported page ${pageNum} of ${pdfDoc.numPages} as ${ext.toUpperCase()}.`;
+        renderBtn.disabled = false;
       } catch (err) {
-        console.error(err);
-        statusText.textContent = "Could not convert this PDF. Check that it is valid and unlocked.";
-      } finally {
-        convertBtn.disabled = false;
-      }
-    });
-  </script>
-</body>
-</html>
-<script>
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
-    const dropzone = document.getElementById("dropzone");
-    const pdfInput = document.getElementById("pdfInput");
-    const selectedFileName = document.getElementById("selectedFileName");
-    const formatSelect = document.getElementById("formatSelect");
-    const scaleSelect = document.getElementById("scaleSelect");
-    const pageRangeInput = document.getElementById("pageRangeInput");
-    const convertBtn = document.getElementById("convertBtn");
-    const statusText = document.getElementById("statusText");
-    const resultsGrid = document.getElementById("resultsGrid");
-
-    let currentFile = null;
-
-    dropzone.addEventListener("click", () => pdfInput.click());
-    pdfInput.addEventListener("change", (e) => handleFileSelection(e.target.files && e.target.files[0]));
-    dropzone.addEventListener("dragover", (e) => e.preventDefault());
-    dropzone.addEventListener("drop", (e) => {
-      e.preventDefault();
-      handleFileSelection(e.dataTransfer.files && e.dataTransfer.files[0]);
-    });
-
-    function handleFileSelection(file) {
-      resultsGrid.innerHTML = "";
-      if (!file) return;
-      currentFile = file;
-      selectedFileName.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
-      convertBtn.disabled = false;
-      statusText.textContent = "Ready to convert.";
-    }
-
-    function parsePageRange(input, totalPages) {
-      const raw = input.trim();
-      if (!raw) return Array.from({ length: totalPages }, (_, i) => i + 1);
-      const pages = new Set();
-      for (const part of raw.split(",")) {
-        const clean = part.trim();
-        if (!clean) continue;
-        if (clean.includes("-")) {
-          const [a, b] = clean.split("-").map((n) => parseInt(n.trim(), 10));
-          if (!isNaN(a) && !isNaN(b) && a >= 1 && b >= a) {
-            for (let p = a; p <= Math.min(b, totalPages); p++) pages.add(p);
-          }
-        } else {
-          const p = parseInt(clean, 10);
-          if (!isNaN(p) && p >= 1 && p <= totalPages) pages.add(p);
-        }
-      }
-      return Array.from(pages).sort((x, y) => x - y);
-    }
-
-    convertBtn.addEventListener("click", async () => {
-      if (!currentFile) return;
-      convertBtn.disabled = true;
-      resultsGrid.innerHTML = "";
-      statusText.textContent = "Loading PDF...";
-
-      try {
-        const arrayBuffer = await currentFile.arrayBuffer();
-        const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-        const targetPages = parsePageRange(pageRangeInput.value, pdfDoc.numPages);
-
-        if (!targetPages.length) {
-          statusText.textContent = `No valid page numbers found (PDF has ${pdfDoc.numPages} page(s)).`;
-          convertBtn.disabled = false;
-          return;
-        }
-
-        const mimeType = formatSelect.value;
-        const ext = formatSelect.options[formatSelect.selectedIndex].dataset.ext;
-        const scale = parseFloat(scaleSelect.value);
-        const baseName = currentFile.name.replace(/\.pdf$/i, "") || "pdfspa-page";
-
-        for (let i = 0; i < targetPages.length; i++) {
-          const pageNum = targetPages[i];
-          statusText.textContent = `Rendering page ${pageNum} (${i + 1} of ${targetPages.length})...`;
-          const page = await pdfDoc.getPage(pageNum);
-          const viewport = page.getViewport({ scale });
-
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(viewport.width);
-          canvas.height = Math.round(viewport.height);
-          await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
-
-          const dataUrl =
-            mimeType === "image/jpeg"
-              ? canvas.toDataURL("image/jpeg", 0.92)
-              : canvas.toDataURL("image/png");
-
-          const card = document.createElement("div");
-          card.className = "page-card";
-
-          const img = document.createElement("img");
-          img.src = dataUrl;
-          img.alt = `Page ${pageNum}`;
-
-          const meta = document.createElement("div");
-          meta.className = "page-meta";
-          meta.textContent = `Page ${pageNum} • ${canvas.width}×${canvas.height}px`;
-
-          const dl = document.createElement("a");
-          dl.className = "btn-secondary";
-          dl.href = dataUrl;
-          dl.download = `${baseName}-page-${pageNum}.${ext}`;
-          dl.textContent = `Download ${ext.toUpperCase()}`;
-
-          card.appendChild(img);
-          card.appendChild(meta);
-          card.appendChild(dl);
-          resultsGrid.appendChild(card);
-        }
-
-        statusText.textContent = `Done! Converted ${targetPages.length} page(s).`;
-      } catch (err) {
-        console.error(err);
-        statusText.textContent = "Could not convert this PDF. Check that it is valid and unlocked.";
-      } finally {
-        convertBtn.disabled = false;
+        statusText.textContent = 'Error rendering PDF page. Make sure the PDF is not password-protected.';
+        renderBtn.disabled = false;
       }
     });
   </script>
