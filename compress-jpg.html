@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Compress PDF Under 2MB — pdfspa.com</title>
-  <meta name="description" content="Compress PDF files locally in your browser under 2MB for UAE visa, ICP, GDRFA, and Ejari portals. 100% private and zero paywalls." />
+  <title>Compress JPG Under 500KB — pdfspa.com</title>
+  <meta name="description" content="Compress JPG and PNG images under 500KB locally in your browser for UAE visa, ICP, GDRFA, and job portals. 100% private and zero paywalls." />
   <link rel="icon" type="image/png" href="/IMG_9458.png" />
   <style>
     :root { --bg: #FAF9F6; --surface: #FFFFFF; --accent: #2E6F5E; --accent-hover: #225447; --soft-mint: #E8F1EE; --text: #1E293B; --muted: #64748B; --border: #E2E8F0; }
@@ -59,30 +59,30 @@
   <main>
     <nav class="tool-row" aria-label="PDF Tools">
       <a href="/" class="tile">Merge PDF<span>Combine files</span></a>
-      <a href="/compress-pdf.html" class="tile active">Compress PDF<span>Under 2MB</span></a>
+      <a href="/compress-pdf.html" class="tile">Compress PDF<span>Under 2MB</span></a>
       <a href="/jpg-to-pdf.html" class="tile">JPG to PDF<span>Photos to PDF</span></a>
-      <a href="/compress-jpg.html" class="tile">Compress JPG<span>Under 500KB</span></a>
+      <a href="/compress-jpg.html" class="tile active">Compress JPG<span>Under 500KB</span></a>
       <a href="/pdf-to-image.html" class="tile">PDF to Image<span>JPG &amp; PNG pages</span></a>
       <a href="/rotate-pdf.html" class="tile">Rotate PDF<span>90° / 180° / 270°</span></a>
       <a href="/watermark-pdf.html" class="tile">Watermark PDF<span>Text &amp; blank stamp</span></a>
     </nav>
     <div class="tool-card">
-      <span class="tool-badge">FREE TOOL &bull; COMPRESS PDF</span>
-      <h1 style="font-size:1.45rem; margin-bottom:6px;">Compress PDF Under 2MB</h1>
-      <p style="color:var(--muted); font-size:0.95rem;">Shrink PDF scans and documents locally in your browser without server uploads.</p>
+      <span class="tool-badge">FREE TOOL &bull; COMPRESS JPG</span>
+      <h1 style="font-size:1.45rem; margin-bottom:6px;">Compress JPG &amp; PNG Under 500KB</h1>
+      <p style="color:var(--muted); font-size:0.95rem;">Shrink photos locally in your browser so they stay sharp and ready for portal uploads.</p>
       <div class="dropzone" id="dropzone">
-        <p style="font-weight:500;" id="fileLabel">Drag &amp; drop your PDF file here</p>
-        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">or click below to browse from your phone or computer</p>
-        <button type="button" class="btn" id="chooseBtn">Select PDF File</button>
-        <input type="file" id="fileInput" accept="application/pdf" style="display:none;" />
+        <p style="font-weight:500;" id="fileLabel">Tap or drop a JPG or PNG photo here</p>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">100% private—processed locally inside your browser</p>
+        <button type="button" class="btn" id="chooseBtn">Select Photo</button>
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,.jpg,.jpeg,.png" style="display:none;" />
       </div>
       <div class="controls">
-        <select id="levelSelect">
-          <option value="0.72">Balanced (Under 2MB target)</option>
-          <option value="0.55">Stronger Compression</option>
-          <option value="0.85">High Quality</option>
+        <select id="targetSelect">
+          <option value="500">Target Under 500KB</option>
+          <option value="200">Target Under 200KB</option>
+          <option value="100">Target Under 100KB</option>
         </select>
-        <button type="button" class="btn" id="compressBtn" disabled>Compress &amp; Download PDF</button>
+        <button type="button" class="btn" id="compressBtn" disabled>Compress &amp; Download JPG</button>
       </div>
       <p id="statusText" style="color:var(--accent); font-size:0.9rem; margin-top:12px; font-weight:500;"></p>
     </div>
@@ -101,14 +101,6 @@
     <div>&copy; 2026 pdfspa.com &bull; 100% Local &amp; Private</div>
   </footer>
   <script>
-    const pdfjsScript = document.createElement('script');
-    pdfjsScript.src = atob('aHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbS9hamF4L2xpYnMvcGRmLmpzLzMuMTEuMTc0L3BkZi5taW4uanM=');
-    document.head.appendChild(pdfjsScript);
-
-    const pdflibScript = document.createElement('script');
-    pdflibScript.src = atob('aHR0cHM6Ly91bnBrZy5jb20vcGRmLWxpYkAxLjE3LjEvZGlzdC9wZGYtbGliLm1pbi5qcw==');
-    document.head.appendChild(pdflibScript);
-
     const params = new URLSearchParams(window.location.search);
     const ref = (params.get('ref') || '').toLowerCase();
     const banner = document.getElementById('vipBanner');
@@ -124,15 +116,15 @@
     const chooseBtn = document.getElementById('chooseBtn');
     const dropzone = document.getElementById('dropzone');
     const fileLabel = document.getElementById('fileLabel');
-    const levelSelect = document.getElementById('levelSelect');
+    const targetSelect = document.getElementById('targetSelect');
     const compressBtn = document.getElementById('compressBtn');
     const statusText = document.getElementById('statusText');
     let selectedFile = null;
 
     function pickFile(files) {
-      if (files && files[0] && files[0].type === 'application/pdf') {
+      if (files && files[0] && (files[0].type === 'image/jpeg' || files[0].type === 'image/png' || /\.(jpe?g|png)$/i.test(files[0].name))) {
         selectedFile = files[0];
-        fileLabel.textContent = selectedFile.name + ' (' + (selectedFile.size / 1024 / 1024).toFixed(2) + ' MB)';
+        fileLabel.textContent = selectedFile.name + ' (' + Math.round(selectedFile.size / 1024) + ' KB)';
         compressBtn.disabled = false;
         statusText.textContent = '';
       }
@@ -145,45 +137,59 @@
     dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
     dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); pickFile(e.dataTransfer.files); });
 
+    function loadImage(file) {
+      return new Promise((resolve, reject) => {
+        const url = window['URL'].createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { window['URL'].revokeObjectURL(url); resolve(img); };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    function canvasToBlob(canvas, quality) {
+      return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
+    }
+
     compressBtn.addEventListener('click', async () => {
       try {
-        if (!selectedFile || !window.pdfjsLib || !window.PDFLib) {
-          statusText.textContent = 'Loading PDF engine... tap again in a second.';
-          return;
-        }
+        if (!selectedFile) return;
         compressBtn.disabled = true;
-        statusText.textContent = 'Compressing locally in your browser...';
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = atob('aHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbS9hamF4L2xpYnMvcGRmLmpzLzMuMTEuMTc0L3BkZi53b3JrZXIubWluLmpz');
-        const bytes = new Uint8Array(await selectedFile.arrayBuffer());
-        const srcPdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
-        const outPdf = await window.PDFLib.PDFDocument.create();
-        const quality = Number(levelSelect.value);
+        statusText.textContent = 'Compressing photo locally in your browser...';
+        const img = await loadImage(selectedFile);
+        const maxKb = Number(targetSelect.value);
+        let scale = 1;
+        let blob = null;
 
-        for (let i = 1; i <= srcPdf.numPages; i++) {
-          const page = await srcPdf.getPage(i);
-          const viewport = page.getViewport({ scale: 1.35 });
+        for (let step = 0; step < 6; step++) {
           const canvas = document.createElement('canvas');
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
           const ctx = canvas.getContext('2d');
-          await page.render({ canvasContext: ctx, viewport }).promise;
-          const jpgDataUrl = canvas.toDataURL('image/jpeg', quality);
-          const jpgBytes = await (await fetch(jpgDataUrl)).arrayBuffer();
-          const img = await outPdf.embedJpg(jpgBytes);
-          const outPage = outPdf.addPage([viewport.width, viewport.height]);
-          outPage.drawImage(img, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          let low = 0.25, high = 0.9;
+          for (let qStep = 0; qStep < 6; qStep++) {
+            const mid = (low + high) / 2;
+            const candidate = await canvasToBlob(canvas, mid);
+            if (!blob || candidate.size < blob.size) blob = candidate;
+            if (candidate.size / 1024 > maxKb) high = mid;
+            else { blob = candidate; low = mid; }
+          }
+          if (blob && blob.size / 1024 <= maxKb) break;
+          scale *= 0.8;
         }
 
-        const outBytes = await outPdf.save();
-        const blob = new Blob([outBytes], { type: 'application/pdf' });
         const link = document.createElement('a');
         link.href = window['URL'].createObjectURL(blob);
-        link.download = 'compressed-pdfspa.pdf';
+        link.download = 'compressed-pdfspa.jpg';
         link.click();
-        statusText.textContent = 'Done! New size: ' + (blob.size / 1024 / 1024).toFixed(2) + ' MB.';
+        statusText.textContent = 'Done! Compressed size: ' + Math.round(blob.size / 1024) + ' KB.';
         compressBtn.disabled = false;
       } catch (err) {
-        statusText.textContent = 'Error compressing PDF. Make sure it is not password-protected.';
+        statusText.textContent = 'Error compressing image. Try a standard JPG or PNG photo.';
         compressBtn.disabled = false;
       }
     });
