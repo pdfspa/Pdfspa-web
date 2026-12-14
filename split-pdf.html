@@ -3,154 +3,203 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Split &amp; Extract PDF Pages Free — Save Selected Pages | pdfspa</title>
-  <meta name="description" content="Extract specific pages or split a PDF into a new document right in your browser. 100% private, zero paywalls, zero sign-ups, files never leave your device." />
-  <meta property="og:image" content="https://pdfspa.com" />
+  <title>Split PDF — pdfspa.com</title>
+  <meta name="description" content="Extract specific pages or page ranges from a PDF locally in your browser. 100% private, zero paywalls, and files never leave your device." />
   <link rel="icon" type="image/png" href="/IMG_9458.png" />
   <style>
     :root { --bg: #FAF9F6; --surface: #FFFFFF; --accent: #2E6F5E; --accent-hover: #225447; --soft-mint: #E8F1EE; --text: #1E293B; --muted: #64748B; --border: #E2E8F0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; }
-    .nav-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.9rem; font-weight: 500; }
-    .nav-links a { color: var(--muted); text-decoration: none; padding: 6px 11px; border-radius: 8px; }
-    .nav-links a.active, .nav-links a:hover { color: var(--accent); background: var(--soft-mint); font-weight: 600; }
-    main { max-width: 820px; margin: 24px auto; padding: 0 20px; text-align: center; }
-    .hero-banner { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 24px; display: block; box-shadow: 0 4px 16px rgba(30, 41, 59, 0.04); }
-    .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px 24px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
+    .vip-banner { display: none; background: var(--accent); color: #fff; text-align: center; padding: 10px 16px; font-size: 0.9rem; font-weight: 500; }
+    header { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; }
+    .nav-inner { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand-link { text-decoration: none; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1; display: inline-flex; align-items: baseline; }
+    .word-pdf { color: #1E293B; font-weight: 800; }
+    .word-spa { color: #2E6F5E; font-weight: 800; }
+    .word-com { color: #C8102E; font-weight: 800; font-size: 1.45rem; }
+    .priv-pill { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--soft-mint); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+    main { max-width: 860px; margin: 18px auto; padding: 0 20px; text-align: center; }
+    .tool-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+    .tile { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 8px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.86rem; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 2px 8px rgba(30, 41, 59, 0.02); }
+    .tile span { font-size: 0.7rem; font-weight: 500; color: var(--muted); }
+    .tile:hover, .tile.active { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
+    .tile.active span { color: var(--accent); }
+    @media (max-width: 560px) {
+      .brand-link { font-size: 1.65rem; }
+      .word-com { font-size: 1.25rem; }
+      .tool-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .tile { padding: 10px 8px; font-size: 0.84rem; border-radius: 10px; }
+    }
+    .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
     .tool-badge { display: inline-block; background: var(--soft-mint); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; margin-bottom: 12px; }
-    .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 36px 20px; margin-top: 16px; cursor: pointer; background: var(--bg); transition: 0.2s; }
-    .dropzone:hover { border-color: var(--accent); background: var(--soft-mint); }
-    .page-input { width: 100%; max-width: 340px; padding: 12px 14px; font-size: 1rem; border: 1px solid #CBD5E1; border-radius: 8px; margin-top: 10px; text-align: center; background: var(--bg); }
-    .page-input:focus { outline: none; border-color: var(--accent); background: #fff; }
-    .btn { background: var(--accent); color: #fff; border: none; padding: 12px 24px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; margin-top: 16px; }
+    .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 32px 20px; margin-top: 16px; cursor: pointer; transition: all 0.2s ease; background: var(--bg); }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--soft-mint); }
+    .controls { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; align-items: center; }
+    input[type="text"] { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; background: var(--surface); color: var(--text); min-width: 220px; }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 12px 24px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: background 0.2s; display: inline-block; margin-top: 12px; }
     .btn:hover { background: var(--accent-hover); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .result-box { display: none; margin-top: 20px; padding: 16px; background: var(--soft-mint); border-radius: 10px; color: var(--accent); font-weight: 500; }
-    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 40px 20px; }
+    .home-fab { position: fixed; right: 18px; bottom: 18px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 10px 16px; border-radius: 999px; box-shadow: 0 6px 18px rgba(30, 41, 59, 0.18); z-index: 50; }
+    footer { background: var(--surface); border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem; padding: 30px 20px 76px; margin-top: 36px; }
+    .footer-links { max-width: 860px; margin: 0 auto 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
+    .footer-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: var(--accent); text-decoration: underline; }
   </style>
 </head>
 <body>
+  <div id="vipBanner" class="vip-banner"></div>
   <header>
     <div class="nav-inner">
-      <a href="/" style="text-decoration:none; display:inline-flex; align-items:center;">
-        <span style="font-size:2.2rem; letter-spacing:-0.03em; line-height:1;">
-          <strong style="font-weight:800; color:#1E293B;">pdf</strong><span style="font-weight:700; color:#2E6F5E;">spa</span>
-        </span>
+      <a href="/" class="brand-link" aria-label="pdfspa.com Home">
+        <span class="word-pdf">pdf</span><span class="word-spa">spa</span><span class="word-com">.com</span>
       </a>
-      <nav class="nav-links">
-        <a href="/">Merge PDF</a>
-        <a href="/compress-pdf.html">Compress PDF</a>
-        <a href="/jpg-to-pdf.html">JPG to PDF</a>
-        <a href="/compress-jpg.html">Compress JPG</a>
-        <a href="/split-pdf.html" class="active">Split PDF</a>
-      </nav>
+      <span class="priv-pill">100% Local &amp; Private</span>
     </div>
   </header>
   <main>
-    <img src="/pdfspa-banner.png" alt="pdfspa — A stress-free spa for your PDFs" class="hero-banner" />
+    <nav class="tool-row" aria-label="PDF Tools">
+      <a href="/" class="tile">Merge PDF<span>Combine files</span></a>
+      <a href="/compress-pdf.html" class="tile">Compress PDF<span>Under 2MB</span></a>
+      <a href="/jpg-to-pdf.html" class="tile">JPG to PDF<span>Photos to PDF</span></a>
+      <a href="/compress-jpg.html" class="tile">Compress JPG<span>Under 500KB</span></a>
+      <a href="/pdf-to-image.html" class="tile">PDF to Image<span>JPG &amp; PNG pages</span></a>
+      <a href="/rotate-pdf.html" class="tile">Rotate PDF<span>90° / 180° / 270°</span></a>
+      <a href="/watermark-pdf.html" class="tile">Watermark PDF<span>Text &amp; blank stamp</span></a>
+      <a href="/split-pdf.html" class="tile active">Split PDF<span>Extract pages</span></a>
+    </nav>
     <div class="tool-card">
-      <span class="tool-badge">FREE TOOL &bull; SPLIT &amp; EXTRACT PDF</span>
-      <h1 style="font-size:1.45rem; margin-bottom:6px;">Extract Pages or Split a PDF</h1>
-      <p style="color:var(--muted); font-size:0.95rem;">Pull out a single visa page, Emirates ID copy, or specific contract pages—100% locally in your browser.</p>
-      <div class="dropzone" onclick="document.getElementById('splitFile').click()">
-        <p style="font-weight:500;">Tap to select a PDF file</p>
-        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">Files never leave your phone or computer</p>
-        <button type="button" class="btn">Choose PDF File</button>
-        <input type="file" id="splitFile" accept="application/pdf" style="display:none;" />
+      <span class="tool-badge">FREE TOOL &bull; SPLIT PDF</span>
+      <h1 style="font-size:1.45rem; margin-bottom:6px;">Split &amp; Extract PDF Pages</h1>
+      <p style="color:var(--muted); font-size:0.95rem;">Extract specific pages or ranges (such as <code>1-2, 4</code>) into a new PDF locally in your browser.</p>
+      <div class="dropzone" id="dropzone">
+        <p style="font-weight:500;" id="fileLabel">Drag &amp; drop your PDF file here</p>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">or click below to browse from your phone or computer</p>
+        <button type="button" class="btn" id="chooseBtn">Choose PDF File</button>
+        <input type="file" id="fileInput" accept="application/pdf" style="display:none;" />
       </div>
-      <div id="controls" style="display:none; margin-top:20px;">
-        <p id="fileMeta" style="font-weight:600; font-size:0.95rem;"></p>
-        <p style="color:var(--muted); font-size:0.85rem; margin-top:8px;">Enter page numbers or ranges (e.g., <strong>1</strong> or <strong>1-3, 5</strong>):</p>
-        <input type="text" id="pageRange" class="page-input" placeholder="e.g. 1-2, 4" />
-        <br />
-        <button type="button" class="btn" id="splitBtn">Extract &amp; Download PDF</button>
-        <p id="statusMsg" style="color:var(--muted); font-size:0.9rem; margin-top:10px;"></p>
+      <div class="controls">
+        <input type="text" id="rangeInput" value="1" placeholder="Pages e.g. 1-2, 4" />
+        <button type="button" class="btn" id="splitBtn" disabled>Extract &amp; Download PDF</button>
       </div>
-      <div id="resultBox" class="result-box"></div>
+      <p id="statusText" style="color:var(--accent); font-size:0.9rem; margin-top:12px; font-weight:500;"></p>
     </div>
   </main>
-  <footer>&copy; 2026 pdfspa.com &bull; 100% Client-Side Privacy</footer>
+  <a href="/" class="home-fab" aria-label="Go to Home">Home</a>
+  <footer>
+    <div class="footer-links" aria-label="Footer navigation">
+      <a href="/about-us.html">About Us</a>
+      <a href="/contact-us.html">Contact Us</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+      <a href="/cookie-policy.html">Cookie Policy</a>
+      <a href="/terms-and-conditions.html">Terms and Conditions</a>
+      <a href="/our-story.html">Our Story</a>
+    </div>
+    <div>&copy; 2026 pdfspa.com &bull; 100% Local &amp; Private</div>
+  </footer>
   <script>
     const libScript = document.createElement('script');
     libScript.src = atob('aHR0cHM6Ly91bnBrZy5jb20vcGRmLWxpYkAxLjE3LjEvZGlzdC9wZGYtbGliLm1pbi5qcw==');
     document.head.appendChild(libScript);
 
-    let loadedBytes = null, totalPages = 0, originalName = '';
-    document.getElementById('splitFile').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const status = document.getElementById('statusMsg');
-      document.getElementById('resultBox').style.display = 'none';
-      if (!window.PDFLib) {
-        alert('PDF engine is still loading—please wait 2 seconds and try again.');
-        return;
-      }
-      try {
-        originalName = file.name;
-        loadedBytes = await file.arrayBuffer();
-        const pdfDoc = await PDFLib.PDFDocument.load(loadedBytes);
-        totalPages = pdfDoc.getPageCount();
-        document.getElementById('fileMeta').textContent = `${file.name} (${totalPages} total pages)`;
-        document.getElementById('pageRange').value = totalPages > 1 ? '1' : '1';
-        document.getElementById('controls').style.display = 'block';
-        status.textContent = '';
-      } catch (err) {
-        alert('Could not read this PDF. Make sure it is not password-protected.');
-      }
-    });
-
-    function parsePageIndices(input, max) {
-      const indices = new Set();
-      const parts = input.split(',');
-      for (const part of parts) {
-        const trimmed = part.trim();
-        if (!trimmed) continue;
-        if (trimmed.includes('-')) {
-          const [startStr, endStr] = trimmed.split('-');
-          const start = parseInt(startStr, 10), end = parseInt(endStr, 10);
-          if (isNaN(start) || isNaN(end) || start < 1 || end > max || start > end) return null;
-          for (let p = start; p <= end; p++) indices.add(p - 1);
-        } else {
-          const pageNum = parseInt(trimmed, 10);
-          if (isNaN(pageNum) || pageNum < 1 || pageNum > max) return null;
-          indices.add(pageNum - 1);
-        }
-      }
-      return Array.from(indices);
+    const params = new URLSearchParams(window.location.search);
+    const ref = (params.get('ref') || '').toLowerCase();
+    const banner = document.getElementById('vipBanner');
+    if (ref === 'uaecentre' || ref === 'uaecenter') {
+      banner.textContent = 'Welcome UAE Centre reader! Enjoy unlimited, ad-free PDF tools.';
+      banner.style.display = 'block';
+    } else if (ref === 'gulfmalayali') {
+      banner.textContent = 'Welcome GulfMalayali reader! Enjoy unlimited, ad-free PDF tools.';
+      banner.style.display = 'block';
     }
 
-    document.getElementById('splitBtn').addEventListener('click', async () => {
-      const btn = document.getElementById('splitBtn');
-      const status = document.getElementById('statusMsg');
-      const resultBox = document.getElementById('resultBox');
-      const rangeStr = document.getElementById('pageRange').value;
-      const selectedIndices = parsePageIndices(rangeStr, totalPages);
-      if (!selectedIndices || selectedIndices.length === 0) {
-        status.textContent = `Please enter valid page numbers between 1 and ${totalPages} (e.g., 1-2, 4).`;
-        return;
+    const fileInput = document.getElementById('fileInput');
+    const chooseBtn = document.getElementById('chooseBtn');
+    const dropzone = document.getElementById('dropzone');
+    const fileLabel = document.getElementById('fileLabel');
+    const rangeInput = document.getElementById('rangeInput');
+    const splitBtn = document.getElementById('splitBtn');
+    const statusText = document.getElementById('statusText');
+    let selectedFile = null;
+    let totalPages = 0;
+
+    async function pickFile(files) {
+      if (files && files[0] && files[0].type === 'application/pdf') {
+        selectedFile = files[0];
+        statusText.textContent = '';
+        fileLabel.textContent = selectedFile.name + ' (' + (selectedFile.size / 1024 / 1024).toFixed(2) + ' MB)';
+        if (window.PDFLib) {
+          try {
+            const doc = await PDFLib.PDFDocument.load(await selectedFile.arrayBuffer());
+            totalPages = doc.getPageCount();
+            fileLabel.textContent += ` • ${totalPages} pages`;
+          } catch (_) { totalPages = 0; }
+        }
+        splitBtn.disabled = false;
       }
+    }
+
+    chooseBtn.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', (e) => { if (e.target !== chooseBtn) fileInput.click(); });
+    fileInput.addEventListener('change', (e) => pickFile(e.target.files));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); pickFile(e.dataTransfer.files); });
+
+    function parsePageIndices(text, total) {
+      const indices = [];
+      for (const part of (text || '').split(',')) {
+        const p = part.trim();
+        if (!p) continue;
+        if (p.includes('-')) {
+          const [startStr, endStr] = p.split('-');
+          const a = Number(startStr);
+          const b = Number(endStr);
+          if (Number.isInteger(a) && Number.isInteger(b) && a >= 1 && b >= a) {
+            for (let n = a; n <= Math.min(b, total); n++) {
+              if (!indices.includes(n - 1)) indices.push(n - 1);
+            }
+          }
+        } else {
+          const n = Number(p);
+          if (Number.isInteger(n) && n >= 1 && n <= total && !indices.includes(n - 1)) {
+            indices.push(n - 1);
+          }
+        }
+      }
+      return indices;
+    }
+
+    splitBtn.addEventListener('click', async () => {
       try {
-        btn.disabled = true;
-        status.textContent = 'Extracting pages locally in your browser...';
-        const srcDoc = await PDFLib.PDFDocument.load(loadedBytes);
-        const newDoc = await PDFLib.PDFDocument.create();
-        const copied = await newDoc.copyPages(srcDoc, selectedIndices);
-        copied.forEach(p => newDoc.addPage(p));
-        const outBytes = await newDoc.save();
-        const blob = new Blob([outBytes], { type: 'application/pdf' });
+        if (!selectedFile || !window.PDFLib) {
+          statusText.textContent = 'Loading PDF library... tap again in a second.';
+          return;
+        }
+        splitBtn.disabled = true;
+        statusText.textContent = 'Extracting pages locally in your browser...';
+        const { PDFDocument } = PDFLib;
+        const srcDoc = await PDFDocument.load(await selectedFile.arrayBuffer());
+        const indices = parsePageIndices(rangeInput.value, srcDoc.getPageCount());
+        if (!indices.length) {
+          statusText.textContent = `Enter valid page numbers between 1 and ${srcDoc.getPageCount()}.`;
+          splitBtn.disabled = false;
+          return;
+        }
+        const outDoc = await PDFDocument.create();
+        const copied = await outDoc.copyPages(srcDoc, indices);
+        copied.forEach((page) => outDoc.addPage(page));
+        const bytes = await outDoc.save();
+        const blob = new Blob([bytes], { type: 'application/pdf' });
         const link = document.createElement('a');
         link.href = window['URL'].createObjectURL(blob);
-        link.download = 'extracted-' + originalName;
+        link.download = 'split-pdfspa.pdf';
         link.click();
-        status.textContent = '';
-        resultBox.innerHTML = `Extracted <strong>${selectedIndices.length} page(s)</strong> into a new PDF!`;
-        resultBox.style.display = 'block';
-        btn.disabled = false;
+        statusText.textContent = `Done! Extracted ${indices.length} page(s).`;
+        splitBtn.disabled = false;
       } catch (err) {
-        status.textContent = 'Error extracting pages from this PDF.';
-        btn.disabled = false;
+        statusText.textContent = 'Error splitting PDF. Make sure it is not password-protected.';
+        splitBtn.disabled = false;
       }
     });
   </script>
