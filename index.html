@@ -18,11 +18,14 @@
     header { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px; }
     .nav-inner { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .brand-wrap { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; background: transparent; }
-    .brand-logo { height: 44px; width: auto; max-width: 72px; object-fit: contain; background: transparent; border: none; border-radius: 0; display: block; }
-    .brand-link { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); line-height: 1; }
-    .tld-g { color: #00732F; font-weight: 800; }
-    .tld-b { color: #0F172A; font-weight: 800; }
-    .tld-r { color: #C8102E; font-weight: 800; }
+    .brand-svg { height: 42px; width: auto; flex-shrink: 0; display: block; }
+    .brand-link { font-size: 1.72rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1; display: inline-flex; align-items: baseline; }
+    .word-pdf { color: #1E293B; font-weight: 800; }
+    .word-spa { color: #2E6F5E; font-weight: 700; }
+    .tld-wrap { margin-left: 1px; font-size: 1.35rem; font-weight: 800; }
+    .tld-g { color: #00732F; }
+    .tld-r { color: #C8102E; }
+    .tld-b { color: #0F172A; }
     .priv-pill { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--soft-mint); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
     main { max-width: 860px; margin: 20px auto; padding: 0 20px; text-align: center; }
     .hero-banner { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 18px; display: block; box-shadow: 0 4px 16px rgba(30, 41, 59, 0.04); }
@@ -32,8 +35,9 @@
     .tile:hover, .tile.active { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
     .tile.active span { color: var(--accent); }
     @media (max-width: 560px) {
-      .brand-logo { height: 38px; max-width: 62px; }
+      .brand-svg { height: 36px; }
       .brand-link { font-size: 1.48rem; }
+      .tld-wrap { font-size: 1.18rem; }
       .tool-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
       .tile { padding: 11px 8px; font-size: 0.84rem; border-radius: 10px; }
     }
@@ -61,9 +65,16 @@
   <div id="vipBanner" class="vip-banner"></div>
   <header>
     <div class="nav-inner">
-      <a href="/" class="brand-wrap">
-        <img src="/IMG_9458.png" alt="pdfspa logo" class="brand-logo" />
-        <span class="brand-link">pdfspa<span class="tld-g">.</span><span class="tld-r">c</span><span class="tld-b">o</span><span class="tld-g">m</span></span>
+      <a href="/" class="brand-wrap" aria-label="pdfspa.com Home">
+        <svg class="brand-svg" viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 6H40L54 20V64C54 67.3137 51.3137 70 48 70H12C8.68629 70 6 67.3137 6 64V12C6 8.68629 8.68629 6 12 6Z" stroke="#23362E" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M40 6V20H54" stroke="#23362E" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M15 62C15 44 26 32 45 30C45 47 33 57 15 62Z" stroke="#2E6F5E" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M15 62C23 53 31 45 41 36" stroke="#2E6F5E" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-link">
+          <span class="word-pdf">pdf</span><span class="word-spa">spa</span><span class="tld-wrap"><span class="tld-g">.</span><span class="tld-r">c</span><span class="tld-b">o</span><span class="tld-g">m</span></span>
+        </span>
       </a>
       <span class="priv-pill">100% Local &amp; Private</span>
     </div>
