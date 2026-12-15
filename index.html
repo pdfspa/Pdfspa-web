@@ -10,7 +10,6 @@
   <meta property="og:image" content="https://pdfspa.com/IMG_9531.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/IMG_9458.png" />
-  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
   <style>
     :root {
       --bg: #FAF9F6;
@@ -154,10 +153,18 @@
       justify-content: space-between;
       align-items: center;
       font-size: 0.9rem;
+      gap: 12px;
     }
     .action-area {
       display: none;
       margin-top: 8px;
+    }
+    .button-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .btn-primary {
       background: var(--accent);
@@ -175,6 +182,20 @@
     .btn-primary:disabled {
       opacity: 0.5;
       cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--soft-mint);
     }
     .status-text {
       margin-top: 10px;
@@ -220,7 +241,10 @@
     <ul id="fileList" class="file-list"></ul>
 
     <div id="actionArea" class="action-area">
-      <button type="button" id="mergeBtn" class="btn-primary" disabled>Merge PDFs</button>
+      <div class="button-group">
+        <button type="button" id="mergeBtn" class="btn-primary" disabled>Merge PDFs</button>
+        <button type="button" id="clearBtn" class="btn-secondary">Clear</button>
+      </div>
       <p id="statusText" class="status-text"></p>
     </div>
   </main>
@@ -243,95 +267,52 @@
     const fileList = document.getElementById('fileList');
     const actionArea = document.getElementById('actionArea');
     const mergeBtn = document.getElementById('mergeBtn');
+    const clearBtn = document.getElementById('clearBtn');
     const statusText = document.getElementById('statusText');
     let selectedFiles = [];
+    let pdfLibReady = typeof window.PDFLib !== 'undefined';
 
-    function handleFiles(files) {
-      for (const file of files) {
-        if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
-          selectedFiles.push(file);
+    function loadScriptWithFallback(urls, onReady, onFail) {
+      let index = 0;
+      function tryNext() {
+        if (typeof window.PDFLib !== 'undefined') {
+          pdfLibReady = true;
+          onReady();
+          return;
         }
+        if (index >= urls.length) {
+          onFail();
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = urls[index++];
+        script.async = true;
+        script.onload = () => {
+          if (typeof window.PDFLib !== 'undefined') {
+            pdfLibReady = true;
+            onReady();
+          } else {
+            tryNext();
+          }
+        };
+        script.onerror = tryNext;
+        document.head.appendChild(script);
       }
-      renderFileList();
+      tryNext();
     }
 
-    function renderFileList() {
-      fileList.innerHTML = '';
-      selectedFiles.forEach((file, idx) => {
-        const li = document.createElement('li');
-        const nameSpan = document.createElement('span');
-        nameSpan.textContent = `${idx + 1}. ${file.name}`;
-        const sizeSpan = document.createElement('span');
-        sizeSpan.style.color = '#64748B';
-        sizeSpan.textContent = `${(file.size / 1024 / 1024).toFixed(2)} MB`;
-        li.appendChild(nameSpan);
-        li.appendChild(sizeSpan);
-        fileList.appendChild(li);
-      });
-
-      if (selectedFiles.length === 1) {
-        statusText.textContent = 'Add at least 1 more PDF to merge.';
-        actionArea.style.display = 'block';
-        mergeBtn.disabled = true;
-      } else if (selectedFiles.length >= 2) {
-        statusText.textContent = '';
-        actionArea.style.display = 'block';
-        mergeBtn.disabled = false;
-      } else {
-        actionArea.style.display = 'none';
-      }
-    }
-
-    dropzone.addEventListener('click', () => fileInput.click());
-    dropzone.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        fileInput.click();
-      }
-    });
-    fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
-    dropzone.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      dropzone.classList.add('dragover');
-    });
-    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-    dropzone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropzone.classList.remove('dragover');
-      handleFiles(e.dataTransfer.files);
-    });
-
-    mergeBtn.addEventListener('click', async () => {
-      if (typeof window.PDFLib === 'undefined') {
-        statusText.textContent = 'PDF library is still loading. Please try again in a moment.';
-        return;
-      }
-      try {
-        mergeBtn.disabled = true;
-        statusText.textContent = 'Merging locally in your browser...';
-        const { PDFDocument } = window.PDFLib;
-        const mergedPdf = await PDFDocument.create();
-        for (const file of selectedFiles) {
-          const bytes = await file.arrayBuffer();
-          const pdf = await PDFDocument.load(bytes);
-          const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
-          copiedPages.forEach((page) => mergedPdf.addPage(page));
+    loadScriptWithFallback(
+      [
+        'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+        'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'
+      ],
+      () => {
+        if (selectedFiles.length >= 2) {
+          mergeBtn.disabled = false;
+          if (statusText.textContent.includes('loading')) {
+            statusText.textContent = '';
+          }
         }
-        const mergedBytes = await mergedPdf.save();
-        const blob = new Blob([mergedBytes], { type: 'application/pdf' });
-        const url = window.URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'merged-pdfspa.pdf';
-        link.click();
-        setTimeout(() => window.URL.revokeObjectURL(url), 1000);
-        statusText.textContent = 'Done! Your merged PDF has downloaded.';
-        mergeBtn.disabled = false;
-      } catch (err) {
-        statusText.textContent = 'Error reading one of the PDFs. Make sure it is not password-protected.';
-        mergeBtn.disabled = false;
-      }
-    });
-  </script>
-</body>
-</html>
+      },
+      () => {
+        statusText.textContent = 'Could not
