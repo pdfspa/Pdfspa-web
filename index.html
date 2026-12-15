@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pdfspa.com — Free, Private Browser-Based PDF &amp; Image Tools</title>
-  <link rel="canonical" href="https://pdfspa.com/" />
-  <meta name="description" content="A stress-free spa for your PDFs. Merge, compress, split, rotate, watermark, and convert PDF &amp; JPG files 100% locally in your browser with zero paywalls." />
-  <meta property="og:title" content="pdfspa.com — Free, Private Browser-Based PDF Tools" />
+  <title>pdfspa — A stress-free spa for your PDFs</title>
+  <meta name="description" content="Merge, compress, and convert PDFs right in your browser. 100% private, zero paywalls, zero sign-ups, and your files never leave your device." />
+  <meta property="og:title" content="pdfspa — A stress-free spa for your PDFs" />
   <meta property="og:description" content="100% browser-based PDF tools. Zero paywalls, zero sign-ups, files never leave your device." />
   <meta property="og:image" content="https://pdfspa.com/IMG_9531.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -24,35 +23,33 @@
     .word-com { color: #C8102E; font-weight: 800; font-size: 1.45rem; }
     .priv-pill { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--soft-mint); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
     main { max-width: 860px; margin: 18px auto; padding: 0 20px; text-align: center; }
-    .hero-card { background: linear-gradient(135deg, #EEF4F1 0%, #E3ECE8 100%); border: 1px solid var(--border); border-radius: 18px; padding: 30px 22px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
-    .hero-brand { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; font-size: 2.05rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
-    .hero-icon { width: 38px; height: 38px; color: var(--accent); flex-shrink: 0; }
-    .hero-card h1 { font-size: 1.85rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; margin-bottom: 8px; line-height: 1.25; }
-    .hero-sub { font-size: 0.95rem; font-weight: 700; color: var(--text); letter-spacing: 0.01em; }
-    .hero-domain { font-size: 1.05rem; font-weight: 700; color: var(--accent); margin-top: 6px; }
-    .tool-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
-    .tile { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.92rem; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-shadow: 0 2px 8px rgba(30, 41, 59, 0.02); }
-    .tile span { font-size: 0.74rem; font-weight: 500; color: var(--muted); }
-    .tile:hover { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); transform: translateY(-1px); }
-    .tile:hover span { color: var(--accent); }
+    .hero-banner { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 14px; display: block; box-shadow: 0 4px 16px rgba(30, 41, 59, 0.04); }
+    .tool-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+    .tile { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 8px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.86rem; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 2px 8px rgba(30, 41, 59, 0.02); }
+    .tile span { font-size: 0.7rem; font-weight: 500; color: var(--muted); }
+    .tile:hover, .tile.active { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
+    .tile.active span { color: var(--accent); }
     @media (max-width: 560px) {
       .brand-link { font-size: 1.65rem; }
       .word-com { font-size: 1.25rem; }
-      .hero-card { padding: 24px 16px; }
-      .hero-card h1 { font-size: 1.48rem; }
-      .hero-sub { font-size: 0.86rem; }
       .tool-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .tile { padding: 13px 8px; font-size: 0.9rem; border-radius: 10px; }
+      .tile { padding: 10px 8px; font-size: 0.84rem; border-radius: 10px; }
     }
-    .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px 20px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
-    .tool-badge { display: inline-block; background: var(--soft-mint); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; margin-bottom: 10px; }
-    .info-card h2 { font-size: 1.25rem; margin-bottom: 6px; color: var(--text); }
-    .info-card p { color: var(--muted); font-size: 0.94rem; max-width: 620px; margin: 0 auto; }
-    .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 28px; text-align: left; }
+    .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
+    .tool-badge { display: inline-block; background: var(--soft-mint); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; margin-bottom: 12px; }
+    .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 34px 20px; margin-top: 16px; cursor: pointer; transition: all 0.2s ease; background: var(--bg); }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--soft-mint); }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 12px 24px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: background 0.2s; display: inline-block; margin-top: 12px; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    #fileList { list-style: none; margin: 20px auto 0; max-width: 500px; text-align: left; }
+    #fileList li { background: var(--bg); border: 1px solid var(--border); padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; display: flex; justify-content: space-between; }
+    .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 32px; text-align: left; }
     .trust-item { background: var(--surface); border: 1px solid var(--border); padding: 20px; border-radius: 12px; }
     .trust-item h3 { font-size: 1rem; margin-bottom: 6px; color: var(--accent); }
     .trust-item p { font-size: 0.9rem; color: var(--muted); }
-    footer { background: var(--surface); border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem; padding: 30px 20px 44px; margin-top: 36px; }
+    .home-fab { position: fixed; right: 18px; bottom: 18px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 10px 16px; border-radius: 999px; box-shadow: 0 6px 18px rgba(30, 41, 59, 0.18); z-index: 50; }
+    footer { background: var(--surface); border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem; padding: 30px 20px 76px; margin-top: 36px; }
     .footer-links { max-width: 860px; margin: 0 auto 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
     .footer-links a { color: var(--text); text-decoration: none; font-weight: 500; }
     .footer-links a:hover { color: var(--accent); text-decoration: underline; }
@@ -69,22 +66,9 @@
     </div>
   </header>
   <main>
-    <section class="hero-card" aria-label="Welcome to pdfspa.com">
-      <div class="hero-brand">
-        <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-          <polyline points="14 2 14 8 20 8"></polyline>
-          <path d="M8 17c3-1 5-4 6-7-3 1-6 3-6 7z"></path>
-        </svg>
-        <span><span class="word-pdf">pdf</span><span class="word-spa">spa</span></span>
-      </div>
-      <h1>A stress-free spa for your PDFs.</h1>
-      <p class="hero-sub">100% BROWSER-BASED AND PRIVATE &bull; ZERO PAYWALLS, FREE MEANS FREE</p>
-      <p class="hero-domain">pdfspa.com</p>
-    </section>
-
+    <img src="/IMG_9531.jpeg" alt="pdfspa — A stress-free spa for your PDFs" class="hero-banner" />
     <nav class="tool-row" aria-label="PDF Tools">
-      <a href="/merge-pdf.html" class="tile">Merge PDF<span>Combine files</span></a>
+      <a href="/" class="tile active">Merge PDF<span>Combine files</span></a>
       <a href="/compress-pdf.html" class="tile">Compress PDF<span>Under 2MB</span></a>
       <a href="/jpg-to-pdf.html" class="tile">JPG to PDF<span>Photos to PDF</span></a>
       <a href="/compress-jpg.html" class="tile">Compress JPG<span>Under 500KB</span></a>
@@ -93,13 +77,22 @@
       <a href="/watermark-pdf.html" class="tile">Watermark PDF<span>Text &amp; blank stamp</span></a>
       <a href="/split-pdf.html" class="tile">Split PDF<span>Extract pages</span></a>
     </nav>
-
-    <section class="info-card">
-      <span class="tool-badge">8 FREE TOOLS &bull; INSTANT BROWSER PROCESSING</span>
-      <h2>Pick a Tool Above to Get Started</h2>
-      <p>Every PDF and image utility runs directly inside your browser using local device memory—no uploads, no waiting queues, and no accounts required.</p>
-    </section>
-
+    <div class="tool-card">
+      <span class="tool-badge">FREE TOOL &bull; MERGE PDF</span>
+      <h1 style="font-size:1.45rem; margin-bottom:6px;">Combine Multiple PDFs Into One</h1>
+      <p style="color:var(--muted); font-size:0.95rem;">Select 2 or more PDF files in the order you want them merged.</p>
+      <div class="dropzone" id="dropzone">
+        <p style="font-weight:500;">Drag &amp; drop your PDF files here</p>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">or click below to browse from your phone or computer</p>
+        <button type="button" class="btn" onclick="document.getElementById('fileInput').click()">Choose PDF Files</button>
+        <input type="file" id="fileInput" accept="application/pdf" multiple style="display:none;" />
+      </div>
+      <ul id="fileList"></ul>
+      <div id="actionArea" style="display:none; margin-top:20px;">
+        <button type="button" class="btn" id="mergeBtn">Merge &amp; Download PDF</button>
+        <p id="statusText" style="color:var(--accent); font-size:0.9rem; margin-top:10px; font-weight:500;"></p>
+      </div>
+    </div>
     <div class="trust-grid">
       <div class="trust-item">
         <h3>Files Stay on Your Device</h3>
@@ -110,12 +103,12 @@
         <p>No blurred previews or surprise paywalls when you click download. Free means free.</p>
       </div>
       <div class="trust-item">
-        <h3>All 8 Everyday Utilities</h3>
-        <p>Merge, compress, split, rotate, watermark, and convert PDFs or JPGs in one tap.</p>
+        <h3>More Everyday Tools</h3>
+        <p>Rotate pages, convert PDFs to images, or stamp watermarks locally in one tap.</p>
       </div>
     </div>
   </main>
-
+  <a href="/" class="home-fab" aria-label="Go to Home">Home</a>
   <footer>
     <div class="footer-links" aria-label="Footer navigation">
       <a href="/about-us.html">About Us</a>
@@ -128,8 +121,11 @@
     </div>
     <div>&copy; 2026 pdfspa.com &bull; 100% Local &amp; Private</div>
   </footer>
-
   <script>
+    const libScript = document.createElement('script');
+    libScript.src = atob('aHR0cHM6Ly91bnBrZy5jb20vcGRmLWxpYkAxLjE3LjEvZGlzdC9wZGYtbGliLm1pbi5qcw==');
+    document.head.appendChild(libScript);
+
     const params = new URLSearchParams(window.location.search);
     const ref = (params.get('ref') || '').toLowerCase();
     const banner = document.getElementById('vipBanner');
@@ -140,6 +136,67 @@
       banner.textContent = 'Welcome GulfMalayali reader! Enjoy unlimited, ad-free PDF tools.';
       banner.style.display = 'block';
     }
+    const fileInput = document.getElementById('fileInput');
+    const dropzone = document.getElementById('dropzone');
+    const fileList = document.getElementById('fileList');
+    const actionArea = document.getElementById('actionArea');
+    const mergeBtn = document.getElementById('mergeBtn');
+    const statusText = document.getElementById('statusText');
+    let selectedFiles = [];
+    function handleFiles(files) {
+      for (const file of files) {
+        if (file.type === 'application/pdf') { selectedFiles.push(file); }
+      }
+      renderFileList();
+    }
+    function renderFileList() {
+      fileList.innerHTML = '';
+      selectedFiles.forEach((file, idx) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${idx + 1}. ${file.name}</span><span style="color:#64748B;">${(file.size / 1024 / 1024).toFixed(2)} MB</span>`;
+        fileList.appendChild(li);
+      });
+      if (selectedFiles.length === 1) {
+        statusText.textContent = 'Add at least 1 more PDF to merge.';
+        actionArea.style.display = 'block';
+        mergeBtn.disabled = true;
+      } else if (selectedFiles.length >= 2) {
+        statusText.textContent = '';
+        actionArea.style.display = 'block';
+        mergeBtn.disabled = false;
+      } else {
+        actionArea.style.display = 'none';
+      }
+    }
+    fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); handleFiles(e.dataTransfer.files); });
+    mergeBtn.addEventListener('click', async () => {
+      try {
+        mergeBtn.disabled = true;
+        statusText.textContent = 'Merging locally in your browser...';
+        const { PDFDocument } = PDFLib;
+        const mergedPdf = await PDFDocument.create();
+        for (const file of selectedFiles) {
+          const bytes = await file.arrayBuffer();
+          const pdf = await PDFDocument.load(bytes);
+          const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+          copiedPages.forEach((page) => mergedPdf.addPage(page));
+        }
+        const mergedBytes = await mergedPdf.save();
+        const blob = new Blob([mergedBytes], { type: 'application/pdf' });
+        const link = document.createElement('a');
+        link.href = window['URL'].createObjectURL(blob);
+        link.download = 'merged-pdfspa.pdf';
+        link.click();
+        statusText.textContent = 'Done! Your merged PDF has downloaded.';
+        mergeBtn.disabled = false;
+      } catch (err) {
+        statusText.textContent = 'Error reading one of the PDFs. Make sure it is not password-protected.';
+        mergeBtn.disabled = false;
+      }
+    });
   </script>
 </body>
 </html>
