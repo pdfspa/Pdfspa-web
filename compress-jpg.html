@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Compress JPG Under 500KB — pdfspa.com</title>
-  <meta name="description" content="Compress JPG photos right in your browser to reduce file size while keeping clear quality. 100% private, zero paywalls, and files never leave your device." />
+  <title>Compress PDF (1MB, 500KB, 200KB, 100KB) — pdfspa.com</title>
+  <meta name="description" content="Optimize or compress PDF files to 1MB, 500KB, 200KB, or 100KB right in your browser. 100% private, zero paywalls, and files never leave your device." />
   <link rel="icon" type="image/png" href="/IMG_9458.png" />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root { --bg: #FAF9F6; --surface: #FFFFFF; --accent: #2E6F5E; --accent-hover: #225447; --soft-mint: #E8F1EE; --text: #1E293B; --muted: #64748B; --border: #E2E8F0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,9 +36,14 @@
     .tool-badge { display: inline-block; background: var(--soft-mint); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; margin-bottom: 12px; }
     .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 30px 20px; margin-top: 16px; cursor: pointer; transition: all 0.2s ease; background: var(--bg); }
     .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--soft-mint); }
-    .option-row { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; }
-    .preset-btn { border: 1.5px solid var(--border); background: var(--bg); color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
-    .preset-btn.selected { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
+    .preset-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 620px; margin: 18px auto 0; }
+    .preset-btn { border: 1.5px solid var(--border); background: var(--bg); color: var(--text); padding: 10px 10px; border-radius: 10px; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .preset-btn span { font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+    .preset-btn:hover, .preset-btn.selected { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
+    .preset-btn.selected span { color: var(--accent); }
+    @media (max-width: 560px) {
+      .preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    }
     .btn { background: var(--accent); color: #fff; border: none; padding: 12px 24px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: background 0.2s; display: inline-block; margin-top: 18px; }
     .btn:hover { background: var(--accent-hover); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -60,9 +67,9 @@
   <main>
     <nav class="tool-row" aria-label="PDF Tools">
       <a href="/" class="tile">Merge PDF<span>Combine files</span></a>
-      <a href="/compress-pdf.html" class="tile">Compress PDF<span>Under 2MB</span></a>
+      <a href="/compress-pdf.html" class="tile active">Compress PDF<span>Under 2MB</span></a>
       <a href="/jpg-to-pdf.html" class="tile">JPG to PDF<span>Photos to PDF</span></a>
-      <a href="/compress-jpg.html" class="tile active">Compress JPG<span>Under 500KB</span></a>
+      <a href="/compress-jpg.html" class="tile">Compress JPG<span>Under 500KB</span></a>
       <a href="/pdf-to-image.html" class="tile">PDF to Image<span>JPG &amp; PNG pages</span></a>
       <a href="/rotate-pdf.html" class="tile">Rotate PDF<span>90° / 180° / 270°</span></a>
       <a href="/watermark-pdf.html" class="tile">Watermark PDF<span>Text &amp; blank stamp</span></a>
@@ -73,23 +80,44 @@
       <a href="/annotate-pdf.html" class="tile">Annotate PDF<span>Highlight &amp; note</span></a>
     </nav>
     <div class="tool-card">
-      <span class="tool-badge">FREE TOOL &bull; COMPRESS JPG</span>
-      <h1 style="font-size:1.45rem; margin-bottom:6px;">Compress JPG Image Size</h1>
-      <p style="color:var(--muted); font-size:0.95rem;">Select a JPG image and choose a compression preset—processed locally in your browser.</p>
+      <span class="tool-badge">FREE TOOL &bull; COMPRESS PDF</span>
+      <h1 style="font-size:1.45rem; margin-bottom:6px;">Optimize &amp; Compress PDF Size</h1>
+      <p style="color:var(--muted); font-size:0.95rem;">Choose an optimization mode or exact size target—processed locally in your browser.</p>
       <div class="dropzone" id="dropzone">
-        <p style="font-weight:500;" id="fileLabel">Drag &amp; drop a JPG image here</p>
-        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">or click below to browse from your device</p>
-        <button type="button" class="btn" id="chooseBtn" style="margin-top:12px;">Choose JPG File</button>
-        <input type="file" id="fileInput" accept="image/jpeg,.jpg,.jpeg" style="display:none;" />
+        <p style="font-weight:500;" id="fileLabel">Drag &amp; drop a PDF file here</p>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">or click below to browse from your phone or computer</p>
+        <button type="button" class="btn" id="chooseBtn" style="margin-top:12px;">Choose PDF File</button>
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" style="display:none;" />
       </div>
 
-      <div class="option-row" role="group" aria-label="Compression preset">
-        <button type="button" class="preset-btn" data-quality="0.85" data-max="2400">High Quality</button>
-        <button type="button" class="preset-btn selected" data-quality="0.72" data-max="1600">Recommended (Under 500KB)</button>
-        <button type="button" class="preset-btn" data-quality="0.55" data-max="1200">Small File</button>
+      <div class="preset-grid" role="group" aria-label="Compression presets">
+        <button type="button" class="preset-btn" data-mode="optimize" data-target="0">
+          Optimize PDF
+          <span>Keep crisp vector text</span>
+        </button>
+        <button type="button" class="preset-btn selected" data-mode="standard" data-target="0">
+          Compress PDF
+          <span>Balanced (Under 2MB)</span>
+        </button>
+        <button type="button" class="preset-btn" data-mode="target" data-target="1048576">
+          Compress PDF to 1 MB
+          <span>Max 1,024 KB</span>
+        </button>
+        <button type="button" class="preset-btn" data-mode="target" data-target="512000">
+          Compress PDF to 500 KB
+          <span>Portal upload ready</span>
+        </button>
+        <button type="button" class="preset-btn" data-mode="target" data-target="204800">
+          Compress PDF to 200 KB
+          <span>Compact attachment</span>
+        </button>
+        <button type="button" class="preset-btn" data-mode="target" data-target="102400">
+          Compress PDF to 100 KB
+          <span>Ultra-lightweight</span>
+        </button>
       </div>
 
-      <button type="button" class="btn" id="compressBtn" disabled>Compress &amp; Download JPG</button>
+      <button type="button" class="btn" id="compressBtn" disabled>Compress &amp; Download PDF</button>
       <p id="statusText" style="color:var(--accent); font-size:0.9rem; margin-top:12px; font-weight:500;"></p>
     </div>
   </main>
@@ -107,6 +135,8 @@
     <div>&copy; 2026 pdfspa.com &bull; 100% Local &amp; Private</div>
   </footer>
   <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
     const params = new URLSearchParams(window.location.search);
     const ref = (params.get('ref') || '').toLowerCase();
     const banner = document.getElementById('vipBanner');
@@ -127,24 +157,27 @@
     const presetBtns = document.querySelectorAll('.preset-btn');
 
     let selectedFile = null;
-    let qualityVal = 0.72;
-    let maxDimVal = 1600;
+    let selectedMode = 'standard';
+    let targetBytes = 0;
 
     presetBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         presetBtns.forEach((b) => b.classList.remove('selected'));
         btn.classList.add('selected');
-        qualityVal = Number(btn.dataset.quality);
-        maxDimVal = Number(btn.dataset.max);
+        selectedMode = btn.dataset.mode;
+        targetBytes = Number(btn.dataset.target);
       });
     });
 
+    function formatSize(bytes) {
+      if (bytes >= 1048576) return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+      return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
     function setFile(file) {
-      if (!file || (!/^image\/jpeg$/i.test(file.type) && !/\.(jpe?g)$/i.test(file.name))) return;
+      if (!file || file.type !== 'application/pdf') return;
       selectedFile = file;
-      const kb = (file.size / 1024).toFixed(0);
-      const mb = (file.size / 1024 / 1024).toFixed(2);
-      fileLabel.textContent = `${file.name} (${file.size >= 1048576 ? mb + ' MB' : kb + ' KB'})`;
+      fileLabel.textContent = `${file.name} (${formatSize(file.size)})`;
       compressBtn.disabled = false;
       statusText.textContent = '';
     }
@@ -156,56 +189,99 @@
     dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
     dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); setFile(e.dataTransfer.files[0]); });
 
-    compressBtn.addEventListener('click', () => {
-      if (!selectedFile) return;
-      compressBtn.disabled = true;
-      statusText.textContent = 'Compressing JPG locally in your browser...';
+    async function renderCompressedPdf(pdfJsDoc, scale, quality) {
+      const { PDFDocument } = PDFLib;
+      const outDoc = await PDFDocument.create();
 
-      const img = new Image();
-      const objUrl = URL.createObjectURL(selectedFile);
-      img.onload = () => {
-        URL.revokeObjectURL(objUrl);
-        let targetW = img.width;
-        let targetH = img.height;
-        if (Math.max(targetW, targetH) > maxDimVal) {
-          const ratio = maxDimVal / Math.max(targetW, targetH);
-          targetW = Math.round(targetW * ratio);
-          targetH = Math.round(targetH * ratio);
-        }
+      for (let i = 1; i <= pdfJsDoc.numPages; i++) {
+        const page = await pdfJsDoc.getPage(i);
+        const origViewport = page.getViewport({ scale: 1 });
+        const renderViewport = page.getViewport({ scale });
 
         const canvas = document.createElement('canvas');
-        canvas.width = targetW;
-        canvas.height = targetH;
+        canvas.width = Math.max(1, Math.floor(renderViewport.width));
+        canvas.height = Math.max(1, Math.floor(renderViewport.height));
         const ctx = canvas.getContext('2d');
         ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, targetW, targetH);
-        ctx.drawImage(img, 0, 0, targetW, targetH);
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        canvas.toBlob((blob) => {
-          if (!blob) {
-            statusText.textContent = 'Could not compress image.';
-            compressBtn.disabled = false;
-            return;
+        await page.render({ canvasContext: ctx, viewport: renderViewport }).promise;
+        const jpgBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
+        const jpgBytes = await jpgBlob.arrayBuffer();
+        const embeddedImg = await outDoc.embedJpg(jpgBytes);
+
+        const outPage = outDoc.addPage([origViewport.width, origViewport.height]);
+        outPage.drawImage(embeddedImg, {
+          x: 0,
+          y: 0,
+          width: origViewport.width,
+          height: origViewport.height
+        });
+      }
+
+      return outDoc.save({ useObjectStreams: true });
+    }
+
+    compressBtn.addEventListener('click', async () => {
+      if (!selectedFile) return;
+      compressBtn.disabled = true;
+      statusText.textContent = 'Processing PDF locally in your browser...';
+
+      try {
+        const rawBytes = await selectedFile.arrayBuffer();
+        const { PDFDocument } = PDFLib;
+        let finalBytes = null;
+        let suffix = 'compressed';
+
+        if (selectedMode === 'optimize') {
+          statusText.textContent = 'Optimizing PDF structure without losing text sharpness...';
+          const srcDoc = await PDFDocument.load(rawBytes);
+          const cleanDoc = await PDFDocument.create();
+          const copied = await cleanDoc.copyPages(srcDoc, srcDoc.getPageIndices());
+          copied.forEach((p) => cleanDoc.addPage(p));
+          finalBytes = await cleanDoc.save({ useObjectStreams: true });
+          suffix = 'optimized';
+        } else if (selectedMode === 'standard') {
+          const pdfJsDoc = await pdfjsLib.getDocument({ data: rawBytes.slice(0) }).promise;
+          statusText.textContent = `Compressing ${pdfJsDoc.numPages} page(s)...`;
+          finalBytes = await renderCompressedPdf(pdfJsDoc, 1.35, 0.72);
+          suffix = 'compressed';
+        } else {
+          const pdfJsDoc = await pdfjsLib.getDocument({ data: rawBytes.slice(0) }).promise;
+          const ladder = [
+            { scale: 1.35, quality: 0.75 },
+            { scale: 1.15, quality: 0.65 },
+            { scale: 1.0,  quality: 0.55 },
+            { scale: 0.85, quality: 0.45 },
+            { scale: 0.72, quality: 0.36 },
+            { scale: 0.60, quality: 0.28 },
+            { scale: 0.50, quality: 0.22 }
+          ];
+
+          for (let step = 0; step < ladder.length; step++) {
+            const { scale, quality } = ladder[step];
+            statusText.textContent = `Fitting under ${formatSize(targetBytes)} (pass ${step + 1} of ${ladder.length})...`;
+            finalBytes = await renderCompressedPdf(pdfJsDoc, scale, quality);
+            if (finalBytes.byteLength <= targetBytes) break;
           }
-          const dlUrl = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = dlUrl;
-          link.download = 'compressed-pdfspa.jpg';
-          link.click();
-          setTimeout(() => URL.revokeObjectURL(dlUrl), 1000);
+          suffix = `${Math.round(targetBytes / 1024)}kb`;
+        }
 
-          const outKb = (blob.size / 1024).toFixed(0);
-          const outMb = (blob.size / 1024 / 1024).toFixed(2);
-          statusText.textContent = `Done! Compressed size: ${blob.size >= 1048576 ? outMb + ' MB' : outKb + ' KB'}.`;
-          compressBtn.disabled = false;
-        }, 'image/jpeg', qualityVal);
-      };
-      img.onerror = () => {
-        URL.revokeObjectURL(objUrl);
-        statusText.textContent = 'Error loading JPG image.';
+        const blob = new Blob([finalBytes], { type: 'application/pdf' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `${suffix}-pdfspa.pdf`;
+        link.click();
+
+        const reachedNote = (selectedMode === 'target' && blob.size > targetBytes)
+          ? ` (smallest readable size achieved for ${formatSize(targetBytes)} target)`
+          : '';
+        statusText.textContent = `Done! ${formatSize(selectedFile.size)} → ${formatSize(blob.size)}${reachedNote}.`;
+      } catch (err) {
+        statusText.textContent = 'Could not compress PDF. Make sure it is not password-protected.';
+      } finally {
         compressBtn.disabled = false;
-      };
-      img.src = objUrl;
+      }
     });
   </script>
 </body>
