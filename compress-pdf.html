@@ -3,13 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Compress PDF — pdfspa.com</title>
-  <meta name="description" content="Reduce PDF file size locally in your browser. 100% private, zero paywalls, and files never leave your device." />
-  <meta property="og:title" content="Compress PDF — pdfspa.com" />
-  <meta property="og:description" content="100% browser-based PDF tools. Zero paywalls, zero sign-ups, files never leave your device." />
-  <meta property="og:image" content="https://pdfspa.com/IMG_9531.jpeg" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <title>Compress PDF Under 2MB — pdfspa.com</title>
+  <meta name="description" content="Compress PDF files to reduce size right in your browser. 100% private, zero paywalls, zero sign-ups, and files never leave your device." />
   <link rel="icon" type="image/png" href="/IMG_9458.png" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <style>
     :root { --bg: #FAF9F6; --surface: #FFFFFF; --accent: #2E6F5E; --accent-hover: #225447; --soft-mint: #E8F1EE; --text: #1E293B; --muted: #64748B; --border: #E2E8F0; }
@@ -24,29 +21,28 @@
     .word-com { color: #C8102E; font-weight: 800; font-size: 1.45rem; }
     .priv-pill { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--soft-mint); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
     main { max-width: 860px; margin: 18px auto; padding: 0 20px; text-align: center; }
-    .tool-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
-    .tile { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 8px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.86rem; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 2px 8px rgba(30, 41, 59, 0.02); }
-    .tile span { font-size: 0.7rem; font-weight: 500; color: var(--muted); }
-    .tile:hover, .tile.active { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
-    .tile.active span { color: var(--accent); }
+    .tool-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; width: 100%; }
+    .tile { min-width: 0; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.9rem; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 2px 8px rgba(30, 41, 59, 0.02); }
+    .tile span { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+    .tile:hover { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
+    .tile.active { border-color: var(--accent); background: var(--accent); color: #FFFFFF; }
+    .tile.active span { color: var(--soft-mint); font-weight: 700; }
     @media (max-width: 560px) {
       .brand-link { font-size: 1.65rem; }
       .word-com { font-size: 1.25rem; }
-      .tool-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .tool-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .tile { padding: 10px 8px; font-size: 0.84rem; border-radius: 10px; }
     }
     .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
     .tool-badge { display: inline-block; background: var(--soft-mint); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; margin-bottom: 12px; }
-    .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 34px 20px; margin-top: 16px; cursor: pointer; transition: all 0.2s ease; background: var(--bg); }
+    .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 30px 20px; margin-top: 16px; cursor: pointer; transition: all 0.2s ease; background: var(--bg); }
     .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--soft-mint); }
-    .btn { background: var(--accent); color: #fff; border: none; padding: 12px 24px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: background 0.2s; display: inline-block; margin-top: 12px; }
+    .option-row { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; }
+    .level-btn { border: 1.5px solid var(--border); background: var(--bg); color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+    .level-btn.selected { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 12px 24px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: background 0.2s; display: inline-block; margin-top: 18px; }
     .btn:hover { background: var(--accent-hover); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .file-meta { margin-top: 14px; font-size: 0.9rem; color: var(--muted); }
-    .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 32px; text-align: left; }
-    .trust-item { background: var(--surface); border: 1px solid var(--border); padding: 20px; border-radius: 12px; }
-    .trust-item h3 { font-size: 1rem; margin-bottom: 6px; color: var(--accent); }
-    .trust-item p { font-size: 0.9rem; color: var(--muted); }
     .home-fab { position: fixed; right: 18px; bottom: 18px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 10px 16px; border-radius: 999px; box-shadow: 0 6px 18px rgba(30, 41, 59, 0.18); z-index: 50; }
     footer { background: var(--surface); border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem; padding: 30px 20px 76px; margin-top: 36px; }
     .footer-links { max-width: 860px; margin: 0 auto 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
@@ -66,48 +62,38 @@
   </header>
   <main>
     <nav class="tool-row" aria-label="PDF Tools">
-  <a href="/" class="tile">Merge PDF<span>Combine files</span></a>
-  <a href="/compress-pdf.html" class="tile">Compress PDF<span>Under 2MB</span></a>
-  <a href="/jpg-to-pdf.html" class="tile">JPG to PDF<span>Photos to PDF</span></a>
-  <a href="/compress-jpg.html" class="tile">Compress JPG<span>Under 500KB</span></a>
-  <a href="/pdf-to-image.html" class="tile">PDF to Image<span>JPG &amp; PNG pages</span></a>
-  <a href="/rotate-pdf.html" class="tile">Rotate PDF<span>90° / 180° / 270°</span></a>
-  <a href="/watermark-pdf.html" class="tile">Watermark PDF<span>Text &amp; blank stamp</span></a>
-  <a href="/split-pdf.html" class="tile">Split PDF<span>Extract pages</span></a>
-  <a href="/pdf-to-text.html" class="tile">PDF to Text<span>Extract TXT</span></a>
-  <a href="/reorder-pdf.html" class="tile">Reorder PDF<span>Drag &amp; sort pages</span></a>
-  <a href="/delete-pages.html" class="tile">Delete Pages<span>Remove pages</span></a>
-  <a href="/annotate-pdf.html" class="tile">Annotate PDF<span>Highlight &amp; note</span></a>
-</nav>
+      <a href="/" class="tile">Merge PDF<span>Combine files</span></a>
+      <a href="/compress-pdf.html" class="tile active">Compress PDF<span>Under 2MB</span></a>
+      <a href="/jpg-to-pdf.html" class="tile">JPG to PDF<span>Photos to PDF</span></a>
+      <a href="/compress-jpg.html" class="tile">Compress JPG<span>Under 500KB</span></a>
+      <a href="/pdf-to-image.html" class="tile">PDF to Image<span>JPG &amp; PNG pages</span></a>
+      <a href="/rotate-pdf.html" class="tile">Rotate PDF<span>90° / 180° / 270°</span></a>
+      <a href="/watermark-pdf.html" class="tile">Watermark PDF<span>Text &amp; blank stamp</span></a>
+      <a href="/split-pdf.html" class="tile">Split PDF<span>Extract pages</span></a>
+      <a href="/pdf-to-text.html" class="tile">PDF to Text<span>Extract TXT</span></a>
+      <a href="/reorder-pdf.html" class="tile">Reorder PDF<span>Drag &amp; sort pages</span></a>
+      <a href="/delete-pages.html" class="tile">Delete Pages<span>Remove pages</span></a>
+      <a href="/annotate-pdf.html" class="tile">Annotate PDF<span>Highlight &amp; note</span></a>
+    </nav>
     <div class="tool-card">
       <span class="tool-badge">FREE TOOL &bull; COMPRESS PDF</span>
-      <h1 style="font-size:1.45rem; margin-bottom:6px;">Compress PDF File Size</h1>
-      <p style="color:var(--muted); font-size:0.95rem;">Optimize and clean PDF structure locally in your browser without uploading files.</p>
+      <h1 style="font-size:1.45rem; margin-bottom:6px;">Reduce PDF File Size</h1>
+      <p style="color:var(--muted); font-size:0.95rem;">Select a PDF file and choose a compression level—processed locally in your browser.</p>
       <div class="dropzone" id="dropzone">
-        <p style="font-weight:500;">Drag &amp; drop your PDF file here</p>
-        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">or click below to browse from your phone or computer</p>
-        <button type="button" class="btn" id="chooseBtn">Choose PDF File</button>
+        <p style="font-weight:500;" id="fileLabel">Drag &amp; drop a PDF file here</p>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">or click below to select a file from your device</p>
+        <button type="button" class="btn" id="chooseBtn" style="margin-top:12px;">Choose PDF File</button>
         <input type="file" id="fileInput" accept="application/pdf,.pdf" style="display:none;" />
       </div>
-      <div id="fileMeta" class="file-meta"></div>
-      <div style="text-align:center;">
-        <button type="button" class="btn" id="compressBtn" disabled>Compress &amp; Download PDF</button>
-        <p id="statusText" style="color:var(--accent); font-size:0.9rem; margin-top:10px; font-weight:500;"></p>
+
+      <div class="option-row" role="group" aria-label="Compression level">
+        <button type="button" class="level-btn" data-scale="1.5" data-quality="0.82">Balanced (Crisp)</button>
+        <button type="button" class="level-btn selected" data-scale="1.2" data-quality="0.68">Recommended (Under 2MB)</button>
+        <button type="button" class="level-btn" data-scale="0.95" data-quality="0.52">Maximum Compression</button>
       </div>
-    </div>
-    <div class="trust-grid">
-      <div class="trust-item">
-        <h3>Files Stay on Your Device</h3>
-        <p>Everything runs locally in your browser. Nothing is ever uploaded to any server.</p>
-      </div>
-      <div class="trust-item">
-        <h3>Zero Checkout Traps</h3>
-        <p>No blurred previews or surprise paywalls when you click download. Free means free.</p>
-      </div>
-      <div class="trust-item">
-        <h3>More Everyday Tools</h3>
-        <p>Merge files, split pages, rotate PDFs, or convert images locally in one tap.</p>
-      </div>
+
+      <button type="button" class="btn" id="compressBtn" disabled>Compress &amp; Download PDF</button>
+      <p id="statusText" style="color:var(--accent); font-size:0.9rem; margin-top:12px; font-weight:500;"></p>
     </div>
   </main>
   <a href="/" class="home-fab" aria-label="Go to Home">Home</a>
@@ -124,6 +110,8 @@
     <div>&copy; 2026 pdfspa.com &bull; 100% Local &amp; Private</div>
   </footer>
   <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
     const params = new URLSearchParams(window.location.search);
     const ref = (params.get('ref') || '').toLowerCase();
     const banner = document.getElementById('vipBanner');
@@ -135,74 +123,85 @@
       banner.style.display = 'block';
     }
 
-    const chooseBtn = document.getElementById('chooseBtn');
     const fileInput = document.getElementById('fileInput');
+    const chooseBtn = document.getElementById('chooseBtn');
     const dropzone = document.getElementById('dropzone');
-    const fileMeta = document.getElementById('fileMeta');
+    const fileLabel = document.getElementById('fileLabel');
     const compressBtn = document.getElementById('compressBtn');
     const statusText = document.getElementById('statusText');
+    const levelBtns = document.querySelectorAll('.level-btn');
 
     let selectedFile = null;
+    let scaleVal = 1.2;
+    let qualityVal = 0.68;
 
-    chooseBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      fileInput.click();
+    levelBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        levelBtns.forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        scaleVal = Number(btn.dataset.scale);
+        qualityVal = Number(btn.dataset.quality);
+      });
     });
-    dropzone.addEventListener('click', () => fileInput.click());
-
-    function isPdf(file) {
-      return file && (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf'));
-    }
 
     function setFile(file) {
-      if (!isPdf(file)) return;
+      if (!file || file.type !== 'application/pdf') return;
       selectedFile = file;
-      fileMeta.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+      const kb = (file.size / 1024).toFixed(0);
+      const mb = (file.size / 1024 / 1024).toFixed(2);
+      fileLabel.textContent = `${file.name} (${mb >= 1 ? mb + ' MB' : kb + ' KB'})`;
       compressBtn.disabled = false;
       statusText.textContent = '';
     }
 
-    fileInput.addEventListener('change', (e) => {
-      if (e.target.files && e.target.files[0]) setFile(e.target.files[0]);
-    });
+    chooseBtn.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', (e) => { if (e.target !== chooseBtn) fileInput.click(); });
+    fileInput.addEventListener('change', (e) => setFile(e.target.files[0]));
     dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
     dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-    dropzone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropzone.classList.remove('dragover');
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
-    });
+    dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); setFile(e.dataTransfer.files[0]); });
 
     compressBtn.addEventListener('click', async () => {
       if (!selectedFile) return;
-      if (!window.PDFLib) {
-        statusText.textContent = 'PDF engine still loading—please wait a moment and try again.';
-        return;
-      }
+      compressBtn.disabled = true;
+      statusText.textContent = 'Compressing PDF locally in your browser...';
+
       try {
-        compressBtn.disabled = true;
-        statusText.textContent = 'Compressing PDF locally in your browser...';
-        const { PDFDocument } = window.PDFLib;
-        const bytes = await selectedFile.arrayBuffer();
-        const srcDoc = await PDFDocument.load(bytes);
+        const arrayBuffer = await selectedFile.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const { PDFDocument } = PDFLib;
         const outDoc = await PDFDocument.create();
-        const indices = srcDoc.getPageIndices();
-        const copiedPages = await outDoc.copyPages(srcDoc, indices);
-        copiedPages.forEach((page) => outDoc.addPage(page));
-        const outBytes = await outDoc.save({ useObjectStreams: true });
+
+        for (let i = 1; i <= pdf.numPages; i++) {
+          statusText.textContent = `Compressing page ${i} of ${pdf.numPages}...`;
+          const page = await pdf.getPage(i);
+          const unscaled = page.getViewport({ scale: 1 });
+          const viewport = page.getViewport({ scale: scaleVal });
+          const canvas = document.createElement('canvas');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+
+          const jpgDataUrl = canvas.toDataURL('image/jpeg', qualityVal);
+          const jpgBytes = await (await fetch(jpgDataUrl)).arrayBuffer();
+          const embeddedJpg = await outDoc.embedJpg(jpgBytes);
+          const outPage = outDoc.addPage([unscaled.width, unscaled.height]);
+          outPage.drawImage(embeddedJpg, { x: 0, y: 0, width: unscaled.width, height: unscaled.height });
+        }
+
+        const outBytes = await outDoc.save();
         const blob = new Blob([outBytes], { type: 'application/pdf' });
-        const baseName = selectedFile.name.replace(/\.pdf$/i, '') || 'document';
-        const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
-        link.href = url;
-        link.download = `${baseName}-compressed-pdfspa.pdf`;
+        link.href = URL.createObjectURL(blob);
+        link.download = 'compressed-pdfspa.pdf';
         link.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        const savedKb = ((selectedFile.size - blob.size) / 1024).toFixed(1);
-        statusText.textContent = `Done! New size: ${(blob.size / 1024 / 1024).toFixed(2)} MB (${savedKb} KB delta).`;
-        compressBtn.disabled = false;
+
+        const newMb = (blob.size / 1024 / 1024).toFixed(2);
+        const newKb = (blob.size / 1024).toFixed(0);
+        statusText.textContent = `Done! Compressed size: ${blob.size >= 1048576 ? newMb + ' MB' : newKb + ' KB'}.`;
       } catch (err) {
-        statusText.textContent = 'Could not compress PDF. Make sure the file is valid and unlocked.';
+        statusText.textContent = 'Could not compress PDF. Ensure it is not password-protected.';
+      } finally {
         compressBtn.disabled = false;
       }
     });
