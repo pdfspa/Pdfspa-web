@@ -24,15 +24,15 @@
     .priv-pill { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--soft-mint); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
     main { max-width: 860px; margin: 18px auto; padding: 0 20px; text-align: center; }
     .hero-banner { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 14px; display: block; box-shadow: 0 4px 16px rgba(30, 41, 59, 0.04); }
-    .tool-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; width: 100%; }
-    .tile { min-width: 0; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 8px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.86rem; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 2px 8px rgba(30, 41, 59, 0.02); }
-    .tile span { font-size: 0.7rem; font-weight: 500; color: var(--muted); }
+    .tool-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; width: 100%; }
+    .tile { min-width: 0; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.9rem; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 2px 8px rgba(30, 41, 59, 0.02); }
+    .tile span { font-size: 0.74rem; font-weight: 500; color: var(--muted); }
     .tile:hover, .tile.active { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
     .tile.active span { color: var(--accent); }
     @media (max-width: 560px) {
       .brand-link { font-size: 1.65rem; }
       .word-com { font-size: 1.25rem; }
-      .tool-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .tool-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .tile { padding: 10px 8px; font-size: 0.84rem; border-radius: 10px; }
     }
     .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
