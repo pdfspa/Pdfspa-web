@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rotate PDF Pages (90° / 180° / 270°) — pdfspa.com</title>
-  <meta name="description" content="Rotate all or individual PDF pages by 90°, 180°, or 270° locally in your browser. 100% private, zero paywalls, and files never leave your device." />
+  <title>Rotate PDF Pages (90°, 180°, 270°) — pdfspa.com</title>
+  <meta name="description" content="Rotate PDF pages clockwise 90, 180, or 270 degrees right in your browser. 100% private, zero paywalls, and files never leave your device." />
   <link rel="icon" type="image/png" href="/IMG_9458.png" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <style>
     :root { --bg: #FAF9F6; --surface: #FFFFFF; --accent: #2E6F5E; --accent-hover: #225447; --soft-mint: #E8F1EE; --text: #1E293B; --muted: #64748B; --border: #E2E8F0; }
@@ -21,39 +20,27 @@
     .word-com { color: #C8102E; font-weight: 800; font-size: 1.45rem; }
     .priv-pill { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--soft-mint); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
     main { max-width: 860px; margin: 18px auto; padding: 0 20px; text-align: center; }
-    .tool-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
-    .tile { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.9rem; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 2px 8px rgba(30, 41, 59, 0.02); }
+    .tool-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; width: 100%; }
+    .tile { min-width: 0; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.9rem; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 2px 8px rgba(30, 41, 59, 0.02); }
     .tile span { font-size: 0.74rem; font-weight: 500; color: var(--muted); }
     .tile:hover, .tile.active { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
     .tile.active span { color: var(--accent); }
     @media (max-width: 560px) {
       .brand-link { font-size: 1.65rem; }
       .word-com { font-size: 1.25rem; }
-      .tool-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .tool-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .tile { padding: 10px 8px; font-size: 0.84rem; border-radius: 10px; }
     }
     .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
     .tool-badge { display: inline-block; background: var(--soft-mint); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; margin-bottom: 12px; }
-    .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 28px 20px; margin-top: 16px; cursor: pointer; transition: all 0.2s ease; background: var(--bg); }
+    .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 30px 20px; margin-top: 16px; cursor: pointer; transition: all 0.2s ease; background: var(--bg); }
     .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--soft-mint); }
-    .bulk-bar { display: none; margin-top: 18px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; flex-wrap: wrap; justify-content: center; gap: 8px; align-items: center; }
-    .page-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; margin-top: 18px; }
-    .page-card { background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; align-items: center; transition: border-color 0.15s ease; }
-    .page-card.rotated { border-color: var(--accent); background: var(--soft-mint); }
-    .thumb-box { width: 100%; height: 150px; background: #fff; border: 1px solid var(--border); border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .thumb-box img { max-width: 88%; max-height: 88%; object-fit: contain; transition: transform 0.2s ease; }
-    .page-meta { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 0.78rem; font-weight: 700; }
-    .deg-badge { color: var(--accent); font-weight: 600; font-size: 0.74rem; }
-    .page-btns { display: flex; gap: 6px; margin-top: 6px; width: 100%; justify-content: center; }
-    .mini-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 6px; padding: 4px 9px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
-    .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .controls { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .btn { background: var(--accent); color: #fff; border: none; padding: 11px 22px; font-size: 0.95rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
+    .option-row { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; }
+    .angle-btn { border: 1.5px solid var(--border); background: var(--bg); color: var(--text); padding: 8px 16px; border-radius: 8px; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+    .angle-btn.selected { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 12px 24px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: background 0.2s; display: inline-block; margin-top: 18px; }
     .btn:hover { background: var(--accent-hover); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-sm { padding: 8px 14px; font-size: 0.85rem; }
-    .btn-outline { background: var(--surface); color: var(--accent); border: 1.5px solid var(--accent); }
-    .btn-outline:hover { background: var(--soft-mint); }
     .home-fab { position: fixed; right: 18px; bottom: 18px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 10px 16px; border-radius: 999px; box-shadow: 0 6px 18px rgba(30, 41, 59, 0.18); z-index: 50; }
     footer { background: var(--surface); border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem; padding: 30px 20px 76px; margin-top: 36px; }
     .footer-links { max-width: 860px; margin: 0 auto 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
@@ -79,201 +66,4 @@
       <a href="/compress-jpg.html" class="tile">Compress JPG<span>Under 500KB</span></a>
       <a href="/pdf-to-image.html" class="tile">PDF to Image<span>JPG &amp; PNG pages</span></a>
       <a href="/rotate-pdf.html" class="tile active">Rotate PDF<span>90° / 180° / 270°</span></a>
-      <a href="/watermark-pdf.html" class="tile">Watermark PDF<span>Text &amp; blank stamp</span></a>
-      <a href="/split-pdf.html" class="tile">Split PDF<span>Extract pages</span></a>
-      <a href="/pdf-to-text.html" class="tile">PDF to Text<span>Extract TXT</span></a>
-      <a href="/reorder-pdf.html" class="tile">Reorder PDF<span>Drag &amp; sort pages</span></a>
-      <a href="/delete-pages.html" class="tile">Delete Pages<span>Remove pages</span></a>
-      <a href="/annotate-pdf.html" class="tile">Annotate PDF<span>Highlight &amp; note</span></a>
-    </nav>
-    <div class="tool-card">
-      <span class="tool-badge">FREE TOOL &bull; ROTATE PDF</span>
-      <h1 style="font-size:1.45rem; margin-bottom:6px;">Rotate PDF Pages</h1>
-      <p style="color:var(--muted); font-size:0.95rem;">Rotate all pages at once or adjust individual pages by 90°, 180°, or 270° locally in your browser.</p>
-      <div class="dropzone" id="dropzone">
-        <p style="font-weight:500;" id="fileLabel">Tap or drop a PDF file here</p>
-        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">100% private—processed locally inside your browser</p>
-        <button type="button" class="btn" id="chooseBtn" style="margin-top:12px;">Select PDF</button>
-        <input type="file" id="fileInput" accept="application/pdf,.pdf" style="display:none;" />
-      </div>
-
-      <div class="bulk-bar" id="bulkBar">
-        <span style="font-size:0.86rem; font-weight:600; color:var(--text);">Rotate All:</span>
-        <button type="button" class="btn btn-sm btn-outline" id="allLeftBtn">&circlearrowleft; 90° Left</button>
-        <button type="button" class="btn btn-sm btn-outline" id="allRightBtn">&circlearrowright; 90° Right</button>
-        <button type="button" class="btn btn-sm btn-outline" id="all180Btn">180° Flip</button>
-        <button type="button" class="btn btn-sm btn-outline" id="resetBtn">Reset</button>
-      </div>
-
-      <div class="page-grid" id="pageGrid"></div>
-
-      <div class="controls">
-        <button type="button" class="btn" id="saveBtn" disabled>Save &amp; Download Rotated PDF</button>
-      </div>
-      <p id="statusText" style="color:var(--accent); font-size:0.9rem; margin-top:12px; font-weight:500;"></p>
-    </div>
-  </main>
-  <a href="/" class="home-fab" aria-label="Go to Home">Home</a>
-  <footer>
-    <div class="footer-links" aria-label="Footer navigation">
-      <a href="/about-us.html">About Us</a>
-      <a href="/contact-us.html">Contact Us</a>
-      <a href="/privacy-policy.html">Privacy Policy</a>
-      <a href="/disclaimer.html">Disclaimer</a>
-      <a href="/cookie-policy.html">Cookie Policy</a>
-      <a href="/terms-and-conditions.html">Terms and Conditions</a>
-      <a href="/our-story.html">Our Story</a>
-    </div>
-    <div>&copy; 2026 pdfspa.com &bull; 100% Local &amp; Private</div>
-  </footer>
-  <script>
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-    const params = new URLSearchParams(window.location.search);
-    const ref = (params.get('ref') || '').toLowerCase();
-    const banner = document.getElementById('vipBanner');
-    if (ref === 'uaecentre' || ref === 'uaecenter') {
-      banner.textContent = 'Welcome UAE Centre reader! Enjoy unlimited, ad-free PDF tools.';
-      banner.style.display = 'block';
-    } else if (ref === 'gulfmalayali') {
-      banner.textContent = 'Welcome GulfMalayali reader! Enjoy unlimited, ad-free PDF tools.';
-      banner.style.display = 'block';
-    }
-
-    const fileInput = document.getElementById('fileInput');
-    const chooseBtn = document.getElementById('chooseBtn');
-    const dropzone = document.getElementById('dropzone');
-    const fileLabel = document.getElementById('fileLabel');
-    const bulkBar = document.getElementById('bulkBar');
-    const allLeftBtn = document.getElementById('allLeftBtn');
-    const allRightBtn = document.getElementById('allRightBtn');
-    const all180Btn = document.getElementById('all180Btn');
-    const resetBtn = document.getElementById('resetBtn');
-    const pageGrid = document.getElementById('pageGrid');
-    const saveBtn = document.getElementById('saveBtn');
-    const statusText = document.getElementById('statusText');
-
-    let sourcePdfBytes = null;
-    let pagesData = [];
-
-    function normalizeAngle(deg) {
-      return ((deg % 360) + 360) % 360;
-    }
-
-    function renderGrid() {
-      pageGrid.innerHTML = '';
-      pagesData.forEach((p, idx) => {
-        const angle = normalizeAngle(p.addedAngle);
-        const card = document.createElement('div');
-        card.className = 'page-card' + (angle !== 0 ? ' rotated' : '');
-        card.innerHTML = `
-          <div class="thumb-box">
-            <img src="${p.thumbUrl}" alt="Page ${p.index + 1}" style="transform: rotate(${angle}deg);" />
-          </div>
-          <div class="page-meta">
-            <span>Page ${p.index + 1}</span>
-            <span class="deg-badge">${angle === 0 ? 'Original' : '+' + angle + '°'}</span>
-          </div>
-          <div class="page-btns">
-            <button type="button" class="mini-btn" data-act="ccw" data-idx="${idx}" title="Rotate 90° Left">&circlearrowleft; 90°</button>
-            <button type="button" class="mini-btn" data-act="cw" data-idx="${idx}" title="Rotate 90° Right">&circlearrowright; 90°</button>
-          </div>
-        `;
-        pageGrid.appendChild(card);
-      });
-      saveBtn.disabled = pagesData.length === 0;
-    }
-
-    pageGrid.addEventListener('click', (e) => {
-      const btn = e.target.closest('button');
-      if (!btn) return;
-      const idx = Number(btn.dataset.idx);
-      const delta = btn.dataset.act === 'cw' ? 90 : -90;
-      pagesData[idx].addedAngle = normalizeAngle(pagesData[idx].addedAngle + delta);
-      renderGrid();
-    });
-
-    function rotateAll(delta) {
-      pagesData.forEach(p => { p.addedAngle = normalizeAngle(p.addedAngle + delta); });
-      renderGrid();
-    }
-
-    allLeftBtn.addEventListener('click', () => rotateAll(-90));
-    allRightBtn.addEventListener('click', () => rotateAll(90));
-    all180Btn.addEventListener('click', () => rotateAll(180));
-    resetBtn.addEventListener('click', () => {
-      pagesData.forEach(p => { p.addedAngle = 0; });
-      renderGrid();
-    });
-
-    async function loadPdf(file) {
-      if (!file || file.type !== 'application/pdf') return;
-      fileLabel.textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
-      statusText.textContent = 'Rendering page previews...';
-      pageGrid.innerHTML = '';
-      bulkBar.style.display = 'none';
-      pagesData = [];
-
-      try {
-        sourcePdfBytes = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: sourcePdfBytes.slice(0) }).promise;
-
-        for (let i = 1; i <= pdf.numPages; i++) {
-          const page = await pdf.getPage(i);
-          const viewport = page.getViewport({ scale: 0.35 });
-          const canvas = document.createElement('canvas');
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
-          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-          pagesData.push({ index: i - 1, thumbUrl: canvas.toDataURL('image/jpeg', 0.8), addedAngle: 0 });
-        }
-
-        bulkBar.style.display = 'flex';
-        renderGrid();
-        statusText.textContent = `Loaded ${pdf.numPages} page(s). Rotate all or adjust individual pages below.`;
-      } catch (err) {
-        statusText.textContent = 'Could not load PDF. Ensure the file is not password-protected.';
-      }
-    }
-
-    chooseBtn.addEventListener('click', () => fileInput.click());
-    dropzone.addEventListener('click', (e) => { if (e.target !== chooseBtn) fileInput.click(); });
-    fileInput.addEventListener('change', (e) => loadPdf(e.target.files[0]));
-    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
-    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-    dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); loadPdf(e.dataTransfer.files[0]); });
-
-    saveBtn.addEventListener('click', async () => {
-      if (!sourcePdfBytes || !pagesData.length) return;
-      saveBtn.disabled = true;
-      statusText.textContent = 'Applying page rotations locally...';
-
-      try {
-        const { PDFDocument, degrees } = PDFLib;
-        const pdfDoc = await PDFDocument.load(sourcePdfBytes);
-        const pages = pdfDoc.getPages();
-
-        pagesData.forEach((p, idx) => {
-          if (p.addedAngle !== 0) {
-            const currentRot = pages[idx].getRotation().angle;
-            pages[idx].setRotation(degrees(normalizeAngle(currentRot + p.addedAngle)));
-          }
-        });
-
-        const outBytes = await pdfDoc.save();
-        const blob = new Blob([outBytes], { type: 'application/pdf' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = 'rotated-pdfspa.pdf';
-        link.click();
-
-        statusText.textContent = 'Done! Your rotated PDF has downloaded.';
-      } catch (err) {
-        statusText.textContent = 'Error rotating PDF pages.';
-      } finally {
-        saveBtn.disabled = false;
-      }
-    });
-  </script>
-</body>
-</html>
+      <a href="/watermark-pdf.html"
