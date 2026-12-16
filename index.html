@@ -27,9 +27,9 @@
     .tool-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
     .tile { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.9rem; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 2px 8px rgba(30, 41, 59, 0.02); }
     .tile span { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
-    .tile:hover { border-color: #195e43; }
-    .tile.active, .tile.selected { border-color: #195e43; background: #e8f3ee; color: #195e43; }
-    .tile.active span, .tile.selected span { color: #195e43; font-weight: 700; }
+    .tile:hover { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
+    .tile.active { border-color: var(--accent); background: var(--accent); color: #FFFFFF; }
+    .tile.active span { color: var(--soft-mint); font-weight: 700; }
     @media (max-width: 560px) {
       .brand-link { font-size: 1.65rem; }
       .word-com { font-size: 1.25rem; }
