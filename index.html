@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>pdfspa.com — Free, Private, Browser-Based PDF & Image Tools</title>
-  <meta name="description" content="20 fast, free PDF and image tools that run 100% in your browser. Zero uploads, zero sign-ups, zero paywalls." />
+  <meta name="description" content="Over 25 fast, free PDF and image tools that run 100% in your browser. Zero uploads, zero sign-ups, zero paywalls." />
   <link rel="icon" type="image/jpeg" href="PDFSPA LOGO LATEST.jpeg" />
   <style>
     :root {
@@ -123,69 +123,68 @@
       flex-shrink: 0;
     }
 
-    /* Hero Banner */
+    /* Hero Image + Below-Image Intro Block */
     .hero {
       max-width: var(--max-w);
       margin: 24px auto 0;
       padding: 0 20px;
     }
 
-    .hero-card {
-      position: relative;
+    .hero-banner-wrap {
       border-radius: var(--radius-lg);
       overflow: hidden;
-      min-height: 280px;
-      display: flex;
-      align-items: center;
-      background-color: var(--accent-dark);
+      background-color: var(--bg-mint);
+      border: 1px solid var(--border);
       box-shadow: var(--shadow-md);
     }
 
-    .hero-bg {
-      position: absolute;
-      inset: 0;
+    .hero-img {
+      display: block;
       width: 100%;
-      height: 100%;
+      max-height: 360px;
       object-fit: cover;
       object-position: center;
-      filter: brightness(0.48);
     }
 
-    .hero-overlay {
-      position: relative;
-      z-index: 2;
-      max-width: 680px;
-      padding: 40px 36px;
-      color: #FFFFFF;
+    .hero-intro {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      margin-top: 18px;
+      box-shadow: var(--shadow-sm);
     }
 
     .hero-eyebrow {
       display: inline-block;
-      background-color: rgba(232, 241, 238, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #FFFFFF;
+      background-color: var(--bg-mint);
+      border: 1px solid var(--border);
+      color: var(--accent-dark);
       font-size: 0.85rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.03em;
       text-transform: uppercase;
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .hero-overlay h1 {
-      font-size: clamp(1.9rem, 4vw, 2.75rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
       margin-bottom: 12px;
     }
 
-    .hero-overlay p {
-      font-size: clamp(1.05rem, 2vw, 1.2rem);
+    .hero-intro h1 {
+      font-size: clamp(1.85rem, 3.8vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      max-width: 780px;
+    }
+
+    .hero-intro p {
+      font-size: clamp(1.02rem, 1.9vw, 1.15rem);
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.94);
-      margin-bottom: 22px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      max-width: 700px;
     }
 
     .hero-cta {
@@ -210,7 +209,7 @@
     /* 3 USP Cards */
     .usp-section {
       max-width: var(--max-w);
-      margin: 24px auto 0;
+      margin: 20px auto 0;
       padding: 0 20px;
     }
 
@@ -566,8 +565,8 @@
       .privacy-badge {
         display: none;
       }
-      .hero-overlay {
-        padding: 30px 22px;
+      .hero-intro {
+        padding: 22px 20px;
       }
       .usp-grid {
         grid-template-columns: 1fr;
@@ -622,19 +621,20 @@
   </header>
 
   <main>
-    <!-- Hero Banner -->
+    <!-- Hero Image + Text Block Directly Below -->
     <section class="hero" aria-label="Introduction">
-      <div class="hero-card">
-        <img src="IMG_9531.jpeg" alt="pdfspa.com calm workspace banner" class="hero-bg" />
-        <div class="hero-overlay">
-          <span class="hero-eyebrow">20 Free Browser-Based Tools</span>
-          <h1>Every PDF &amp; Image Tool You Need — Right in Your Browser.</h1>
-          <p>Merge, compress, split, convert, and protect documents instantly. Your files never leave your device.</p>
-          <a href="#tools" class="hero-cta">
-            Browse All 20 Tools
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-        </div>
+      <div class="hero-banner-wrap">
+        <img src="IMG_9531.jpeg" alt="pdfspa.com calm workspace banner" class="hero-img" />
+      </div>
+
+      <div class="hero-intro">
+        <span class="hero-eyebrow">over 25 Free Browser-Based Tools</span>
+        <h1>Every PDF &amp; Image Tool You Need — Right in Your Browser.</h1>
+        <p>Merge, compress, split, convert, and protect documents instantly. Your files never leave your device.</p>
+        <a href="#tools" class="hero-cta">
+          Browse All 20 Tools
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
       </div>
     </section>
 
