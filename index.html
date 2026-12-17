@@ -261,7 +261,7 @@
       line-height: 1.45;
     }
 
-    /* Search & Filter Toolbar */
+    /* Tools Hub */
     .tools-section {
       max-width: var(--max-w);
       margin: 36px auto 64px;
@@ -271,10 +271,10 @@
     .section-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .section-header h2 {
@@ -284,12 +284,50 @@
       letter-spacing: -0.015em;
     }
 
-    .tool-count {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--accent);
+    /* Split Two-Group Filter Pills */
+    .filter-groups {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
     }
 
+    .filter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-pill {
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-mint);
+    }
+
+    .filter-pill.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Search + Tool Count Bar */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -300,13 +338,13 @@
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 12px 16px;
       box-shadow: var(--shadow-sm);
     }
 
     .search-wrap {
       position: relative;
-      flex: 1 1 260px;
+      flex: 1 1 280px;
       min-width: 220px;
     }
 
@@ -337,33 +375,11 @@
       box-shadow: 0 0 0 3px rgba(46, 111, 94, 0.15);
     }
 
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-pill {
-      border: 1.5px solid var(--border);
-      background-color: var(--bg-cream);
-      color: var(--text-main);
-      font-size: 0.92rem;
+    .tool-count {
+      font-size: 0.95rem;
       font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .filter-pill:hover {
-      border-color: var(--accent);
-      background-color: var(--bg-mint);
-    }
-
-    .filter-pill.active {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
+      color: var(--accent);
+      white-space: nowrap;
     }
 
     /* 20-Tool Column-Wise Grid */
@@ -578,6 +594,9 @@
       .hero-privacy-line {
         white-space: normal;
       }
+      .filter-group {
+        border-radius: var(--radius-md);
+      }
       .usp-grid {
         grid-template-columns: 1fr;
       }
@@ -687,10 +706,22 @@
     <section class="tools-section" id="tools">
       <div class="section-header">
         <h2>All PDF &amp; Image Tools</h2>
-        <span class="tool-count" id="toolCount">Showing 20 of 20 tools</span>
+
+        <!-- Two Split Category Groups -->
+        <div class="filter-groups" role="group" aria-label="Filter by category">
+          <div class="filter-group" aria-label="Organize and Optimize">
+            <button type="button" class="filter-pill" data-filter="organize">Organize</button>
+            <button type="button" class="filter-pill" data-filter="optimize">Optimize</button>
+          </div>
+
+          <div class="filter-group" aria-label="Convert and Edit & Security">
+            <button type="button" class="filter-pill" data-filter="convert">Convert</button>
+            <button type="button" class="filter-pill" data-filter="edit">Edit &amp; Security</button>
+          </div>
+        </div>
       </div>
 
-      <!-- Search & Category Filter Bar -->
+      <!-- Search + Tool Count Bar -->
       <div class="controls-bar">
         <div class="search-wrap">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -703,13 +734,7 @@
           />
         </div>
 
-        <div class="filter-pills" role="group" aria-label="Filter by category">
-          <button type="button" class="filter-pill active" data-filter="all">All (20)</button>
-          <button type="button" class="filter-pill" data-filter="organize">Organize</button>
-          <button type="button" class="filter-pill" data-filter="optimize">Optimize</button>
-          <button type="button" class="filter-pill" data-filter="convert">Convert</button>
-          <button type="button" class="filter-pill" data-filter="edit">Edit &amp; Security</button>
-        </div>
+        <span class="tool-count" id="toolCount">Showing 20 of 20 tools</span>
       </div>
 
       <!-- 20-Tool Column-Wise Grid -->
@@ -918,7 +943,7 @@
       </div>
 
       <div class="no-results" id="noResults">
-        No matching tools found. Try a different keyword or select "All (20)".
+        No matching tools found. Try a different keyword or click a filter pill again to reset.
       </div>
     </section>
   </main>
@@ -981,7 +1006,7 @@
       const footerToggle = document.getElementById('footerToggle');
       const footerExpanded = document.getElementById('footerExpanded');
 
-      let activeFilter = 'all';
+      let activeFilter = null;
 
       function updateGrid() {
         const query = searchInput.value.trim().toLowerCase();
@@ -990,7 +1015,7 @@
         tiles.forEach((tile) => {
           const category = tile.getAttribute('data-category');
           const keywords = (tile.getAttribute('data-name') + ' ' + tile.innerText).toLowerCase();
-          const matchesCat = activeFilter === 'all' || category === activeFilter;
+          const matchesCat = !activeFilter || category === activeFilter;
           const matchesQuery = !query || keywords.includes(query);
 
           if (matchesCat && matchesQuery) {
@@ -1009,9 +1034,15 @@
 
       filterPills.forEach((pill) => {
         pill.addEventListener('click', () => {
-          filterPills.forEach((p) => p.classList.remove('active'));
-          pill.classList.add('active');
-          activeFilter = pill.getAttribute('data-filter');
+          const selected = pill.getAttribute('data-filter');
+          if (activeFilter === selected) {
+            activeFilter = null;
+            pill.classList.remove('active');
+          } else {
+            filterPills.forEach((p) => p.classList.remove('active'));
+            pill.classList.add('active');
+            activeFilter = selected;
+          }
           updateGrid();
         });
       });
