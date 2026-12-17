@@ -397,9 +397,11 @@
       box-shadow: var(--shadow-sm);
     }
 
+    /* Search bar reduced to half width */
     .search-wrap {
       position: relative;
-      flex: 1 1 280px;
+      flex: 0 1 50%;
+      width: 50%;
       min-width: 220px;
     }
 
@@ -414,8 +416,8 @@
 
     .search-input {
       width: 100%;
-      padding: 12px 14px 12px 42px;
-      font-size: 1rem;
+      padding: 11px 14px 11px 42px;
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--text-main);
       background-color: var(--bg-cream);
@@ -666,6 +668,10 @@
       .filter-group {
         border-radius: var(--radius-md);
       }
+      .search-wrap {
+        flex: 1 1 100%;
+        width: 100%;
+      }
       .usp-grid {
         grid-template-columns: 1fr;
       }
@@ -779,14 +785,14 @@
         <!-- Two Split Color-Coded Legend Category Groups -->
         <div class="filter-groups" role="group" aria-label="Filter by category">
           <div class="filter-group" aria-label="Organize and Optimize">
-            <button type="button" class="filter-pill" data-filter="organize">Organize</button>
-            <button type="button" class="filter-pill" data-filter="optimize">Optimize</button>
+            <button type="button" class="filter-pill" data-filter="organize" data-label="Organize" aria-pressed="false">Organize</button>
+            <button type="button" class="filter-pill" data-filter="optimize" data-label="Optimize" aria-pressed="false">Optimize</button>
           </div>
 
           <div class="filter-group" aria-label="Convert, Edit, and Security">
-            <button type="button" class="filter-pill" data-filter="convert">Convert</button>
-            <button type="button" class="filter-pill" data-filter="edit">Edit</button>
-            <button type="button" class="filter-pill" data-filter="security">Security</button>
+            <button type="button" class="filter-pill" data-filter="convert" data-label="Convert" aria-pressed="false">Convert</button>
+            <button type="button" class="filter-pill" data-filter="edit" data-label="Edit" aria-pressed="false">Edit</button>
+            <button type="button" class="filter-pill" data-filter="security" data-label="Security" aria-pressed="false">Security</button>
           </div>
         </div>
       </div>
@@ -799,7 +805,7 @@
             type="search"
             id="toolSearch"
             class="search-input"
-            placeholder="Search tools (e.g., merge, compress, jpg, watermark)..."
+            placeholder="Search tools (e.g., merge, compress, jpg)..."
             aria-label="Search tools"
           />
         </div>
@@ -989,38 +995,4 @@
         <!-- 17: PDF to PNG (Darkest Navy Blue - Convert) -->
         <a href="pdf-to-png.html" class="tool-tile" data-category="convert" data-name="pdf to png lossless image">
           <div class="tool-tile-top">
-            <div class="tool-icon tool-icon--navy" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            </div>
-          </div>
-          <h3>PDF to PNG</h3>
-          <p>Export PDF pages as sharp, lossless PNG image files.</p>
-        </a>
-
-        <!-- 18: Reorder Pages (Darkest Red - Organize) -->
-        <a href="reorder-pdf.html" class="tool-tile" data-category="organize" data-name="reorder organize rearrange pdf pages">
-          <div class="tool-tile-top">
-            <div class="tool-icon tool-icon--red" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-            </div>
-          </div>
-          <h3>Reorder Pages</h3>
-          <p>Drag and drop thumbnails to arrange your PDF pages in order.</p>
-        </a>
-
-        <!-- 19: Edit Metadata (Black - Edit) -->
-        <a href="pdf-metadata.html" class="tool-tile" data-category="edit" data-name="edit pdf metadata title author strip">
-          <div class="tool-tile-top">
-            <div class="tool-icon tool-icon--black" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-            </div>
-          </div>
-          <h3>Edit Metadata</h3>
-          <p>View, update, or remove hidden title, author, and keyword tags.</p>
-        </a>
-
-        <!-- 20: Extract Pages (Darkest Red - Organize) -->
-        <a href="extract-pages.html" class="tool-tile" data-category="organize" data-name="extract pages save selected pdf">
-          <div class="tool-tile-top">
-            <div class="tool-icon tool-icon--red" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12
+            <div class="tool-icon tool-icon--navy"
