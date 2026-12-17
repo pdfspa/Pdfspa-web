@@ -26,7 +26,7 @@
       --max-w: 1200px;
       --header-h: 72px;
 
-      /* Icon Color Codes */
+      /* Icon & Legend Color Codes */
       --icon-red-bg: #FDECEC;
       --icon-red-fg: #C82333;
       --icon-blue-bg: #EBF3FE;
@@ -296,7 +296,7 @@
       letter-spacing: -0.015em;
     }
 
-    /* Split Two-Group Filter Pills */
+    /* Split Two-Group Color-Coded Legend Filter Pills */
     .filter-groups {
       display: flex;
       flex-wrap: wrap;
@@ -317,6 +317,9 @@
     }
 
     .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border: 1.5px solid var(--border);
       background-color: var(--bg-cream);
       color: var(--text-main);
@@ -328,11 +331,40 @@
       transition: all 0.2s;
     }
 
-    .filter-pill:hover {
-      border-color: var(--accent);
-      background-color: var(--bg-mint);
+    /* Corresponding Color Codes */
+    .filter-pill[data-filter="organize"] {
+      background-color: var(--icon-red-bg);
+      border-color: rgba(200, 35, 51, 0.35);
+      color: var(--icon-red-fg);
     }
 
+    .filter-pill[data-filter="optimize"] {
+      background-color: var(--icon-yellow-bg);
+      border-color: rgba(180, 105, 14, 0.35);
+      color: var(--icon-yellow-fg);
+    }
+
+    .filter-pill[data-filter="convert"],
+    .filter-pill[data-filter="security"] {
+      background-color: var(--icon-blue-bg);
+      border-color: rgba(29, 95, 214, 0.35);
+      color: var(--icon-blue-fg);
+    }
+
+    .filter-pill[data-filter="edit"] {
+      background-color: var(--icon-pink-bg);
+      border-color: rgba(194, 24, 107, 0.35);
+      color: var(--icon-pink-fg);
+    }
+
+    /* Hover turns signature green */
+    .filter-pill:hover {
+      background-color: var(--bg-mint);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    /* Selected pill turns signature green */
     .filter-pill.active {
       background-color: var(--accent);
       border-color: var(--accent);
@@ -728,7 +760,7 @@
       <div class="section-header">
         <h2>All PDF &amp; Image Tools</h2>
 
-        <!-- Two Split Category Groups -->
+        <!-- Two Split Color-Coded Legend Category Groups -->
         <div class="filter-groups" role="group" aria-label="Filter by category">
           <div class="filter-group" aria-label="Organize and Optimize">
             <button type="button" class="filter-pill" data-filter="organize">Organize</button>
@@ -964,136 +996,4 @@
         <a href="grayscale-pdf.html" class="tool-tile" data-category="optimize" data-name="grayscale pdf black and white print">
           <div class="tool-tile-top">
             <div class="tool-icon tool-icon--yellow" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
-            </div>
-          </div>
-          <h3>Grayscale PDF</h3>
-          <p>Convert color PDFs to clean black-and-white for printing or size savings.</p>
-        </a>
-
-        <!-- 20: Edit Metadata (Pink - Edit) -->
-        <a href="pdf-metadata.html" class="tool-tile" data-category="edit" data-name="edit pdf metadata title author strip">
-          <div class="tool-tile-top">
-            <div class="tool-icon tool-icon--pink" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-            </div>
-          </div>
-          <h3>Edit Metadata</h3>
-          <p>View, update, or remove hidden title, author, and keyword tags.</p>
-        </a>
-
-      </div>
-
-      <div class="no-results" id="noResults">
-        No matching tools found. Try a different keyword or click a filter pill again to reset.
-      </div>
-    </section>
-  </main>
-
-  <!-- Floating Home Button -->
-  <a href="#top" class="floating-home" aria-label="Back to Home">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-    Home
-  </a>
-
-  <!-- Thin Expandable Footer -->
-  <footer class="site-footer">
-    <div class="footer-bar">
-      <span>&copy; 2026 <strong>pdfspa.com</strong> &mdash; 100% Browser-Based &amp; Private</span>
-      <button type="button" class="footer-toggle" id="footerToggle" aria-expanded="false" aria-controls="footerExpanded">
-        Links &amp; Info
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
-    </div>
-
-    <div class="footer-expanded" id="footerExpanded">
-      <div class="footer-cols">
-        <div>
-          <h4>Popular Tools</h4>
-          <ul>
-            <li><a href="merge-pdf.html">Merge PDF</a></li>
-            <li><a href="compress-pdf.html">Compress PDF</a></li>
-            <li><a href="split-pdf.html">Split PDF</a></li>
-            <li><a href="watermark-pdf.html">Watermark PDF</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Convert &amp; Optimize</h4>
-          <ul>
-            <li><a href="pdf-to-image.html">PDF to Image</a></li>
-            <li><a href="jpg-to-pdf.html">JPG to PDF</a></li>
-            <li><a href="compress-jpg.html">Compress JPG</a></li>
-            <li><a href="grayscale-pdf.html">Grayscale PDF</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>About pdfspa.com</h4>
-          <ul>
-            <li><a href="privacy.html">Privacy Guarantee (Zero Uploads)</a></li>
-            <li><a href="terms.html">Terms of Use</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      const searchInput = document.getElementById('toolSearch');
-      const filterPills = document.querySelectorAll('.filter-pill');
-      const tiles = document.querySelectorAll('.tool-tile');
-      const toolCount = document.getElementById('toolCount');
-      const noResults = document.getElementById('noResults');
-      const footerToggle = document.getElementById('footerToggle');
-      const footerExpanded = document.getElementById('footerExpanded');
-
-      let activeFilter = null;
-
-      function updateGrid() {
-        const query = searchInput.value.trim().toLowerCase();
-        let visible = 0;
-
-        tiles.forEach((tile) => {
-          const category = tile.getAttribute('data-category');
-          const keywords = (tile.getAttribute('data-name') + ' ' + tile.innerText).toLowerCase();
-          const matchesCat = !activeFilter || category === activeFilter;
-          const matchesQuery = !query || keywords.includes(query);
-
-          if (matchesCat && matchesQuery) {
-            tile.style.display = 'flex';
-            visible++;
-          } else {
-            tile.style.display = 'none';
-          }
-        });
-
-        toolCount.textContent = `Showing ${visible} of ${tiles.length} tools`;
-        noResults.style.display = visible === 0 ? 'block' : 'none';
-      }
-
-      searchInput.addEventListener('input', updateGrid);
-
-      filterPills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          const selected = pill.getAttribute('data-filter');
-          if (activeFilter === selected) {
-            activeFilter = null;
-            pill.classList.remove('active');
-          } else {
-            filterPills.forEach((p) => p.classList.remove('active'));
-            pill.classList.add('active');
-            activeFilter = selected;
-          }
-          updateGrid();
-        });
-      });
-
-      footerToggle.addEventListener('click', () => {
-        const isOpen = footerExpanded.classList.toggle('open');
-        footerToggle.setAttribute('aria-expanded', String(isOpen));
-      });
-    })();
-  </script>
-</body>
-</html>
+              <svg width="22" height="22"
