@@ -176,15 +176,16 @@
       letter-spacing: -0.02em;
       color: var(--text-main);
       margin-bottom: 10px;
-      max-width: 780px;
+      max-width: 100%;
     }
 
     .hero-intro p {
-      font-size: clamp(1.02rem, 1.9vw, 1.15rem);
+      font-size: clamp(1rem, 1.85vw, 1.12rem);
       font-weight: 500;
       color: var(--text-muted);
       margin-bottom: 20px;
-      max-width: 780px;
+      max-width: 100%;
+      white-space: nowrap;
     }
 
     .hero-privacy-line {
@@ -588,6 +589,9 @@
       }
       .hero-intro {
         padding: 22px 20px;
+      }
+      .hero-intro p {
+        white-space: normal;
       }
       .filter-group {
         border-radius: var(--radius-md);
