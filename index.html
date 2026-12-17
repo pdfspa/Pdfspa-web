@@ -180,17 +180,20 @@
     }
 
     .hero-intro p {
-      font-size: clamp(1rem, 1.85vw, 1.12rem);
+      font-size: clamp(0.75rem, 1.35vw, 1.05rem);
       font-weight: 500;
       color: var(--text-muted);
       margin-bottom: 20px;
       max-width: 100%;
-      white-space: nowrap;
+      white-space: nowrap !important;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .hero-privacy-line {
       color: var(--brand-red);
       font-weight: 700;
+      white-space: nowrap !important;
     }
 
     .hero-cta {
@@ -422,8 +425,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 0.85rem;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .tool-tile:hover .tool-icon {
+      background-color: var(--accent);
+      color: #FFFFFF;
     }
 
     .tool-cat-tag {
@@ -590,9 +597,6 @@
       .hero-intro {
         padding: 22px 20px;
       }
-      .hero-intro p {
-        white-space: normal;
-      }
       .filter-group {
         border-radius: var(--radius-md);
       }
@@ -740,318 +744,176 @@
       <!-- 20-Tool Column-Wise Grid -->
       <div class="tools-grid" id="toolsGrid">
 
-        <!-- 1 -->
+        <!-- 1: Merge PDF -->
         <a href="merge-pdf.html" class="tool-tile" data-category="organize" data-name="merge pdf combine join">
           <div class="tool-tile-top">
-            <div class="tool-icon">MRG</div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/><path d="M16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3"/><path d="M12 3v18"/><path d="m9 9 3-3 3 3"/><path d="m9 15 3 3 3-3"/></svg>
+            </div>
             <span class="tool-cat-tag">Organize</span>
           </div>
           <h3>Merge PDF</h3>
           <p>Combine multiple PDF files into one neatly ordered document.</p>
         </a>
 
-        <!-- 2 -->
+        <!-- 2: Split PDF -->
         <a href="split-pdf.html" class="tool-tile" data-category="organize" data-name="split pdf extract separate pages">
           <div class="tool-tile-top">
-            <div class="tool-icon">SPL</div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg>
+            </div>
             <span class="tool-cat-tag">Organize</span>
           </div>
           <h3>Split PDF</h3>
           <p>Separate a PDF into individual pages or custom page ranges.</p>
         </a>
 
-        <!-- 3 -->
+        <!-- 3: Compress PDF -->
         <a href="compress-pdf.html" class="tool-tile" data-category="optimize" data-name="compress pdf reduce size shrink">
           <div class="tool-tile-top">
-            <div class="tool-icon">CMP</div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </div>
             <span class="tool-cat-tag">Optimize</span>
           </div>
           <h3>Compress PDF</h3>
           <p>Shrink PDF file size for faster email and web sharing.</p>
         </a>
 
-        <!-- 4 -->
+        <!-- 4: Watermark PDF -->
         <a href="watermark-pdf.html" class="tool-tile" data-category="edit" data-name="watermark pdf stamp text logo">
           <div class="tool-tile-top">
-            <div class="tool-icon">WMK</div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
             <span class="tool-cat-tag">Edit</span>
           </div>
           <h3>Watermark PDF</h3>
           <p>Add custom text or image watermarks across your PDF pages.</p>
         </a>
 
-        <!-- 5 -->
+        <!-- 5: PDF to Image -->
         <a href="pdf-to-image.html" class="tool-tile" data-category="convert" data-name="pdf to image jpg png export">
           <div class="tool-tile-top">
-            <div class="tool-icon">P2I</div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </div>
             <span class="tool-cat-tag">Convert</span>
           </div>
           <h3>PDF to Image</h3>
           <p>Convert PDF pages into crisp JPG or PNG images in seconds.</p>
         </a>
 
-        <!-- 6 -->
+        <!-- 6: JPG to PDF -->
         <a href="jpg-to-pdf.html" class="tool-tile" data-category="convert" data-name="jpg to pdf image png photos">
           <div class="tool-tile-top">
-            <div class="tool-icon">I2P</div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><circle cx="10" cy="13" r="1.2"/><path d="m20 17-3-3-6 6"/></svg>
+            </div>
             <span class="tool-cat-tag">Convert</span>
           </div>
           <h3>JPG to PDF</h3>
           <p>Turn one or multiple JPG photos into a single clean PDF.</p>
         </a>
 
-        <!-- 7 -->
+        <!-- 7: Compress JPG -->
         <a href="compress-jpg.html" class="tool-tile" data-category="optimize" data-name="compress jpg image optimize photo">
           <div class="tool-tile-top">
-            <div class="tool-icon">JPG</div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m9 15 3-3 3 3"/><path d="M12 8v4"/><path d="M8 8h8"/></svg>
+            </div>
             <span class="tool-cat-tag">Optimize</span>
           </div>
           <h3>Compress JPG</h3>
           <p>Reduce JPG photo file sizes while preserving sharp clarity.</p>
         </a>
 
-        <!-- 8 -->
+        <!-- 8: Rotate PDF -->
         <a href="rotate-pdf.html" class="tool-tile" data-category="organize" data-name="rotate pdf turn orientation">
           <div class="tool-tile-top">
-            <div class="tool-icon">ROT</div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            </div>
             <span class="tool-cat-tag">Organize</span>
           </div>
           <h3>Rotate PDF</h3>
           <p>Rotate single or all PDF pages 90°, 180°, or 270° permanently.</p>
         </a>
 
-        <!-- 9 -->
+        <!-- 9: Delete PDF Pages -->
         <a href="delete-pages.html" class="tool-tile" data-category="organize" data-name="delete pages remove pdf">
           <div class="tool-tile-top">
-            <div class="tool-icon">DEL</div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+            </div>
             <span class="tool-cat-tag">Organize</span>
           </div>
           <h3>Delete PDF Pages</h3>
           <p>Remove unwanted pages from any PDF document in one click.</p>
         </a>
 
-        <!-- 10 -->
+        <!-- 10: Reorder Pages -->
         <a href="reorder-pdf.html" class="tool-tile" data-category="organize" data-name="reorder organize rearrange pdf pages">
           <div class="tool-tile-top">
-            <div class="tool-icon">ORD</div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
             <span class="tool-cat-tag">Organize</span>
           </div>
           <h3>Reorder Pages</h3>
           <p>Drag and drop thumbnails to arrange your PDF pages in order.</p>
         </a>
 
-        <!-- 11 -->
+        <!-- 11: Extract Pages -->
         <a href="extract-pages.html" class="tool-tile" data-category="organize" data-name="extract pages save selected pdf">
           <div class="tool-tile-top">
-            <div class="tool-icon">EXT</div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+            </div>
             <span class="tool-cat-tag">Organize</span>
           </div>
           <h3>Extract Pages</h3>
           <p>Pick specific pages and save them as a brand new PDF file.</p>
         </a>
 
-        <!-- 12 -->
+        <!-- 12: PNG to PDF -->
         <a href="png-to-pdf.html" class="tool-tile" data-category="convert" data-name="png to pdf convert image">
           <div class="tool-tile-top">
-            <div class="tool-icon">PNG</div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
             <span class="tool-cat-tag">Convert</span>
           </div>
           <h3>PNG to PDF</h3>
           <p>Convert transparent or high-res PNG graphics into PDF format.</p>
         </a>
 
-        <!-- 13 -->
+        <!-- 13: PDF to PNG -->
         <a href="pdf-to-png.html" class="tool-tile" data-category="convert" data-name="pdf to png lossless image">
           <div class="tool-tile-top">
-            <div class="tool-icon">2PN</div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
             <span class="tool-cat-tag">Convert</span>
           </div>
           <h3>PDF to PNG</h3>
           <p>Export PDF pages as sharp, lossless PNG image files.</p>
         </a>
 
-        <!-- 14 -->
+        <!-- 14: Add Page Numbers -->
         <a href="add-page-numbers.html" class="tool-tile" data-category="edit" data-name="add page numbers numbering footer header">
           <div class="tool-tile-top">
-            <div class="tool-icon">123</div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+            </div>
             <span class="tool-cat-tag">Edit</span>
           </div>
           <h3>Add Page Numbers</h3>
           <p>Insert clean page numbering at the top or bottom of your PDF.</p>
         </a>
 
-        <!-- 15 -->
+        <!-- 15: Protect PDF -->
         <a href="protect-pdf.html" class="tool-tile" data-category="security" data-name="protect pdf password lock encrypt">
           <div class="tool-tile-top">
-            <div class="tool-icon">LCK</div>
-            <span class="tool-cat-tag">Security</span>
-          </div>
-          <h3>Protect PDF</h3>
-          <p>Lock your PDF with a strong password before sharing it.</p>
-        </a>
-
-        <!-- 16 -->
-        <a href="unlock-pdf.html" class="tool-tile" data-category="security" data-name="unlock pdf remove password decrypt">
-          <div class="tool-tile-top">
-            <div class="tool-icon">UNL</div>
-            <span class="tool-cat-tag">Security</span>
-          </div>
-          <h3>Unlock PDF</h3>
-          <p>Remove password restrictions from PDFs you are authorized to open.</p>
-        </a>
-
-        <!-- 17 -->
-        <a href="sign-pdf.html" class="tool-tile" data-category="edit" data-name="sign pdf signature draw e-sign">
-          <div class="tool-tile-top">
-            <div class="tool-icon">SGN</div>
-            <span class="tool-cat-tag">Edit</span>
-          </div>
-          <h3>Sign PDF</h3>
-          <p>Draw or upload your signature and place it anywhere on a PDF.</p>
-        </a>
-
-        <!-- 18 -->
-        <a href="flatten-pdf.html" class="tool-tile" data-category="optimize" data-name="flatten pdf forms annotations lock">
-          <div class="tool-tile-top">
-            <div class="tool-icon">FLT</div>
-            <span class="tool-cat-tag">Optimize</span>
-          </div>
-          <h3>Flatten PDF</h3>
-          <p>Merge form fields and annotations into static, uneditable pages.</p>
-        </a>
-
-        <!-- 19 -->
-        <a href="grayscale-pdf.html" class="tool-tile" data-category="optimize" data-name="grayscale pdf black and white print">
-          <div class="tool-tile-top">
-            <div class="tool-icon">B&amp;W</div>
-            <span class="tool-cat-tag">Optimize</span>
-          </div>
-          <h3>Grayscale PDF</h3>
-          <p>Convert color PDFs to clean black-and-white for printing or size savings.</p>
-        </a>
-
-        <!-- 20 -->
-        <a href="pdf-metadata.html" class="tool-tile" data-category="edit" data-name="edit pdf metadata title author strip">
-          <div class="tool-tile-top">
-            <div class="tool-icon">MTD</div>
-            <span class="tool-cat-tag">Edit</span>
-          </div>
-          <h3>Edit Metadata</h3>
-          <p>View, update, or remove hidden title, author, and keyword tags.</p>
-        </a>
-
-      </div>
-
-      <div class="no-results" id="noResults">
-        No matching tools found. Try a different keyword or click a filter pill again to reset.
-      </div>
-    </section>
-  </main>
-
-  <!-- Floating Home Button -->
-  <a href="#top" class="floating-home" aria-label="Back to Home">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-    Home
-  </a>
-
-  <!-- Thin Expandable Footer -->
-  <footer class="site-footer">
-    <div class="footer-bar">
-      <span>&copy; 2026 <strong>pdfspa.com</strong> &mdash; 100% Browser-Based &amp; Private</span>
-      <button type="button" class="footer-toggle" id="footerToggle" aria-expanded="false" aria-controls="footerExpanded">
-        Links &amp; Info
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
-    </div>
-
-    <div class="footer-expanded" id="footerExpanded">
-      <div class="footer-cols">
-        <div>
-          <h4>Popular Tools</h4>
-          <ul>
-            <li><a href="merge-pdf.html">Merge PDF</a></li>
-            <li><a href="compress-pdf.html">Compress PDF</a></li>
-            <li><a href="split-pdf.html">Split PDF</a></li>
-            <li><a href="watermark-pdf.html">Watermark PDF</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Convert &amp; Optimize</h4>
-          <ul>
-            <li><a href="pdf-to-image.html">PDF to Image</a></li>
-            <li><a href="jpg-to-pdf.html">JPG to PDF</a></li>
-            <li><a href="compress-jpg.html">Compress JPG</a></li>
-            <li><a href="grayscale-pdf.html">Grayscale PDF</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>About pdfspa.com</h4>
-          <ul>
-            <li><a href="privacy.html">Privacy Guarantee (Zero Uploads)</a></li>
-            <li><a href="terms.html">Terms of Use</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      const searchInput = document.getElementById('toolSearch');
-      const filterPills = document.querySelectorAll('.filter-pill');
-      const tiles = document.querySelectorAll('.tool-tile');
-      const toolCount = document.getElementById('toolCount');
-      const noResults = document.getElementById('noResults');
-      const footerToggle = document.getElementById('footerToggle');
-      const footerExpanded = document.getElementById('footerExpanded');
-
-      let activeFilter = null;
-
-      function updateGrid() {
-        const query = searchInput.value.trim().toLowerCase();
-        let visible = 0;
-
-        tiles.forEach((tile) => {
-          const category = tile.getAttribute('data-category');
-          const keywords = (tile.getAttribute('data-name') + ' ' + tile.innerText).toLowerCase();
-          const matchesCat = !activeFilter || category === activeFilter;
-          const matchesQuery = !query || keywords.includes(query);
-
-          if (matchesCat && matchesQuery) {
-            tile.style.display = 'flex';
-            visible++;
-          } else {
-            tile.style.display = 'none';
-          }
-        });
-
-        toolCount.textContent = `Showing ${visible} of ${tiles.length} tools`;
-        noResults.style.display = visible === 0 ? 'block' : 'none';
-      }
-
-      searchInput.addEventListener('input', updateGrid);
-
-      filterPills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          const selected = pill.getAttribute('data-filter');
-          if (activeFilter === selected) {
-            activeFilter = null;
-            pill.classList.remove('active');
-          } else {
-            filterPills.forEach((p) => p.classList.remove('active'));
-            pill.classList.add('active');
-            activeFilter = selected;
-          }
-          updateGrid();
-        });
-      });
-
-      footerToggle.addEventListener('click', () => {
-        const isOpen = footerExpanded.classList.toggle('open');
-        footerToggle.setAttribute('aria-expanded', String(isOpen));
-      });
-    })();
-  </script>
-</body>
-</html>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-
