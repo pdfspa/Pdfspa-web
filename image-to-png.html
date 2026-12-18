@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Image to PNG Converter with Ratios — pdfspa.com</title>
   <meta name="description" content="Convert JPG, WebP, GIF, or BMP images to PNG with custom aspect ratios right in your browser. 100% private, zero uploads, zero paywalls." />
-  <link rel="icon" type="image/png" href="/IMG_9458.png" />
+  <link rel="icon" type="image/png" href="/pdfspa-logo.png?v=20261218" />
   <style>
     :root { --bg: #FAF9F6; --surface: #FFFFFF; --accent: #2E6F5E; --accent-hover: #225447; --soft-mint: #E8F1EE; --text: #1E293B; --muted: #64748B; --border: #E2E8F0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -17,4 +17,204 @@
     .word-pdf { color: #1E293B; font-weight: 800; }
     .word-spa { color: #2E6F5E; font-weight: 800; }
     .word-com { color: #C8102E; font-weight: 800; font-size: 1.45rem; }
-    .priv-pill { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--soft-mint); padding: 5px 12px; border-radius: 999px; white-space
+    .priv-pill { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--soft-mint); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+    main { max-width: 860px; margin: 18px auto; padding: 0 20px; text-align: center; }
+    .tool-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; width: 100%; }
+    .tile { min-width: 0; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.9rem; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 2px 8px rgba(30, 41, 59, 0.02); }
+    .tile span { font-size: 0.74rem; font-weight: 500; color: var(--muted); }
+    .tile:hover, .tile.active { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
+    .tile.active span { color: var(--accent); }
+    @media (max-width: 560px) {
+      .brand-link { font-size: 1.65rem; }
+      .word-com { font-size: 1.25rem; }
+      .tool-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .tile { padding: 10px 8px; font-size: 0.84rem; border-radius: 10px; }
+    }
+    .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
+    .tool-badge { display: inline-block; background: var(--soft-mint); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; margin-bottom: 12px; }
+    .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 30px 20px; margin-top: 16px; cursor: pointer; transition: all 0.2s ease; background: var(--bg); }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--soft-mint); }
+    .controls { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; }
+    select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; font-weight: 600; background: var(--surface); color: var(--text); }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 11px 22px; font-size: 0.95rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin-top: 22px; text-align: center; }
+    .page-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .page-card img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); background: #fff; }
+    .dl-link { display: inline-block; background: var(--soft-mint); color: var(--accent); text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--accent); }
+    .dl-link:hover { background: var(--accent); color: #fff; }
+    .home-fab { position: fixed; right: 18px; bottom: 18px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 10px 16px; border-radius: 999px; box-shadow: 0 6px 18px rgba(30, 41, 59, 0.18); z-index: 50; }
+    footer { background: var(--surface); border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem; padding: 30px 20px 76px; margin-top: 36px; }
+    .footer-links { max-width: 860px; margin: 0 auto 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
+    .footer-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div id="vipBanner" class="vip-banner"></div>
+  <header>
+    <div class="nav-inner">
+      <a href="/" class="brand-link" aria-label="pdfspa.com Home">
+        <span class="word-pdf">pdf</span><span class="word-spa">spa</span><span class="word-com">.com</span>
+      </a>
+      <span class="priv-pill">100% Local &amp; Private</span>
+    </div>
+  </header>
+  <main>
+    <nav class="tool-row" aria-label="PDF Tools">
+      <a href="/merge-pdf.html" class="tile">Merge PDF<span>Combine files</span></a>
+      <a href="/compress-pdf.html" class="tile">Compress PDF<span>Under 2MB</span></a>
+      <a href="/png-to-pdf.html" class="tile">PNG to PDF<span>Page ratios</span></a>
+      <a href="/image-to-png.html" class="tile active">Image to PNG<span>Aspect ratios</span></a>
+      <a href="/pdf-to-png.html" class="tile">PDF to PNG<span>Lossless pages</span></a>
+      <a href="/jpg-to-webp.html" class="tile">JPG to WebP<span>Web images</span></a>
+      <a href="/crop-pdf.html" class="tile">Crop PDF<span>Trim margins</span></a>
+      <a href="/redact-pdf.html" class="tile">Redact PDF<span>Hide regions</span></a>
+      <a href="/repair-pdf.html" class="tile">Repair PDF<span>Rebuild PDF</span></a>
+      <a href="/pdf-metadata.html" class="tile">Metadata<span>Edit tags</span></a>
+      <a href="/protect-pdf.html" class="tile">Protect PDF<span>Info &amp; lock</span></a>
+      <a href="/unlock-pdf.html" class="tile">Unlock PDF<span>Check status</span></a>
+    </nav>
+    <div class="tool-card">
+      <span class="tool-badge">FREE TOOL &bull; IMAGE TO PNG</span>
+      <h1 style="font-size:1.45rem; margin-bottom:6px;">Convert Images to PNG with Ratios</h1>
+      <p style="color:var(--muted); font-size:0.95rem;">Convert JPG, WebP, GIF, or BMP images into PNGs with exact aspect-ratio framing locally.</p>
+      <div class="dropzone" id="dropzone">
+        <p style="font-weight:500;" id="fileLabel">Drag &amp; drop images here</p>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">or click below to select one or more images</p>
+        <button type="button" class="btn" id="chooseBtn" style="margin-top:12px;">Choose Images</button>
+        <input type="file" id="fileInput" accept="image/*" multiple style="display:none;" />
+      </div>
+      <div class="controls">
+        <select id="ratioSelect" aria-label="Aspect Ratio">
+          <option value="original">Original Ratio</option>
+          <option value="1:1">1:1 Square</option>
+          <option value="4:3">4:3 Photo</option>
+          <option value="3:2">3:2 Classic</option>
+          <option value="16:9">16:9 Widescreen</option>
+          <option value="9:16">9:16 Story</option>
+          <option value="4:5">4:5 Portrait</option>
+        </select>
+        <select id="fitSelect" aria-label="Framing Mode">
+          <option value="contain">Contain (Letterbox / Pad)</option>
+          <option value="cover">Cover (Crop to Fill)</option>
+        </select>
+        <button type="button" class="btn" id="convertBtn" disabled>Convert to PNG</button>
+      </div>
+      <p id="statusText" style="color:var(--accent); font-size:0.9rem; margin-top:12px; font-weight:500;"></p>
+      <div class="preview-grid" id="previewGrid"></div>
+    </div>
+  </main>
+  <a href="/" class="home-fab" aria-label="Go to Home">Home</a>
+  <footer>
+    <div class="footer-links" aria-label="Footer navigation">
+      <a href="/about-us.html">About Us</a>
+      <a href="/contact-us.html">Contact Us</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+      <a href="/cookie-policy.html">Cookie Policy</a>
+      <a href="/terms-and-conditions.html">Terms and Conditions</a>
+      <a href="/our-story.html">Our Story</a>
+    </div>
+    <div>&copy; 2026 pdfspa.com &bull; 100% Local &amp; Private</div>
+  </footer>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const ref = (params.get('ref') || '').toLowerCase();
+    const banner = document.getElementById('vipBanner');
+    if (ref === 'uaecentre' || ref === 'uaecenter') { banner.textContent = 'Welcome UAE Centre reader! Enjoy unlimited, ad-free PDF tools.'; banner.style.display = 'block'; }
+    else if (ref === 'gulfmalayali') { banner.textContent = 'Welcome GulfMalayali reader! Enjoy unlimited, ad-free PDF tools.'; banner.style.display = 'block'; }
+
+    const fileInput = document.getElementById('fileInput');
+    const chooseBtn = document.getElementById('chooseBtn');
+    const dropzone = document.getElementById('dropzone');
+    const fileLabel = document.getElementById('fileLabel');
+    const ratioSelect = document.getElementById('ratioSelect');
+    const fitSelect = document.getElementById('fitSelect');
+    const convertBtn = document.getElementById('convertBtn');
+    const statusText = document.getElementById('statusText');
+    const previewGrid = document.getElementById('previewGrid');
+    let selectedFiles = [];
+
+    function clearPreviews() {
+      previewGrid.querySelectorAll('a[data-objurl]').forEach((a) => URL.revokeObjectURL(a.dataset.objurl));
+      previewGrid.innerHTML = '';
+    }
+    function setFiles(list) {
+      selectedFiles = Array.from(list || []).filter((f) => f.type.startsWith('image/'));
+      clearPreviews();
+      if (!selectedFiles.length) { fileLabel.textContent = 'Drag & drop images here'; convertBtn.disabled = true; return; }
+      fileLabel.textContent = `${selectedFiles.length} image(s) selected`;
+      convertBtn.disabled = false;
+      statusText.textContent = '';
+    }
+    chooseBtn.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', (e) => { if (e.target !== chooseBtn) fileInput.click(); });
+    fileInput.addEventListener('change', (e) => setFiles(e.target.files));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); setFiles(e.dataTransfer.files); });
+
+    function loadImg(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('load')); };
+        img.src = url;
+      });
+    }
+
+    function targetDimensions(ratio, w, h) {
+      const map = { '1:1': [1, 1], '4:3': [4, 3], '3:2': [3, 2], '16:9': [16, 9], '9:16': [9, 16], '4:5': [4, 5] };
+      if (!map[ratio]) return [w, h];
+      const [rw, rh] = map[ratio];
+      const targetRatio = rw / rh;
+      const base = Math.max(w, h, 1080);
+      return targetRatio >= 1 ? [base, Math.round(base / targetRatio)] : [Math.round(base * targetRatio), base];
+    }
+
+    convertBtn.addEventListener('click', async () => {
+      if (!selectedFiles.length) return;
+      convertBtn.disabled = true;
+      clearPreviews();
+      const ratio = ratioSelect.value;
+      const fit = fitSelect.value;
+      try {
+        for (const file of selectedFiles) {
+          const img = await loadImg(file);
+          const [cw, ch] = targetDimensions(ratio, img.naturalWidth, img.naturalHeight);
+          const canvas = document.createElement('canvas');
+          canvas.width = cw;
+          canvas.height = ch;
+          const ctx = canvas.getContext('2d');
+          if (fit === 'cover') {
+            const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+            const dw = img.naturalWidth * scale;
+            const dh = img.naturalHeight * scale;
+            ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+          } else {
+            const scale = Math.min(cw / img.naturalWidth, ch / img.naturalHeight);
+            const dw = img.naturalWidth * scale;
+            const dh = img.naturalHeight * scale;
+            ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+          }
+          const blob = await new Promise((r) => canvas.toBlob(r, 'image/png'));
+          const url = URL.createObjectURL(blob);
+          const base = file.name.replace(/\.[^.]+$/, '');
+          const card = document.createElement('div');
+          card.className = 'page-card';
+          card.innerHTML = `<img src="${url}" alt="${base}" /><a class="dl-link" href="${url}" data-objurl="${url}" download="${base}-pdfspa.png">Download PNG</a>`;
+          previewGrid.appendChild(card);
+        }
+        statusText.textContent = `Converted ${selectedFiles.length} image(s) to PNG (${ratio}).`;
+      } catch {
+        statusText.textContent = 'Could not decode one or more images.';
+      } finally {
+        convertBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
