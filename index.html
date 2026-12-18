@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>pdfspa.com — Free, Private, Browser-Based PDF &amp; Image Tools</title>
   <meta name="description" content="Over 100+ Browser-Based, top-rated FREE Tools for PDFs and images. Zero uploads, zero sign-ups, zero paywalls." />
-  <link rel="icon" type="image/png" sizes="64x64" href="pdfspa-newlogo.png?v=20261219-1" />
-  <link rel="apple-touch-icon" href="pdfspa-newlogo.png?v=20261219-1" />
+  <link rel="icon" type="image/png" sizes="64x64" href="pdfspaNEW.png?v=20261219-2" />
+  <link rel="apple-touch-icon" href="pdfspaNEW.png?v=20261219-2" />
   <style>
     :root {
       --bg-cream: #FAF9F6;
@@ -263,6 +263,83 @@
     .filter-pill[data-filter="security"] { background-color: var(--icon-purple-bg); border-color: rgba(76, 29, 149, 0.45); color: var(--icon-purple-fg); }
     .filter-pill.active { background-color: var(--accent-dark); border-color: var(--accent-dark); color: #FFFFFF; }
 
+    /* Sub-Category Group Showcase */
+    .category-groups-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .category-group-card {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+    .category-group-card.is-active {
+      border-color: var(--accent-dark);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .category-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .category-group-btn {
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+    }
+    .category-group-card[data-group="organize"] .category-group-btn { color: var(--icon-red-fg); }
+    .category-group-card[data-group="optimize"] .category-group-btn { color: var(--icon-yellow-fg); }
+    .category-group-card[data-group="convert"] .category-group-btn { color: var(--icon-navy-fg); }
+    .category-group-card[data-group="edit"] .category-group-btn { color: var(--icon-green-fg); }
+    .category-group-card[data-group="security"] .category-group-btn { color: var(--icon-purple-fg); }
+    .category-group-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--bg-mint);
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+    .subcat-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .subcat-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .subcat-link:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -400,6 +477,9 @@
     .footer-cols ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
     .footer-cols a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
 
+    @media (max-width: 1120px) {
+      .category-groups-grid { grid-template-columns: repeat(3, 1fr); }
+    }
     @media (max-width: 1024px) {
       .tools-grid { grid-template-columns: repeat(3, 1fr); }
       .usp-grid { grid-template-columns: repeat(2, 1fr); }
@@ -411,12 +491,14 @@
       .brand-name .brand-tld { font-size: 1.3rem; }
       .privacy-badge { display: none; }
       .hero-intro { padding: 22px 20px; }
+      .category-groups-grid { grid-template-columns: repeat(2, 1fr); }
       .search-wrap { flex: 1 1 100%; width: 100%; }
       .usp-grid { grid-template-columns: 1fr; }
       .tools-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .footer-cols { grid-template-columns: 1fr; }
     }
     @media (max-width: 460px) {
+      .category-groups-grid { grid-template-columns: 1fr; }
       .tools-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -426,7 +508,7 @@
     <div class="header-inner">
       <a href="index.html" class="brand-logo" aria-label="pdfspa.com Home">
         <span class="brand-mark-frame">
-          <img src="pdfspa-newlogo.png?v=20261219-1" alt="pdfspa.com Logo" width="66" height="66" />
+          <img src="pdfspaNEW.png?v=20261219-2" alt="pdfspa.com Logo" width="66" height="66" />
         </span>
         <span class="brand-name">pdf<span class="brand-olive">spa</span><span class="brand-tld">.com</span></span>
       </a>
@@ -495,14 +577,91 @@
         </div>
       </div>
 
+      <!-- Category Group Showcase with Sub-Category Tools -->
+      <div class="category-groups-grid" id="categoryGroups" aria-label="Category groups and sub-category tools">
+        <article class="category-group-card" data-group="organize">
+          <div class="category-group-head">
+            <button type="button" class="category-group-btn" data-filter="organize" data-label="Organize">Organize</button>
+            <span class="category-group-count">6 tools</span>
+          </div>
+          <ul class="subcat-list">
+            <li><a href="merge-pdf.html" class="subcat-link">Merge</a></li>
+            <li><a href="split-pdf.html" class="subcat-link">Split</a></li>
+            <li><a href="rotate-pdf.html" class="subcat-link">Rotate</a></li>
+            <li><a href="delete-pages.html" class="subcat-link">Delete</a></li>
+            <li><a href="reorder-pdf.html" class="subcat-link">Reorder</a></li>
+            <li><a href="extract-pages.html" class="subcat-link">Extract</a></li>
+          </ul>
+        </article>
+
+        <article class="category-group-card" data-group="optimize">
+          <div class="category-group-head">
+            <button type="button" class="category-group-btn" data-filter="optimize" data-label="Optimize">Optimize</button>
+            <span class="category-group-count">5 tools</span>
+          </div>
+          <ul class="subcat-list">
+            <li><a href="compress-pdf.html" class="subcat-link">Compress PDF</a></li>
+            <li><a href="compress-jpg.html" class="subcat-link">Compress JPG</a></li>
+            <li><a href="grayscale-pdf.html" class="subcat-link">Grayscale</a></li>
+            <li><a href="flatten-pdf.html" class="subcat-link">Flatten</a></li>
+            <li><a href="repair-pdf.html" class="subcat-link">Repair</a></li>
+          </ul>
+        </article>
+
+        <article class="category-group-card" data-group="convert">
+          <div class="category-group-head">
+            <button type="button" class="category-group-btn" data-filter="convert" data-label="Convert">Convert</button>
+            <span class="category-group-count">9 tools</span>
+          </div>
+          <ul class="subcat-list">
+            <li><a href="pdf-to-image.html" class="subcat-link">PDF &rarr; Image</a></li>
+            <li><a href="jpg-to-pdf.html" class="subcat-link">JPG &rarr; PDF</a></li>
+            <li><a href="png-to-pdf.html" class="subcat-link">PNG &rarr; PDF</a></li>
+            <li><a href="pdf-to-png.html" class="subcat-link">PDF &rarr; PNG</a></li>
+            <li><a href="image-to-image.html" class="subcat-link">Image &rarr; Image</a></li>
+            <li><a href="image-to-png.html" class="subcat-link">Image &rarr; PNG</a></li>
+            <li><a href="pdf-to-text.html" class="subcat-link">PDF &rarr; Text</a></li>
+            <li><a href="webp-to-jpg.html" class="subcat-link">WebP &rarr; JPG</a></li>
+            <li><a href="jpg-to-webp.html" class="subcat-link">JPG &rarr; WebP</a></li>
+          </ul>
+        </article>
+
+        <article class="category-group-card" data-group="edit">
+          <div class="category-group-head">
+            <button type="button" class="category-group-btn" data-filter="edit" data-label="Edit">Edit</button>
+            <span class="category-group-count">6 tools</span>
+          </div>
+          <ul class="subcat-list">
+            <li><a href="watermark-pdf.html" class="subcat-link">Watermark</a></li>
+            <li><a href="sign-pdf.html" class="subcat-link">Sign</a></li>
+            <li><a href="add-page-numbers.html" class="subcat-link">Page Numbers</a></li>
+            <li><a href="pdf-metadata.html" class="subcat-link">Metadata</a></li>
+            <li><a href="annotate-pdf.html" class="subcat-link">Annotate</a></li>
+            <li><a href="crop-pdf.html" class="subcat-link">Crop</a></li>
+          </ul>
+        </article>
+
+        <article class="category-group-card" data-group="security">
+          <div class="category-group-head">
+            <button type="button" class="category-group-btn" data-filter="security" data-label="Security">Security</button>
+            <span class="category-group-count">3 tools</span>
+          </div>
+          <ul class="subcat-list">
+            <li><a href="protect-pdf.html" class="subcat-link">Protect</a></li>
+            <li><a href="unlock-pdf.html" class="subcat-link">Unlock</a></li>
+            <li><a href="redact-pdf.html" class="subcat-link">Redact</a></li>
+          </ul>
+        </article>
+      </div>
+
       <div class="controls-bar">
         <div class="search-wrap">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="toolSearch" class="search-input" placeholder="Search tools (e.g., merge, flatten, png, ratio)..." aria-label="Search tools" />
+          <input type="search" id="toolSearch" class="search-input" placeholder="search... (e.g., merge, compress, image, unlock)" aria-label="Search tools" />
         </div>
         <div class="controls-meta">
           <button type="button" class="reset-filters-btn" id="resetFiltersBtn">Reset</button>
-          <span class="tool-count" id="toolCount">Showing 29 of 29 tools</span>
+          <span class="tool-count" id="toolCount">Showing 29 of 29 categories</span>
         </div>
       </div>
 
@@ -705,6 +864,8 @@
     document.addEventListener('DOMContentLoaded', function () {
       const searchInput = document.getElementById('toolSearch');
       const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
+      const groupButtons = Array.from(document.querySelectorAll('.category-group-btn'));
+      const groupCards = Array.from(document.querySelectorAll('.category-group-card'));
       const tiles = Array.from(document.querySelectorAll('.tool-tile'));
       const toolCount = document.getElementById('toolCount');
       const resetBtn = document.getElementById('resetFiltersBtn');
@@ -721,6 +882,22 @@
           pill.classList.toggle('active', isSelected);
           pill.setAttribute('aria-pressed', String(isSelected));
         });
+        groupCards.forEach((card) => {
+          const groupKey = (card.getAttribute('data-group') || '').toLowerCase();
+          card.classList.toggle('is-active', Boolean(activeCategory) && groupKey === activeCategory);
+        });
+      }
+
+      function toggleCategory(clicked, label) {
+        if (activeCategory === clicked) {
+          activeCategory = '';
+          activeLabel = '';
+        } else {
+          activeCategory = clicked;
+          activeLabel = label;
+        }
+        syncFilterUi();
+        renderTools();
       }
 
       function renderTools() {
@@ -744,7 +921,7 @@
         if (toolCount) {
           toolCount.textContent = activeLabel
             ? `Showing ${visibleCount} of ${tiles.length} in ${activeLabel}`
-            : `Showing ${visibleCount} of ${tiles.length} tools`;
+            : `Showing ${visibleCount} of ${tiles.length} categories`;
         }
         if (resetBtn) resetBtn.classList.toggle('is-visible', Boolean(activeCategory || query));
         if (noResults) noResults.style.display = visibleCount === 0 ? 'block' : 'none';
@@ -754,10 +931,15 @@
         pill.addEventListener('click', function () {
           const clicked = (pill.getAttribute('data-filter') || '').trim().toLowerCase();
           const label = (pill.getAttribute('data-label') || pill.textContent || '').trim();
-          if (activeCategory === clicked) { activeCategory = ''; activeLabel = ''; }
-          else { activeCategory = clicked; activeLabel = label; }
-          syncFilterUi();
-          renderTools();
+          toggleCategory(clicked, label);
+        });
+      });
+
+      groupButtons.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const clicked = (btn.getAttribute('data-filter') || '').trim().toLowerCase();
+          const label = (btn.getAttribute('data-label') || btn.textContent || '').trim();
+          toggleCategory(clicked, label);
         });
       });
 
