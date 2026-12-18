@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>pdfspa.com — Free, Private, Browser-Based PDF &amp; Image Tools</title>
   <meta name="description" content="Over 100+ Browser-Based, top-rated FREE Tools for PDFs and images. Zero uploads, zero sign-ups, zero paywalls." />
-  <link rel="icon" type="image/png" href="pdfspa-logo.png?v=20261218-2" />
+  <link rel="icon" type="image/png" sizes="64x64" href="pdfspa-newlogo.png?v=20261219-1" />
+  <link rel="apple-touch-icon" href="pdfspa-newlogo.png?v=20261219-1" />
   <style>
     :root {
       --bg-cream: #FAF9F6;
@@ -24,7 +25,7 @@
       --radius-md: 16px;
       --radius-lg: 22px;
       --max-w: 1200px;
-      --header-h: 72px;
+      --header-h: 96px;
 
       --icon-red-bg: #F9E2E2;
       --icon-red-fg: #7F1D1D;
@@ -72,23 +73,24 @@
     .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
-      height: 44px;
+      gap: 16px;
+      height: 68px;
       text-decoration: none;
       color: var(--brand-charcoal);
-      font-weight: 800;
-      font-size: 1.35rem;
+      font-weight: 900;
+      font-size: 2.25rem;
       line-height: 1;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
       flex-shrink: 0;
     }
 
     .brand-mark-frame {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
       overflow: hidden;
-      background-color: #163B2C;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -101,13 +103,13 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      transform: scale(1.22);
+      transform: scale(1.12);
       display: block;
     }
 
-    .brand-name { display: inline-flex; align-items: center; line-height: 1; white-space: nowrap; }
+    .brand-name { display: inline-flex; align-items: baseline; line-height: 1; white-space: nowrap; }
     .brand-name .brand-olive { color: var(--accent); }
-    .brand-name .brand-tld { color: var(--brand-red); }
+    .brand-name .brand-tld { color: var(--brand-red); font-size: 1.75rem; }
 
     .privacy-badge {
       display: inline-flex;
@@ -319,13 +321,22 @@
     }
     .tool-tile:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-md); }
     .tool-tile-top { display: flex; align-items: center; justify-content: flex-start; margin-bottom: 14px; }
-    .tool-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .tool-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    .tool-icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
     .tool-icon--red { background-color: var(--icon-red-bg); color: var(--icon-red-fg); }
     .tool-icon--yellow { background-color: var(--icon-yellow-bg); color: var(--icon-yellow-fg); }
     .tool-icon--navy { background-color: var(--icon-navy-bg); color: var(--icon-navy-fg); }
     .tool-icon--green { background-color: var(--icon-green-bg); color: var(--icon-green-fg); }
     .tool-icon--purple { background-color: var(--icon-purple-bg); color: var(--icon-purple-fg); }
-    .tool-tile:hover .tool-icon { background-color: var(--accent); color: #FFFFFF; }
+    .tool-tile:hover .tool-icon { background-color: var(--accent); color: #FFFFFF; transform: scale(1.05); }
     .tool-tile h3 { font-size: 1.12rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px; line-height: 1.25; }
     .tool-tile p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.45; flex-grow: 1; }
 
@@ -394,6 +405,10 @@
       .usp-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
+      :root { --header-h: 82px; }
+      .brand-logo { font-size: 1.65rem; gap: 11px; height: 56px; }
+      .brand-mark-frame { width: 54px; height: 54px; border-radius: 13px; }
+      .brand-name .brand-tld { font-size: 1.3rem; }
       .privacy-badge { display: none; }
       .hero-intro { padding: 22px 20px; }
       .search-wrap { flex: 1 1 100%; width: 100%; }
@@ -411,7 +426,7 @@
     <div class="header-inner">
       <a href="index.html" class="brand-logo" aria-label="pdfspa.com Home">
         <span class="brand-mark-frame">
-          <img src="pdfspa-logo.png?v=20261218-2" alt="pdfspa.com Logo" width="40" height="40" />
+          <img src="pdfspa-newlogo.png?v=20261219-1" alt="pdfspa.com Logo" width="66" height="66" />
         </span>
         <span class="brand-name">pdf<span class="brand-olive">spa</span><span class="brand-tld">.com</span></span>
       </a>
@@ -435,21 +450,27 @@
     <section class="usp-section" aria-label="Why pdfspa.com">
       <div class="usp-grid">
         <article class="usp-card">
-          <div class="usp-icon" aria-hidden="true">1</div>
+          <div class="usp-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
           <div>
             <h2>100% Private &amp; Local</h2>
             <p>All processing happens directly in your browser. Nothing is ever uploaded to any server.</p>
           </div>
         </article>
         <article class="usp-card">
-          <div class="usp-icon" aria-hidden="true">2</div>
+          <div class="usp-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
           <div>
             <h2>Zero Sign-Ups or Paywalls</h2>
             <p>No watermarks, no download walls, and no daily limits. <strong>Free means free.</strong></p>
           </div>
         </article>
         <article class="usp-card">
-          <div class="usp-icon" aria-hidden="true">3</div>
+          <div class="usp-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
           <div>
             <h2>Fast on Desktop &amp; Mobile</h2>
             <p>Clean, readable controls with instant downloads across modern browsers.</p>
@@ -487,149 +508,149 @@
 
       <div class="tools-grid" id="toolsGrid">
         <a href="merge-pdf.html" class="tool-tile" data-category="organize" data-name="merge pdf combine join">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--red">M</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--red" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/><path d="m15 9 3 3-3 3"/></svg></div></div>
           <h3>Merge PDF</h3>
           <p>Combine multiple PDF files into one neatly ordered document.</p>
         </a>
         <a href="compress-pdf.html" class="tool-tile" data-category="optimize" data-name="compress pdf reduce size shrink">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--yellow">C</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--yellow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14h16M4 10h16M12 3v5M9 5l3 3 3-3M12 21v-5M9 19l3-3 3 3"/></svg></div></div>
           <h3>Compress PDF</h3>
           <p>Shrink PDF file size for faster email and web sharing.</p>
         </a>
         <a href="pdf-to-image.html" class="tool-tile" data-category="convert" data-name="pdf to image jpg png webp export">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy">I</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></div></div>
           <h3>PDF to Image</h3>
           <p>Convert PDF pages into crisp JPG, PNG, or WebP images in seconds.</p>
         </a>
         <a href="protect-pdf.html" class="tool-tile" data-category="security" data-name="protect pdf password lock encrypt">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--purple">P</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--purple" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg></div></div>
           <h3>Protect PDF</h3>
           <p>Check encryption status and prepare PDFs before locking.</p>
         </a>
         <a href="watermark-pdf.html" class="tool-tile" data-category="edit" data-name="watermark pdf stamp text logo">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--green">W</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.7 5.6 10.6a7.8 7.8 0 0 0 12.8 0L12 2.7z"/><path d="m9.5 15 5-5"/></svg></div></div>
           <h3>Watermark PDF</h3>
           <p>Add custom text or image watermarks across your PDF pages.</p>
         </a>
         <a href="split-pdf.html" class="tool-tile" data-category="organize" data-name="split pdf extract separate pages">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--red">S</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--red" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.2 7.8 20 19.5M8.2 16.2 20 4.5"/></svg></div></div>
           <h3>Split PDF</h3>
           <p>Separate a PDF into individual pages or custom page ranges.</p>
         </a>
         <a href="jpg-to-pdf.html" class="tool-tile" data-category="convert" data-name="jpg to pdf image png photos">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy">J</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 16l2.5-3 2 2.5L15 12l2.5 4H8z"/></svg></div></div>
           <h3>JPG to PDF</h3>
           <p>Turn one or multiple JPG photos into a single clean PDF.</p>
         </a>
         <a href="compress-jpg.html" class="tool-tile" data-category="optimize" data-name="compress jpg image optimize photo">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--yellow">CJ</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--yellow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg></div></div>
           <h3>Compress JPG</h3>
           <p>Reduce JPG photo file sizes while preserving sharp clarity.</p>
         </a>
         <a href="sign-pdf.html" class="tool-tile" data-category="edit" data-name="sign pdf signature draw e-sign">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--green">SG</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/><path d="M14 21h8"/></svg></div></div>
           <h3>Sign PDF</h3>
           <p>Draw or upload your signature and place it anywhere on a PDF.</p>
         </a>
         <a href="unlock-pdf.html" class="tool-tile" data-category="security" data-name="unlock pdf remove password decrypt">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--purple">U</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--purple" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg></div></div>
           <h3>Unlock PDF</h3>
           <p>Detect password encryption and check unlock options locally.</p>
         </a>
         <a href="rotate-pdf.html" class="tool-tile" data-category="organize" data-name="rotate pdf turn orientation">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--red">R</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--red" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></div></div>
           <h3>Rotate PDF</h3>
           <p>Rotate single or all PDF pages 90°, 180°, or 270° permanently.</p>
         </a>
         <a href="grayscale-pdf.html" class="tool-tile" data-category="optimize" data-name="grayscale pdf black and white print">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--yellow">G</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--yellow" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18V3z" fill="currentColor" stroke="none"/></svg></div></div>
           <h3>Grayscale PDF</h3>
           <p>Convert color PDFs to clean black-and-white for printing or size savings.</p>
         </a>
         <a href="png-to-pdf.html" class="tool-tile" data-category="convert" data-name="png to pdf convert image page ratios a4 letter">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy">PP</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h6M8 16h4"/></svg></div></div>
           <h3>PNG to PDF</h3>
           <p>Convert PNG graphics into PDFs with Fit, A4, or Letter page ratios.</p>
         </a>
         <a href="add-page-numbers.html" class="tool-tile" data-category="edit" data-name="add page numbers numbering footer header">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--green">#</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg></div></div>
           <h3>Add Page Numbers</h3>
           <p>Insert clean page numbering at the top or bottom of your PDF.</p>
         </a>
         <a href="delete-pages.html" class="tool-tile" data-category="organize" data-name="delete pages remove pdf">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--red">D</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--red" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></div></div>
           <h3>Delete PDF Pages</h3>
           <p>Remove unwanted pages from any PDF document in one click.</p>
         </a>
         <a href="flatten-pdf.html" class="tool-tile" data-category="optimize" data-name="flatten pdf forms annotations lock">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--yellow">F</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--yellow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5M3 18l9 5 9-5"/></svg></div></div>
           <h3>Flatten PDF</h3>
           <p>Merge form fields and annotations into static, uneditable pages.</p>
         </a>
         <a href="pdf-to-png.html" class="tool-tile" data-category="convert" data-name="pdf to png lossless image">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy">PN</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M7 11l5 5 5-5M12 4v12"/><circle cx="18" cy="6" r="2"/></svg></div></div>
           <h3>PDF to PNG</h3>
           <p>Export PDF pages as sharp, lossless PNG image files.</p>
         </a>
         <a href="reorder-pdf.html" class="tool-tile" data-category="organize" data-name="reorder organize rearrange pdf pages">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--red">RO</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--red" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><path d="M14 16.5h7M18.5 14l2.5 2.5-2.5 2.5"/></svg></div></div>
           <h3>Reorder Pages</h3>
           <p>Drag and drop thumbnails to arrange your PDF pages in order.</p>
         </a>
         <a href="pdf-metadata.html" class="tool-tile" data-category="edit" data-name="edit pdf metadata title author strip">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--green">MD</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div></div>
           <h3>Edit Metadata</h3>
           <p>View, update, or remove hidden title, author, and keyword tags.</p>
         </a>
         <a href="extract-pages.html" class="tool-tile" data-category="organize" data-name="extract pages save selected pdf">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--red">EX</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--red" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></div></div>
           <h3>Extract Pages</h3>
           <p>Pick specific pages and save them as a brand new PDF file.</p>
         </a>
 
         <!-- Recently Added Tools -->
         <a href="image-to-image.html" class="tool-tile" data-category="convert" data-name="image to image jpg png webp pdf paste ratios crop letterbox stretch raw portrait landscape panorama">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy">II</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div></div>
           <h3>Image to Image</h3>
           <p>Convert JPG, PNG, WebP &amp; PDFs with ratios, framing, and Ctrl+V paste.</p>
         </a>
         <a href="image-to-png.html" class="tool-tile" data-category="convert" data-name="image to png jpg webp ratios aspect contain cover">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy">IP</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16.5" cy="7.5" r="1.5"/></svg></div></div>
           <h3>Image to PNG</h3>
           <p>Convert JPG, WebP, or GIF images to PNG with custom aspect ratios.</p>
         </a>
         <a href="pdf-to-text.html" class="tool-tile" data-category="convert" data-name="pdf to text extract txt">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy">TX</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M8 13h8M8 17h5M14 3v6h6"/></svg></div></div>
           <h3>PDF to Text</h3>
           <p>Extract plain text from PDF documents right in your browser.</p>
         </a>
         <a href="annotate-pdf.html" class="tool-tile" data-category="edit" data-name="annotate pdf highlight note">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--green">AN</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 11-6 6v3h3l6-6"/><path d="m14 6 4 4-7 7-4-4 7-7z"/><path d="M17 3l4 4"/></svg></div></div>
           <h3>Annotate PDF</h3>
           <p>Highlight sections and add notes directly on PDF pages.</p>
         </a>
         <a href="crop-pdf.html" class="tool-tile" data-category="edit" data-name="crop pdf margins trim">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--green">CR</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></div></div>
           <h3>Crop PDF</h3>
           <p>Trim margins and crop PDF page dimensions cleanly.</p>
         </a>
         <a href="redact-pdf.html" class="tool-tile" data-category="security" data-name="redact pdf hide sensitive text">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--purple">RD</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--purple" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 12h10"/><path d="m3 3 18 18"/></svg></div></div>
           <h3>Redact PDF</h3>
           <p>Cover sensitive regions before sharing PDF documents.</p>
         </a>
         <a href="repair-pdf.html" class="tool-tile" data-category="optimize" data-name="repair pdf fix corrupted">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--yellow">RP</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--yellow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div></div>
           <h3>Repair PDF</h3>
           <p>Rebuild and recover readable PDF structure locally.</p>
         </a>
         <a href="webp-to-jpg.html" class="tool-tile" data-category="convert" data-name="webp to jpg image convert">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy">WJ</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/><circle cx="7" cy="12" r="2"/></svg></div></div>
           <h3>WebP to JPG</h3>
           <p>Convert WebP images into universally compatible JPG files.</p>
         </a>
         <a href="jpg-to-webp.html" class="tool-tile" data-category="convert" data-name="jpg to webp image compress">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy">JW</div></div>
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M16 3h5v5M21 3l-7 7"/></svg></div></div>
           <h3>JPG to WebP</h3>
           <p>Convert JPG photos into lean WebP images for the web.</p>
         </a>
