@@ -26,7 +26,7 @@
       --max-w: 1200px;
       --header-h: 72px;
 
-      /* 5 Darkest Category Color Codes (Edit = Black) */
+      /* 5 Darkest Category Color Codes (Edit = Darkest Green) */
       --icon-red-bg: #F9E2E2;
       --icon-red-fg: #7F1D1D;
 
@@ -36,8 +36,8 @@
       --icon-navy-bg: #DCE6F5;
       --icon-navy-fg: #0F2347;
 
-      --icon-black-bg: #EBEBEB;
-      --icon-black-fg: #111111;
+      --icon-green-bg: #E3F3E6;
+      --icon-green-fg: #144A2B;
 
       --icon-purple-bg: #EADCFB;
       --icon-purple-fg: #4C1D95;
@@ -337,7 +337,7 @@
       transition: all 0.2s;
     }
 
-    /* 5 Darkest Legend Pill Colors */
+    /* 5 Darkest Legend Pill Colors (Edit = Darkest Green) */
     .filter-pill[data-filter="organize"] {
       background-color: var(--icon-red-bg);
       border-color: rgba(127, 29, 29, 0.45);
@@ -357,9 +357,9 @@
     }
 
     .filter-pill[data-filter="edit"] {
-      background-color: var(--icon-black-bg);
-      border-color: rgba(17, 17, 17, 0.45);
-      color: var(--icon-black-fg);
+      background-color: var(--icon-green-bg);
+      border-color: rgba(20, 74, 43, 0.45);
+      color: var(--icon-green-fg);
     }
 
     .filter-pill[data-filter="security"] {
@@ -368,18 +368,17 @@
       color: var(--icon-purple-fg);
     }
 
-    /* Hover turns signature green */
     .filter-pill:hover {
-      background-color: var(--bg-mint);
-      border-color: var(--accent);
-      color: var(--accent-dark);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
     }
 
-    /* Selected pill turns signature green */
+    /* Active selected pill */
     .filter-pill.active {
-      background-color: var(--accent);
-      border-color: var(--accent);
+      background-color: var(--accent-dark);
+      border-color: var(--accent-dark);
       color: #FFFFFF;
+      box-shadow: 0 0 0 2px rgba(30, 78, 65, 0.22);
     }
 
     /* Search + Tool Count Bar */
@@ -432,6 +431,34 @@
       box-shadow: 0 0 0 3px rgba(46, 111, 94, 0.15);
     }
 
+    .controls-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reset-filters-btn {
+      display: none;
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-cream);
+      color: var(--accent-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .reset-filters-btn.is-visible {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .reset-filters-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-mint);
+    }
+
     .tool-count {
       font-size: 0.95rem;
       font-weight: 700;
@@ -458,10 +485,6 @@
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
-    .tool-tile.is-hidden {
-      display: none;
-    }
-
     .tool-tile:hover {
       transform: translateY(-3px);
       border-color: var(--accent);
@@ -485,7 +508,7 @@
       transition: background-color 0.18s ease, color 0.18s ease;
     }
 
-    /* 5 Darkest Icon Color Codes -> Green on Hover */
+    /* 5 Darkest Icon Color Codes (Edit = Darkest Green) */
     .tool-icon--red {
       background-color: var(--icon-red-bg);
       color: var(--icon-red-fg);
@@ -501,9 +524,9 @@
       color: var(--icon-navy-fg);
     }
 
-    .tool-icon--black {
-      background-color: var(--icon-black-bg);
-      color: var(--icon-black-fg);
+    .tool-icon--green {
+      background-color: var(--icon-green-bg);
+      color: var(--icon-green-fg);
     }
 
     .tool-icon--purple {
@@ -541,10 +564,6 @@
       color: var(--text-muted);
       font-size: 1.05rem;
       font-weight: 600;
-    }
-
-    .no-results.is-visible {
-      display: block;
     }
 
     /* Floating Home Button */
@@ -818,10 +837,13 @@
           />
         </div>
 
-        <span class="tool-count" id="toolCount">Showing 20 of 20 tools</span>
+        <div class="controls-meta">
+          <button type="button" class="reset-filters-btn" id="resetFiltersBtn">Reset</button>
+          <span class="tool-count" id="toolCount">Showing 20 of 20 tools</span>
+        </div>
       </div>
 
-      <!-- Shuffled 20-Tool Column-Wise Grid (Darkest Shades + Black Edit) -->
+      <!-- Shuffled 20-Tool Column-Wise Grid (Darkest Shades + Green Edit) -->
       <div class="tools-grid" id="toolsGrid">
 
         <!-- 1: Merge PDF (Darkest Red - Organize) -->
@@ -868,10 +890,10 @@
           <p>Lock your PDF with a strong password before sharing it.</p>
         </a>
 
-        <!-- 5: Watermark PDF (Black - Edit) -->
+        <!-- 5: Watermark PDF (Darkest Green - Edit) -->
         <a href="watermark-pdf.html" class="tool-tile" data-category="edit" data-name="watermark pdf stamp text logo">
           <div class="tool-tile-top">
-            <div class="tool-icon tool-icon--black" aria-hidden="true">
+            <div class="tool-icon tool-icon--green" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
             </div>
           </div>
@@ -912,10 +934,10 @@
           <p>Reduce JPG photo file sizes while preserving sharp clarity.</p>
         </a>
 
-        <!-- 9: Sign PDF (Black - Edit) -->
+        <!-- 9: Sign PDF (Darkest Green - Edit) -->
         <a href="sign-pdf.html" class="tool-tile" data-category="edit" data-name="sign pdf signature draw e-sign">
           <div class="tool-tile-top">
-            <div class="tool-icon tool-icon--black" aria-hidden="true">
+            <div class="tool-icon tool-icon--green" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
             </div>
           </div>
@@ -967,10 +989,10 @@
           <p>Convert transparent or high-res PNG graphics into PDF format.</p>
         </a>
 
-        <!-- 14: Add Page Numbers (Black - Edit) -->
+        <!-- 14: Add Page Numbers (Darkest Green - Edit) -->
         <a href="add-page-numbers.html" class="tool-tile" data-category="edit" data-name="add page numbers numbering footer header">
           <div class="tool-tile-top">
-            <div class="tool-icon tool-icon--black" aria-hidden="true">
+            <div class="tool-icon tool-icon--green" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
             </div>
           </div>
@@ -1022,10 +1044,10 @@
           <p>Drag and drop thumbnails to arrange your PDF pages in order.</p>
         </a>
 
-        <!-- 19: Edit Metadata (Black - Edit) -->
+        <!-- 19: Edit Metadata (Darkest Green - Edit) -->
         <a href="pdf-metadata.html" class="tool-tile" data-category="edit" data-name="edit pdf metadata title author strip">
           <div class="tool-tile-top">
-            <div class="tool-icon tool-icon--black" aria-hidden="true">
+            <div class="tool-icon tool-icon--green" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
             </div>
           </div>
@@ -1047,7 +1069,7 @@
       </div>
 
       <div class="no-results" id="noResults">
-        No matching tools found. Try a different keyword or click a filter pill again to reset.
+        No matching tools found. Try a different keyword or click Reset to show all tools.
       </div>
     </section>
   </main>
@@ -1101,95 +1123,102 @@
   </footer>
 
   <script>
-    (function () {
+    document.addEventListener('DOMContentLoaded', function () {
       const searchInput = document.getElementById('toolSearch');
       const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
       const tiles = Array.from(document.querySelectorAll('.tool-tile'));
       const toolCount = document.getElementById('toolCount');
+      const resetBtn = document.getElementById('resetFiltersBtn');
       const noResults = document.getElementById('noResults');
       const footerToggle = document.getElementById('footerToggle');
       const footerExpanded = document.getElementById('footerExpanded');
 
-      let activeFilter = '';
+      let activeCategory = '';
       let activeLabel = '';
 
-      function applyFilters() {
+      function syncFilterUi() {
+        filterPills.forEach((pill) => {
+          const isSelected = (pill.getAttribute('data-filter') || '').toLowerCase() === activeCategory;
+          pill.classList.toggle('active', isSelected);
+          pill.setAttribute('aria-pressed', String(isSelected));
+        });
+      }
+
+      function renderTools() {
         const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
-        let shown = 0;
+        let visibleCount = 0;
 
         tiles.forEach((tile) => {
-          const cat = (tile.dataset.category || '').trim().toLowerCase();
-          const titleEl = tile.querySelector('h3');
-          const descEl = tile.querySelector('p');
-          const searchable = [
-            tile.dataset.name || '',
-            titleEl ? titleEl.textContent : '',
-            descEl ? descEl.textContent : '',
-            cat
-          ].join(' ').toLowerCase();
+          const category = (tile.getAttribute('data-category') || '').trim().toLowerCase();
+          const nameData = (tile.getAttribute('data-name') || '').toLowerCase();
+          const title = (tile.querySelector('h3') ? tile.querySelector('h3').textContent : '').toLowerCase();
+          const desc = (tile.querySelector('p') ? tile.querySelector('p').textContent : '').toLowerCase();
 
-          const matchesCategory = !activeFilter || cat === activeFilter;
-          const matchesSearch = !query || searchable.indexOf(query) !== -1;
-          const isMatch = matchesCategory && matchesSearch;
+          const matchesCategory = !activeCategory || category === activeCategory;
+          const matchesQuery = !query || (nameData + ' ' + title + ' ' + desc + ' ' + category).includes(query);
+          const show = matchesCategory && matchesQuery;
 
-          tile.classList.toggle('is-hidden', !isMatch);
-          if (isMatch) {
-            shown += 1;
-          }
+          tile.style.display = show ? 'flex' : 'none';
+          if (show) visibleCount += 1;
         });
 
         if (toolCount) {
           toolCount.textContent = activeLabel
-            ? 'Showing ' + shown + ' of ' + tiles.length + ' in ' + activeLabel
-            : 'Showing ' + shown + ' of ' + tiles.length + ' tools';
+            ? `Showing ${visibleCount} of ${tiles.length} in ${activeLabel}`
+            : `Showing ${visibleCount} of ${tiles.length} tools`;
+        }
+
+        if (resetBtn) {
+          resetBtn.classList.toggle('is-visible', Boolean(activeCategory || query));
         }
 
         if (noResults) {
-          noResults.classList.toggle('is-visible', shown === 0);
+          noResults.style.display = visibleCount === 0 ? 'block' : 'none';
         }
       }
 
-      if (searchInput) {
-        searchInput.addEventListener('input', applyFilters);
-        searchInput.addEventListener('keyup', applyFilters);
-        searchInput.addEventListener('search', applyFilters);
-      }
-
       filterPills.forEach((pill) => {
-        pill.addEventListener('click', (event) => {
-          event.preventDefault();
-          const chosen = (pill.dataset.filter || '').trim().toLowerCase();
-          const label = (pill.dataset.label || pill.textContent || '').trim();
+        pill.addEventListener('click', function () {
+          const clicked = (pill.getAttribute('data-filter') || '').trim().toLowerCase();
+          const label = (pill.getAttribute('data-label') || pill.textContent || '').trim();
 
-          if (activeFilter === chosen) {
-            activeFilter = '';
+          if (activeCategory === clicked) {
+            activeCategory = '';
             activeLabel = '';
-            pill.classList.remove('active');
-            pill.setAttribute('aria-pressed', 'false');
           } else {
-            filterPills.forEach((p) => {
-              p.classList.remove('active');
-              p.setAttribute('aria-pressed', 'false');
-            });
-            pill.classList.add('active');
-            pill.setAttribute('aria-pressed', 'true');
-            activeFilter = chosen;
+            activeCategory = clicked;
             activeLabel = label;
           }
 
-          applyFilters();
+          syncFilterUi();
+          renderTools();
         });
       });
 
+      if (searchInput) {
+        searchInput.addEventListener('input', renderTools);
+        searchInput.addEventListener('search', renderTools);
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          activeCategory = '';
+          activeLabel = '';
+          if (searchInput) searchInput.value = '';
+          syncFilterUi();
+          renderTools();
+        });
+      }
+
       if (footerToggle && footerExpanded) {
-        footerToggle.addEventListener('click', () => {
+        footerToggle.addEventListener('click', function () {
           const isOpen = footerExpanded.classList.toggle('open');
           footerToggle.setAttribute('aria-expanded', String(isOpen));
         });
       }
 
-      applyFilters();
-    })();
+      renderTools();
+    });
   </script>
 </body>
 </html>
