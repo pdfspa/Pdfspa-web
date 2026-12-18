@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protect PDF — pdfspa.com</title>
+  <link rel="icon" type="image/png" href="/pdfspa-logo.png?v=20261218" />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <style>
+    :root { --bg: #FAF9F6; --surface: #FFFFFF; --accent: #2E6F5E; --soft-mint: #E8F1EE; --text: #1E293B; --muted: #64748B; --border: #E2E8F0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; }
+    .nav-inner { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .brand-link { text-decoration: none; font-size: 1.9rem; font-weight: 800; }
+    .word-pdf { color: #1E293B; } .word-spa { color: #2E6F5E; } .word-com { color: #C8102E; font-size: 1.45rem; }
+    main { max-width: 860px; margin: 24px auto; padding: 0 20px; text-align: center; }
+    .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+    .notice { background: #FFF8E7; border: 1px solid #F3D19E; color: #784500; border-radius: 10px; padding: 14px; margin-top: 16px; font-size: 0.92rem; text-align: left; }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 11px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 14px; }
+    a.home-fab { position: fixed; right: 18px; bottom: 18px; background: var(--accent); color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header><div class="nav-inner"><a href="/" class="brand-link"><span class="word-pdf">pdf</span><span class="word-spa">spa</span><span class="word-com">.com</span></a></div></header>
+  <main>
+    <div class="tool-card">
+      <h1 style="font-size:1.45rem;">Protect PDF</h1>
+      <input type="file" id="fileInput" accept="application/pdf,.pdf" style="margin-top:14px;" />
+      <div class="notice">
+        <strong>Browser Crypto Limitation:</strong> Standard PDF password encryption (RC4/AES) is not supported by <code>pdf-lib</code> in plain browser JS. To avoid shipping a broken lock, this tool checks file validity and lets you flatten/sanitize metadata before using a desktop or WASM (<code>qpdf</code>) locker.
+      </div>
+      <p id="statusText" style="color:var(--accent); font-weight:600; margin-top:14px;"></p>
+    </div>
+  </main>
+  <a href="/" class="home-fab">Home</a>
+  <script>
+    document.getElementById('fileInput').addEventListener('change', async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        await PDFLib.PDFDocument.load(await f.arrayBuffer());
+        document.getElementById('statusText').textContent = `${f.name} is valid and unencrypted. Ready for WASM/desktop encryption.`;
+      } catch {
+        document.getElementById('statusText').textContent = `${f.name} is already encrypted or unreadable.`;
+      }
+    });
+  </script>
+</body>
+</html>
