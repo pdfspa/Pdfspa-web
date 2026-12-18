@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repair PDF — pdfspa.com</title>
+  <link rel="icon" type="image/png" href="/pdfspa-logo.png?v=20261218" />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <style>
+    :root { --bg: #FAF9F6; --surface: #FFFFFF; --accent: #2E6F5E; --soft-mint: #E8F1EE; --text: #1E293B; --muted: #64748B; --border: #E2E8F0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; }
+    .nav-inner { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .brand-link { text-decoration: none; font-size: 1.9rem; font-weight: 800; display: inline-flex; align-items: baseline; }
+    .word-pdf { color: #1E293B; } .word-spa { color: #2E6F5E; } .word-com { color: #C8102E; font-size: 1.45rem; }
+    .priv-pill { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--soft-mint); padding: 5px 12px; border-radius: 999px; }
+    main { max-width: 860px; margin: 18px auto; padding: 0 20px; text-align: center; }
+    .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; }
+    .tool-badge { display: inline-block; background: var(--soft-mint); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; margin-bottom: 12px; }
+    .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 28px; margin-top: 14px; cursor: pointer; background: var(--bg); }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 11px 22px; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 16px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .dl-link { display: inline-block; margin-top: 14px; background: var(--soft-mint); color: var(--accent); text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--accent); }
+    .home-fab { position: fixed; right: 18px; bottom: 18px; background: var(--accent); color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-weight: 600; }
+    footer { background: var(--surface); border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem; padding: 28px 20px 72px; margin-top: 36px; }
+  </style>
+</head>
+<body>
+  <header><div class="nav-inner"><a href="/" class="brand-link"><span class="word-pdf">pdf</span><span class="word-spa">spa</span><span class="word-com">.com</span></a><span class="priv-pill">100% Local &amp; Private</span></div></header>
+  <main>
+    <div class="tool-card">
+      <span class="tool-badge">FREE TOOL &bull; REPAIR PDF</span>
+      <h1 style="font-size:1.45rem;">Repair &amp; Rebuild PDF Structure</h1>
+      <div class="dropzone" id="dropzone">
+        <p id="fileLabel" style="font-weight:500;">Drag &amp; drop a PDF file here</p>
+        <button type="button" class="btn" id="chooseBtn" style="margin-top:10px;">Choose PDF File</button>
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" style="display:none;" />
+      </div>
+      <button type="button" class="btn" id="repairBtn" disabled>Rebuild PDF</button>
+      <p id="statusText" style="color:var(--accent); margin-top:12px; font-weight:500;"></p>
+      <div id="downloadWrap"></div>
+    </div>
+  </main>
+  <a href="/" class="home-fab">Home</a>
+  <footer>&copy; 2026 pdfspa.com &bull; 100% Local &amp; Private</footer>
+  <script>
+    const fileInput = document.getElementById('fileInput'), chooseBtn = document.getElementById('chooseBtn'), dropzone = document.getElementById('dropzone'), fileLabel = document.getElementById('fileLabel'), repairBtn = document.getElementById('repairBtn'), statusText = document.getElementById('statusText'), downloadWrap = document.getElementById('downloadWrap');
+    let selectedFile = null, activeUrl = null;
+    function setFile(f) { if (!f) return; selectedFile = f; fileLabel.textContent = f.name; repairBtn.disabled = false; statusText.textContent = ''; if (activeUrl) { URL.revokeObjectURL(activeUrl); activeUrl = null; } downloadWrap.innerHTML = ''; }
+    chooseBtn.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', (e) => { if (e.target !== chooseBtn) fileInput.click(); });
+    fileInput.addEventListener('change', (e) => setFile(e.target.files[0]));
+    repairBtn.addEventListener('click', async () => {
+      if (!selectedFile) return; repairBtn.disabled = true;
+      try {
+        const src = await PDFLib.PDFDocument.load(await selectedFile.arrayBuffer(), { ignoreEncryption: true });
+        const out = await PDFLib.PDFDocument.create();
+        const pages = await out.copyPages(src, src.getPageIndices());
+        pages.forEach((p) => out.addPage(p));
+        const blob = new Blob([await out.save()], { type: 'application/pdf' });
+        activeUrl = URL.createObjectURL(blob);
+        downloadWrap.innerHTML = `<a class="dl-link" href="${activeUrl}" download="${selectedFile.name.replace(/\.pdf$/i,'')}-repaired-pdfspa.pdf">Download Repaired PDF (${out.getPageCount()} pages)</a>`;
+        statusText.textContent = `Rebuilt ${out.getPageCount()} page(s).`;
+      } catch { statusText.textContent = 'File is too severely corrupted to rebuild in browser.'; }
+      finally { repairBtn.disabled = false; }
+    });
+  </script>
+</body>
+</html>
