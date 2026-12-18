@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flatten PDF — pdfspa.com</title>
+  <meta name="description" content="Flatten PDF forms and annotations into static pages right in your browser. 100% private, zero uploads, zero paywalls." />
+  <link rel="icon" type="image/png" href="/IMG_9458.png" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <style>
+    :root { --bg: #FAF9F6; --surface: #FFFFFF; --accent: #2E6F5E; --accent-hover: #225447; --soft-mint: #E8F1EE; --text: #1E293B; --muted: #64748B; --border: #E2E8F0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .vip-banner { display: none; background: var(--accent); color: #fff; text-align: center; padding: 10px 16px; font-size: 0.9rem; font-weight: 500; }
+    header { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; }
+    .nav-inner { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand-link { text-decoration: none; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1; display: inline-flex; align-items: baseline; }
+    .word-pdf { color: #1E293B; font-weight: 800; }
+    .word-spa { color: #2E6F5E; font-weight: 800; }
+    .word-com { color: #C8102E; font-weight: 800; font-size: 1.45rem; }
+    .priv-pill { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--soft-mint); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+    main { max-width: 860px; margin: 18px auto; padding: 0 20px; text-align: center; }
+    .tool-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; width: 100%; }
+    .tile { min-width: 0; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.9rem; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 2px 8px rgba(30, 41, 59, 0.02); }
+    .tile span { font-size: 0.74rem; font-weight: 500; color: var(--muted); }
+    .tile:hover, .tile.active { border-color: var(--accent); background: var(--soft-mint); color: var(--accent); }
+    .tile.active span { color: var(--accent); }
+    @media (max-width: 560px) {
+      .brand-link { font-size: 1.65rem; }
+      .word-com { font-size: 1.25rem; }
+      .tool-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .tile { padding: 10px 8px; font-size: 0.84rem; border-radius: 10px; }
+    }
+    .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.03); }
+    .tool-badge { display: inline-block; background: var(--soft-mint); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; margin-bottom: 12px; }
+    .dropzone { border: 2px dashed #94A3B8; border-radius: 12px; padding: 30px 20px; margin-top: 16px; cursor: pointer; transition: all 0.2s ease; background: var(--bg); }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--soft-mint); }
+    .controls { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; }
+    select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; font-weight: 600; background: var(--surface); color: var(--text); }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 11px 22px; font-size: 0.95rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .dl-link { display: inline-block; margin-top: 14px; background: var(--soft-mint); color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 700; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--accent); }
+    .dl-link:hover { background: var(--accent); color: #fff; }
+    .home-fab { position: fixed; right: 18px; bottom: 18px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 10px 16px; border-radius: 999px; box-shadow: 0 6px 18px rgba(30, 41, 59, 0.18); z-index: 50; }
+    footer { background: var(--surface); border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem; padding: 30px 20px 76px; margin-top: 36px; }
+    .footer-links { max-width: 860px; margin: 0 auto 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
+    .footer-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div id="vipBanner" class="vip-banner"></div>
+  <header>
+    <div class="nav-inner">
+      <a href="/" class="brand-link" aria-label="pdfspa.com Home">
+        <span class="word-pdf">pdf</span><span class="word-spa">spa</span><span class="word-com">.com</span>
+      </a>
+      <span class="priv-pill">100% Local &amp; Private</span>
+    </div>
+  </header>
+  <main>
+    <nav class="tool-row" aria-label="PDF Tools">
+      <a href="/" class="tile">Merge PDF<span>Combine files</span></a>
+      <a href="/compress-pdf.html" class="tile">Compress PDF<span>Under 2MB</span></a>
+      <a href="/jpg-to-pdf.html" class="tile">JPG to PDF<span>Photos to PDF</span></a>
+      <a href="/compress-jpg.html" class="tile">Compress JPG<span>Under 500KB</span></a>
+      <a href="/pdf-to-image.html" class="tile">PDF to Image<span>JPG &amp; PNG pages</span></a>
+      <a href="/rotate-pdf.html" class="tile">Rotate PDF<span>90° / 180° / 270°</span></a>
+      <a href="/watermark-pdf.html" class="tile">Watermark PDF<span>Text &amp; blank stamp</span></a>
+      <a href="/split-pdf.html" class="tile">Split PDF<span>Extract pages</span></a>
+      <a href="/extract-pages.html" class="tile">Extract Pages<span>Save selected</span></a>
+      <a href="/sign-pdf.html" class="tile">Sign PDF<span>Draw signature</span></a>
+      <a href="/grayscale-pdf.html" class="tile">Grayscale PDF<span>Black &amp; white</span></a>
+      <a href="/flatten-pdf.html" class="tile active">Flatten PDF<span>Lock forms</span></a>
+    </nav>
+    <div class="tool-card">
+      <span class="tool-badge">FREE TOOL &bull; FLATTEN PDF</span>
+      <h1 style="font-size:1.45rem; margin-bottom:6px;">Flatten PDF Forms &amp; Layers</h1>
+      <p style="color:var(--muted); font-size:0.95rem;">Merge form fields and annotations into static, non-editable PDF pages locally.</p>
+      <div class="dropzone" id="dropzone">
+        <p style="font-weight:500;" id="fileLabel">Drag &amp; drop a PDF file here</p>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">or click below to select a file from your device</p>
+        <button type="button" class="btn" id="chooseBtn" style="margin-top:12px;">Choose PDF File</button>
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" style="display:none;" />
+      </div>
+      <div class="controls">
+        <select id="scaleSelect" aria-label="Render Quality">
+          <option value="1.5">Standard (1.5x)</option>
+          <option value="2">High Crisp (2x)</option>
+          <option value="1">Compact (1x)</option>
+        </select>
+        <button type="button" class="btn" id="flattenBtn" disabled>Flatten PDF</button>
+      </div>
+      <p id="statusText" style="color:var(--accent); font-size:0.9rem; margin-top:12px; font-weight:500;"></p>
+      <div id="downloadWrap"></div>
+    </div>
+  </main>
+  <a href="/" class="home-fab" aria-label="Go to Home">Home</a>
+  <footer>
+    <div class="footer-links" aria-label="Footer navigation">
+      <a href="/about-us.html">About Us</a>
+      <a href="/contact-us.html">Contact Us</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+      <a href="/cookie-policy.html">Cookie Policy</a>
+      <a href="/terms-and-conditions.html">Terms and Conditions</a>
+      <a href="/our-story.html">Our Story</a>
+    </div>
+    <div>&copy; 2026 pdfspa.com &bull; 100% Local &amp; Private</div>
+  </footer>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const params = new URLSearchParams(window.location.search);
+    const ref = (params.get('ref') || '').toLowerCase();
+    const banner = document.getElementById('vipBanner');
+    if (ref === 'uaecentre' || ref === 'uaecenter') { banner.textContent = 'Welcome UAE Centre reader! Enjoy unlimited, ad-free PDF tools.'; banner.style.display = 'block'; }
+    else if (ref === 'gulfmalayali') { banner.textContent = 'Welcome GulfMalayali reader! Enjoy unlimited, ad-free PDF tools.'; banner.style.display = 'block'; }
+
+    const fileInput = document.getElementById('fileInput');
+    const chooseBtn = document.getElementById('chooseBtn');
+    const dropzone = document.getElementById('dropzone');
+    const fileLabel = document.getElementById('fileLabel');
+    const scaleSelect = document.getElementById('scaleSelect');
+    const flattenBtn = document.getElementById('flattenBtn');
+    const statusText = document.getElementById('statusText');
+    const downloadWrap = document.getElementById('downloadWrap');
+    let selectedFile = null, activeUrl = null;
+
+    function clearDownload() {
+      if (activeUrl) { URL.revokeObjectURL(activeUrl); activeUrl = null; }
+      downloadWrap.innerHTML = '';
+    }
+    function setFile(file) {
+      if (!file || (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))) return;
+      selectedFile = file;
+      fileLabel.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+      flattenBtn.disabled = false;
+      statusText.textContent = '';
+      clearDownload();
+    }
+    chooseBtn.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', (e) => { if (e.target !== chooseBtn) fileInput.click(); });
+    fileInput.addEventListener('change', (e) => setFile(e.target.files[0]));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); setFile(e.dataTransfer.files[0]); });
+
+    flattenBtn.addEventListener('click', async () => {
+      if (!selectedFile) return;
+      flattenBtn.disabled = true;
+      clearDownload();
+      statusText.textContent = 'Flattening PDF locally in your browser...';
+      try {
+        const bytes = await selectedFile.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+        const outPdf = await PDFLib.PDFDocument.create();
+        const scale = Number(scaleSelect.value);
+
+        for (let i = 1; i <= pdf.numPages; i++) {
+          statusText.textContent = `Flattening page ${i} of ${pdf.numPages}...`;
+          const page = await pdf.getPage(i);
+          const origViewport = page.getViewport({ scale: 1 });
+          const viewport = page.getViewport({ scale });
+          const canvas = document.createElement('canvas');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+
+          const jpgBlob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.92));
+          const jpgBytes = new Uint8Array(await jpgBlob.arrayBuffer());
+          const img = await outPdf.embedJpg(jpgBytes);
+          const outPage = outPdf.addPage([origViewport.width, origViewport.height]);
+          outPage.drawImage(img, { x: 0, y: 0, width: origViewport.width, height: origViewport.height });
+        }
+
+        const outBytes = await outPdf.save();
+        const blob = new Blob([outBytes], { type: 'application/pdf' });
+        activeUrl = URL.createObjectURL(blob);
+        const baseName = selectedFile.name.replace(/\.pdf$/i, '');
+        downloadWrap.innerHTML = `<a class="dl-link" href="${activeUrl}" download="${baseName}-flattened-pdfspa.pdf">Download Flattened PDF</a>`;
+        statusText.textContent = `Done! Flattened ${pdf.numPages} page(s).`;
+      } catch (err) {
+        statusText.textContent = 'Could not flatten PDF. Make sure it is not password-protected.';
+      } finally {
+        flattenBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
