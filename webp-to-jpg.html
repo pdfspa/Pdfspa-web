@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebP to JPG — pdfspa.com</title>
+  <meta name="description" content="Convert WebP images to JPG locally in your browser. Free, private, zero uploads." />
+  <link rel="icon" type="image/png" sizes="64x64" href="pdfspaNEW.png?v=20261219-2" />
+  <link rel="apple-touch-icon" href="pdfspaNEW.png?v=20261219-2" />
+  <style>
+    :root {
+      --bg-cream: #FAF9F6;
+      --bg-mint: #E8F1EE;
+      --surface: #FFFFFF;
+      --accent: #2E6F5E;
+      --accent-dark: #1E4E41;
+      --brand-charcoal: #1A1D1B;
+      --brand-red: #C82333;
+      --text-main: #1F2421;
+      --text-muted: #52605A;
+      --border: #D5E2DD;
+      --header-h: 72px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: rgba(250, 249, 246, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 860px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--brand-charcoal);
+      font-weight: 800;
+      font-size: 1.6rem;
+      line-height: 1;
+      letter-spacing: -0.025em;
+    }
+    .brand-mark-frame {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); display: block; }
+    .brand-olive { color: var(--accent); }
+    .brand-tld { color: var(--brand-red); font-size: 1.25rem; }
+    .priv-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--bg-mint);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    main { max-width: 860px; margin: 28px auto; padding: 0 20px; }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; }
+    .sub { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 20px; }
+
+    .dropzone {
+      border: 2px dashed #94A3B8;
+      border-radius: 14px;
+      padding: 32px 20px;
+      background: var(--bg-cream);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--bg-mint); }
+
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      align-items: center;
+    }
+    select, .btn {
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 10px 16px;
+    }
+    select { border: 1.5px solid var(--border); background: var(--surface); color: var(--text-main); }
+    .btn { border: none; background: var(--accent); color: #fff; cursor: pointer; }
+    .btn:hover { background: var(--accent-dark); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .status { margin-top: 14px; font-size: 0.92rem; font-weight: 600; color: var(--accent-dark); }
+    .results {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item img { width: 100%; height: auto; border-radius: 8px; background: #fff; border: 1px solid var(--border); }
+    .dl {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--bg-mint);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+    .dl:hover { background: var(--accent); color: #fff; }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--accent-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media (max-width: 720px) {
+      :root { --header-h: 64px; }
+      .brand-logo { font-size: 1.32rem; gap: 9px; }
+      .brand-mark-frame { width: 41px; height: 41px; border-radius: 10px; }
+      .brand-tld { font-size: 1.05rem; }
+      .priv-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="pdfspa.com Home">
+        <span class="brand-mark-frame">
+          <img src="pdfspaNEW.png?v=20261219-2" alt="pdfspa.com Logo" width="46" height="46" />
+        </span>
+        <span>pdf<span class="brand-olive">spa</span><span class="brand-tld">.com</span></span>
+      </a>
+      <span class="priv-pill">100% Local Processing</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>WebP to JPG Converter</h1>
+      <p class="sub">Convert WebP images into JPG files directly in your browser. Nothing is uploaded.</p>
+
+      <div class="dropzone" id="dropzone">
+        <p id="fileLabel" style="font-weight: 700;">Drag &amp; drop WebP files here</p>
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin: 4px 0 12px;">or choose one or more images</p>
+        <button type="button" class="btn" id="chooseBtn">Choose WebP Files</button>
+        <input type="file" id="fileInput" accept="image/webp,.webp" multiple hidden />
+      </div>
+
+      <div class="controls">
+        <select id="qualitySelect" aria-label="JPG Quality">
+          <option value="0.9">Quality: High (90%)</option>
+          <option value="0.8">Quality: Balanced (80%)</option>
+          <option value="0.96">Quality: Maximum (96%)</option>
+        </select>
+        <button type="button" class="btn" id="convertBtn" disabled>Convert to JPG</button>
+      </div>
+
+      <p class="status" id="statusText"></p>
+      <div class="results" id="results"></div>
+      <a href="index.html" class="back-link">&larr; Back to all categories</a>
+    </div>
+  </main>
+
+  <script>
+    const dropzone = document.getElementById('dropzone');
+    const chooseBtn = document.getElementById('chooseBtn');
+    const fileInput = document.getElementById('fileInput');
+    const fileLabel = document.getElementById('fileLabel');
+    const qualitySelect = document.getElementById('qualitySelect');
+    const convertBtn = document.getElementById('convertBtn');
+    const statusText = document.getElementById('statusText');
+    const results = document.getElementById('results');
+
+    let files = [];
+
+    function clearResults() {
+      results.querySelectorAll('a[data-url]').forEach((a) => URL.revokeObjectURL(a.dataset.url));
+      results.innerHTML = '';
+    }
+
+    function setFiles(list) {
+      files = Array.from(list || []).filter(
+        (f) => f.type === 'image/webp' || f.name.toLowerCase().endsWith('.webp')
+      );
+      clearResults();
+      fileLabel.textContent = files.length
+        ? `${files.length} WebP file(s) ready`
+        : 'Drag & drop WebP files here';
+      convertBtn.disabled = !files.length;
+      statusText.textContent = '';
+    }
+
+    chooseBtn.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', (e) => { if (e.target !== chooseBtn) fileInput.click(); });
+    fileInput.addEventListener('change', (e) => setFiles(e.target.files));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      setFiles(e.dataTransfer.files);
+    });
+
+    function loadImage(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('decode')); };
+        img.src = url;
+      });
+    }
+
+    convertBtn.addEventListener('click', async () => {
+      if (!files.length) return;
+      convertBtn.disabled = true;
+      clearResults();
+      const quality = Number(qualitySelect.value);
+      let count = 0;
+
+      try {
+        for (const file of files) {
+          const img = await loadImage(file);
+          const canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0);
+
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
+          const url = URL.createObjectURL(blob);
+          const base = file.name.replace(/\.webp$/i, '');
+
+          const card = document.createElement('div');
+          card.className = 'item';
+          card.innerHTML = `
+            <img src="${url}" alt="${base}" />
+            <a class="dl" href="${url}" data-url="${url}" download="${base}.jpg">
+              Download JPG (${Math.max(1, Math.round(blob.size / 1024))} KB)
+            </a>
+          `;
+          results.appendChild(card);
+          count += 1;
+        }
+        statusText.textContent = `Converted ${count} image(s) to JPG.`;
+      } catch {
+        statusText.textContent = 'Could not convert one or more WebP files.';
+      } finally {
+        convertBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
