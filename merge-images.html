@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merge Images — pdfspa.com</title>
+  <meta name="description" content="Combine multiple images vertically, horizontally, or into a grid locally in your browser. Zero uploads, zero sign-ups, zero paywalls." />
+  <link rel="icon" type="image/png" sizes="64x64" href="pdfspaNEW.png?v=20261219-2" />
+  <link rel="apple-touch-icon" href="pdfspaNEW.png?v=20261219-2" />
+  <style>
+    :root {
+      --bg-cream: #FAF9F6;
+      --bg-mint: #E8F1EE;
+      --surface: #FFFFFF;
+      --accent: #2E6F5E;
+      --accent-dark: #1E4E41;
+      --brand-charcoal: #1A1D1B;
+      --brand-red: #C82333;
+      --text-main: #1F2421;
+      --text-muted: #52605A;
+      --border: #D5E2DD;
+      --header-h: 72px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: rgba(250, 249, 246, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 980px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--brand-charcoal);
+      font-weight: 800;
+      font-size: 1.6rem;
+      line-height: 1;
+      letter-spacing: -0.025em;
+    }
+    .brand-mark-frame {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); display: block; }
+    .brand-olive { color: var(--accent); }
+    .brand-tld { color: var(--brand-red); font-size: 1.25rem; }
+    .priv-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--bg-mint);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    main { max-width: 980px; margin: 28px auto; padding: 0 20px; }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+    }
+    h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; text-align: center; }
+    .sub { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 20px; text-align: center; }
+
+    .dropzone {
+      border: 2px dashed #94A3B8;
+      border-radius: 14px;
+      padding: 28px 20px;
+      background: var(--bg-cream);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--bg-mint); }
+
+    .btn {
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 10px 16px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn--secondary {
+      background: var(--bg-mint);
+      color: var(--accent-dark);
+      border: 1.5px solid var(--accent);
+    }
+    .btn--secondary:hover { background: var(--accent); color: #fff; }
+
+    .queue {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .thumb-card {
+      width: 132px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: grab;
+    }
+    .thumb-card.dragging { opacity: 0.5; border-color: var(--accent); }
+    .thumb-card img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+    .thumb-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .thumb-controls { display: flex; gap: 4px; }
+    .mini-btn {
+      flex: 1;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 0;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+
+    .options-bar {
+      margin-top: 18px;
+      display: none;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .options-bar.active { display: flex; }
+    .opt-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.88rem; font-weight: 700; }
+    select, input[type="number"], input[type="color"] {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-main);
+      font-weight: 600;
+      padding: 7px 10px;
+    }
+    input[type="number"] { width: 76px; }
+    input[type="color"] { width: 42px; height: 34px; padding: 2px; cursor: pointer; }
+
+    .preview-wrap {
+      margin-top: 20px;
+      display: none;
+      text-align: center;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .preview-wrap.active { display: block; }
+    canvas { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); background: #fff; }
+    .meta { margin-top: 8px; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+
+    .status { margin-top: 14px; font-size: 0.92rem; font-weight: 600; color: var(--accent-dark); text-align: center; }
+    .footer-nav { margin-top: 20px; text-align: center; }
+    .back-link { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 720px) {
+      :root { --header-h: 64px; }
+      .brand-logo { font-size: 1.32rem; gap: 9px; }
+      .brand-mark-frame { width: 41px; height: 41px; border-radius: 10px; }
+      .brand-tld { font-size: 1.05rem; }
+      .priv-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="pdfspa.com Home">
+        <span class="brand-mark-frame">
+          <img src="pdfspaNEW.png?v=20261219-2" alt="pdfspa.com Logo" width="46" height="46" />
+        </span>
+        <span>pdf<span class="brand-olive">spa</span><span class="brand-tld">.com</span></span>
+      </a>
+      <span class="priv-pill">100% Local Processing</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>Merge Images</h1>
+      <p class="sub">Reorder JPG, PNG, or WebP photos and combine them into one image locally. Zero uploads.</p>
+
+      <div class="dropzone" id="dropzone">
+        <p id="fileLabel" style="font-weight: 700;">Drag &amp; drop 2 or more images here</p>
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin: 4px 0 12px;">Drag thumbnails to reorder after selecting</p>
+        <button type="button" class="btn" id="chooseBtn">Choose Images</button>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden />
+      </div>
+
+      <div class="queue" id="queue"></div>
+
+      <div class="options-bar" id="optionsBar">
+        <div class="opt-group">
+          <label>Layout:
+            <select id="layoutSelect">
+              <option value="vertical">Vertical Stack</option>
+              <option value="horizontal">Horizontal Row</option>
+              <option value="grid">Grid</option>
+            </select>
+          </label>
+          <label id="colsLabel" style="display: none;">Cols:
+            <input type="number" id="colsInput" min="2" max="6" value="2" />
+          </label>
+          <label>Gap (px):
+            <input type="number" id="gapInput" min="0" max="200" value="12" />
+          </label>
+          <label>Background:
+            <input type="color" id="bgColor" value="#FFFFFF" />
+          </label>
+        </div>
+
+        <div class="opt-group">
+          <select id="formatSelect" aria-label="Output format">
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPG (92%)</option>
+            <option value="image/webp">WebP (92%)</option>
+          </select>
+          <button type="button" class="btn btn--secondary" id="clearBtn">Clear</button>
+          <button type="button" class="btn" id="downloadBtn" disabled>Download Merged</button>
+        </div>
+      </div>
+
+      <div class="preview-wrap" id="previewWrap">
+        <canvas id="canvas"></canvas>
+        <p class="meta" id="metaText"></p>
+      </div>
+
+      <p class="status" id="statusText"></p>
+      <div class="footer-nav">
+        <a href="index.html" class="back-link">&larr; Back to all categories</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const dropzone = document.getElementById('dropzone');
+    const chooseBtn = document.getElementById('chooseBtn');
+    const fileInput = document.getElementById('fileInput');
+    const fileLabel = document.getElementById('fileLabel');
+    const queue = document.getElementById('queue');
+    const optionsBar = document.getElementById('optionsBar');
+    const layoutSelect = document.getElementById('layoutSelect');
+    const colsLabel = document.getElementById('colsLabel');
+    const colsInput = document.getElementById('colsInput');
+    const gapInput = document.getElementById('gapInput');
+    const bgColor = document.getElementById('bgColor');
+    const formatSelect = document.getElementById('formatSelect');
+    const clearBtn = document.getElementById('clearBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const previewWrap = document.getElementById('previewWrap');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const metaText = document.getElementById('metaText');
+    const statusText = document.getElementById('statusText');
+
+    let items = []; // { name, url, img }
+    let dragIndex = null;
+
+    function decodeImage(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => resolve({ name: file.name, url, img });
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('decode')); };
+        img.src = url;
+      });
+    }
+
+    function moveItem(from, to) {
+      if (from === to || from < 0 || to < 0 || from >= items.length || to >= items.length) return;
+      const [picked] = items.splice(from, 1);
+      items.splice(to, 0, picked);
+      renderQueue();
+      renderMerged();
+    }
+
+    function renderQueue() {
+      queue.innerHTML = '';
+      items.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'thumb-card';
+        card.draggable = true;
+
+        card.addEventListener('dragstart', () => { dragIndex = idx; card.classList.add('dragging'); });
+        card.addEventListener('dragend', () => { dragIndex = null; card.classList.remove('dragging'); });
+        card.addEventListener('dragover', (e) => e.preventDefault());
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          if (dragIndex !== null) moveItem(dragIndex, idx);
+        });
+
+        const img = document.createElement('img');
+        img.src = item.url;
+        img.alt = item.name;
+
+        const name = document.createElement('div');
+        name.className = 'thumb-name';
+        name.textContent = `${idx + 1}. ${item.name}`;
+
+        const controls = document.createElement('div');
+        controls.className = 'thumb-controls';
+
+        const leftBtn = document.createElement('button');
+        leftBtn.type = 'button';
+        leftBtn.className = 'mini-btn';
+        leftBtn.textContent = '←';
+        leftBtn.disabled = idx === 0;
+        leftBtn.addEventListener('click', () => moveItem(idx, idx - 1));
+
+        const rightBtn = document.createElement('button');
+        rightBtn.type = 'button';
+        rightBtn.className = 'mini-btn';
+        rightBtn.textContent = '→';
+        rightBtn.disabled = idx === items.length - 1;
+        rightBtn.addEventListener('click', () => moveItem(idx, idx + 1));
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'mini-btn';
+        delBtn.textContent = '×';
+        delBtn.addEventListener('click', () => {
+          URL.revokeObjectURL(item.url);
+          items.splice(idx, 1);
+          renderQueue();
+          renderMerged();
+        });
+
+        controls.append(leftBtn, rightBtn, delBtn);
+        card.append(img, name, controls);
+        queue.appendChild(card);
+      });
+
+      optionsBar.classList.toggle('active', items.length > 0);
+      downloadBtn.disabled = items.length < 2;
+      fileLabel.textContent = items.length
+        ? `${items.length} image(s) selected`
+        : 'Drag & drop 2 or more images here';
+    }
+
+    function renderMerged() {
+      if (items.length < 2) {
+        previewWrap.classList.remove('active');
+        statusText.textContent = items.length === 1 ? 'Add at least one more image to merge.' : '';
+        return;
+      }
+
+      const layout = layoutSelect.value;
+      const gap = Math.max(0, Number(gapInput.value) || 0);
+      const bg = bgColor.value || '#FFFFFF';
+
+      let totalW = 0;
+      let totalH = 0;
+
+      if (layout === 'vertical') {
+        totalW = Math.max(...items.map((i) => i.img.naturalWidth));
+        totalH = items.reduce((sum, i) => sum + i.img.naturalHeight, 0) + gap * (items.length - 1);
+        canvas.width = totalW;
+        canvas.height = totalH;
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, totalW, totalH);
+
+        let y = 0;
+        for (const item of items) {
+          const x = Math.round((totalW - item.img.naturalWidth) / 2);
+          ctx.drawImage(item.img, x, y);
+          y += item.img.naturalHeight + gap;
+        }
+      } else if (layout === 'horizontal') {
+        totalW = items.reduce((sum, i) => sum + i.img.naturalWidth, 0) + gap * (items.length - 1);
+        totalH = Math.max(...items.map((i) => i.img.naturalHeight));
+        canvas.width = totalW;
+        canvas.height = totalH;
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, totalW, totalH);
+
+        let x = 0;
+        for (const item of items) {
+          const y = Math.round((totalH - item.img.naturalHeight) / 2);
+          ctx.drawImage(item.img, x, y);
+          x += item.img.naturalWidth + gap;
+        }
+      } else {
+        const cols = Math.max(2, Math.min(6, Number(colsInput.value) || 2));
+        const rows = Math.ceil(items.length / cols);
+        const cellW = Math.max(...items.map((i) => i.img.naturalWidth));
+        const cellH = Math.max(...items.map((i) => i.img.naturalHeight));
+        totalW = cols * cellW + gap * (cols - 1);
+        totalH = rows * cellH + gap * (rows - 1);
+        canvas.width = totalW;
+        canvas.height = totalH;
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, totalW, totalH);
+
+        items.forEach((item, idx) => {
+          const r = Math.floor(idx / cols);
+          const c = idx % cols;
+          const x0 = c * (cellW + gap);
+          const y0 = r * (cellH + gap);
+          const dx = x0 + Math.round((cellW - item.img.naturalWidth) / 2);
+          const dy = y0 + Math.round((cellH - item.img.naturalHeight) / 2);
+          ctx.drawImage(item.img, dx, dy);
+        });
+      }
+
+      previewWrap.classList.add('active');
+      metaText.textContent = `Merged size: ${totalW} × ${totalH} px • ${items.length} images`;
+      statusText.textContent = '';
+    }
+
+    async function addFiles(fileList) {
+      const valid = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
+      if (!valid.length) return;
+      for (const f of valid) {
+        try {
+          items.push(await decodeImage(f));
+        } catch {
+          statusText.textContent = `Skipped unreadable file: ${f.name}`;
+        }
+      }
+      renderQueue();
+      renderMerged();
+    }
+
+    chooseBtn.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', (e) => { if (e.target !== chooseBtn) fileInput.click(); });
+    fileInput.addEventListener('change', (e) => addFiles(e.target.files));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      addFiles(e.dataTransfer.files);
+    });
+
+    layoutSelect.addEventListener('change', () => {
+      colsLabel.style.display = layoutSelect.value === 'grid' ? 'inline-flex' : 'none';
+      renderMerged();
+    });
+    [colsInput, gapInput, bgColor].forEach((el) => el.addEventListener('input', renderMerged));
+
+    clearBtn.addEventListener('click', () => {
+      items.forEach((i) => URL.revokeObjectURL(i.url));
+      items = [];
+      renderQueue();
+      renderMerged();
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      if (items.length < 2) return;
+      const mime = formatSelect.value;
+      const ext = mime === 'image/jpeg' ? 'jpg' : mime === 'image/webp' ? 'webp' : 'png';
+      const quality = mime === 'image/png' ? undefined : 0.92;
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `merged-images.${ext}`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        statusText.textContent = `Downloaded merged-images.${ext} (${Math.max(1, Math.round(blob.size / 1024))} KB).`;
+      }, mime, quality);
+    });
+  </script>
+</body>
+</html>
