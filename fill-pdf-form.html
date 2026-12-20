@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fill PDF Form — pdfspa.com</title>
+  <meta name="description" content="Fill interactive PDF form fields locally in your browser. Free, private, zero uploads." />
+  <link rel="icon" type="image/png" sizes="64x64" href="pdfspaNEW.png?v=20261219-2" />
+  <link rel="apple-touch-icon" href="pdfspaNEW.png?v=20261219-2" />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <style>
+    :root {
+      --bg-cream: #FAF9F6;
+      --bg-mint: #E8F1EE;
+      --surface: #FFFFFF;
+      --accent: #2E6F5E;
+      --accent-dark: #1E4E41;
+      --brand-charcoal: #1A1D1B;
+      --brand-red: #C82333;
+      --text-main: #1F2421;
+      --text-muted: #52605A;
+      --border: #D5E2DD;
+      --header-h: 72px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: rgba(250, 249, 246, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 860px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--brand-charcoal);
+      font-weight: 800;
+      font-size: 1.6rem;
+      line-height: 1;
+      letter-spacing: -0.025em;
+    }
+    .brand-mark-frame {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); display: block; }
+    .brand-olive { color: var(--accent); }
+    .brand-tld { color: var(--brand-red); font-size: 1.25rem; }
+    .priv-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--bg-mint);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    main { max-width: 860px; margin: 28px auto; padding: 0 20px; }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+    }
+    h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; text-align: center; }
+    .sub { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 20px; text-align: center; }
+
+    .dropzone {
+      border: 2px dashed #94A3B8;
+      border-radius: 14px;
+      padding: 28px 20px;
+      background: var(--bg-cream);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--bg-mint); }
+
+    .btn {
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 10px 18px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn--secondary {
+      background: var(--bg-mint);
+      color: var(--accent-dark);
+      border: 1.5px solid var(--accent);
+    }
+    .btn--secondary:hover { background: var(--accent); color: #fff; }
+
+    .fields-wrap {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .field-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label { font-size: 0.85rem; font-weight: 700; color: var(--text-main); word-break: break-word; }
+    .field-type { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
+    .field-input {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+    .field-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+    .status { margin-top: 14px; font-size: 0.92rem; font-weight: 600; color: var(--accent-dark); text-align: center; }
+    .footer-nav { margin-top: 20px; text-align: center; }
+    .back-link { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 720px) {
+      :root { --header-h: 64px; }
+      .brand-logo { font-size: 1.32rem; gap: 9px; }
+      .brand-mark-frame { width: 41px; height: 41px; border-radius: 10px; }
+      .brand-tld { font-size: 1.05rem; }
+      .priv-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="pdfspa.com Home">
+        <span class="brand-mark-frame">
+          <img src="pdfspaNEW.png?v=20261219-2" alt="pdfspa.com Logo" width="46" height="46" />
+        </span>
+        <span>pdf<span class="brand-olive">spa</span><span class="brand-tld">.com</span></span>
+      </a>
+      <span class="priv-pill">100% Local Processing</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>Fill PDF Form</h1>
+      <p class="sub">Detect and fill interactive PDF fields right in your browser. Nothing is uploaded.</p>
+
+      <div class="dropzone" id="dropzone">
+        <p id="fileLabel" style="font-weight: 700;">Drag &amp; drop a fillable PDF here</p>
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin: 4px 0 12px;">or choose a PDF file</p>
+        <button type="button" class="btn" id="chooseBtn">Choose PDF</button>
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden />
+      </div>
+
+      <div class="fields-wrap" id="fieldsWrap"></div>
+
+      <div class="actions">
+        <label class="field-check" style="margin-right: 4px;">
+          <input type="checkbox" id="flattenAfter" />
+          Flatten form on save
+        </label>
+        <button type="button" class="btn" id="saveBtn" disabled>Save Filled PDF</button>
+        <a class="btn btn--secondary" id="downloadLink" style="display: none;">Download PDF</a>
+      </div>
+
+      <p class="status" id="statusText"></p>
+      <div class="footer-nav">
+        <a href="index.html" class="back-link">&larr; Back to all categories</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const { PDFDocument, PDFTextField, PDFCheckBox, PDFDropdown, PDFRadioGroup } = PDFLib;
+
+    const dropzone = document.getElementById('dropzone');
+    const chooseBtn = document.getElementById('chooseBtn');
+    const fileInput = document.getElementById('fileInput');
+    const fileLabel = document.getElementById('fileLabel');
+    const fieldsWrap = document.getElementById('fieldsWrap');
+    const flattenAfter = document.getElementById('flattenAfter');
+    const saveBtn = document.getElementById('saveBtn');
+    const downloadLink = document.getElementById('downloadLink');
+    const statusText = document.getElementById('statusText');
+
+    let sourceBytes = null;
+    let sourceName = 'filled-form.pdf';
+    let fieldControls = [];
+    let activeDownloadUrl = '';
+
+    function resetDownload() {
+      if (activeDownloadUrl) {
+        URL.revokeObjectURL(activeDownloadUrl);
+        activeDownloadUrl = '';
+      }
+      downloadLink.style.display = 'none';
+      downloadLink.removeAttribute('href');
+    }
+
+    async function loadPdf(file) {
+      resetDownload();
+      fieldsWrap.innerHTML = '';
+      fieldControls = [];
+      saveBtn.disabled = true;
+
+      if (!file || (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf')) {
+        statusText.textContent = 'Please select a valid PDF file.';
+        return;
+      }
+
+      sourceName = file.name.replace(/\.pdf$/i, '') + '-filled.pdf';
+      fileLabel.textContent = file.name;
+      statusText.textContent = 'Reading form fields...';
+
+      try {
+        sourceBytes = await file.arrayBuffer();
+        const pdfDoc = await PDFDocument.load(sourceBytes, { ignoreEncryption: true });
+        const form = pdfDoc.getForm();
+        const fields = form.getFields();
+
+        if (!fields.length) {
+          statusText.textContent = 'No interactive AcroForm fields found. Try Annotate PDF or Flatten PDF.';
+          return;
+        }
+
+        fields.forEach((field, idx) => {
+          const name = field.getName() || `Field ${idx + 1}`;
+          const box = document.createElement('div');
+          box.className = 'field-box';
+
+          const label = document.createElement('div');
+          label.className = 'field-label';
+          label.textContent = name;
+          box.appendChild(label);
+
+          if (field instanceof PDFTextField) {
+            const typeTag = document.createElement('div');
+            typeTag.className = 'field-type';
+            typeTag.textContent = 'Text field';
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'field-input';
+            input.value = field.getText() || '';
+            box.append(typeTag, input);
+            fieldControls.push({ kind: 'text', name, control: input });
+          } else if (field instanceof PDFCheckBox) {
+            const checkLabel = document.createElement('label');
+            checkLabel.className = 'field-check';
+            const input = document.createElement('input');
+            input.type = 'checkbox';
+            input.checked = field.isChecked();
+            checkLabel.append(input, document.createTextNode('Checked'));
+            box.append(checkLabel);
+            fieldControls.push({ kind: 'checkbox', name, control: input });
+          } else if (field instanceof PDFDropdown) {
+            const options = field.getOptions() || [];
+            const selected = field.getSelected() || [];
+            const select = document.createElement('select');
+            select.className = 'field-input';
+            options.forEach((opt) => {
+              const optionEl = document.createElement('option');
+              optionEl.value = opt;
+              optionEl.textContent = opt;
+              if (selected.includes(opt)) optionEl.selected = true;
+              select.appendChild(optionEl);
+            });
+            box.appendChild(select);
+            fieldControls.push({ kind: 'dropdown', name, control: select });
+          } else if (field instanceof PDFRadioGroup) {
+            const options = field.getOptions() || [];
+            const selected = field.getSelected() || '';
+            const select = document.createElement('select');
+            select.className = 'field-input';
+            const blank = document.createElement('option');
+            blank.value = '';
+            blank.textContent = '-- Select --';
+            select.appendChild(blank);
+            options.forEach((opt) => {
+              const optionEl = document.createElement('option');
+              optionEl.value = opt;
+              optionEl.textContent = opt;
+              if (selected === opt) optionEl.selected = true;
+              select.appendChild(optionEl);
+            });
+            box.appendChild(select);
+            fieldControls.push({ kind: 'radio', name, control: select });
+          } else {
+            const typeTag = document.createElement('div');
+            typeTag.className = 'field-type';
+            typeTag.textContent = 'Read-only / unsupported field';
+            box.appendChild(typeTag);
+          }
+
+          fieldsWrap.appendChild(box);
+        });
+
+        saveBtn.disabled = false;
+        statusText.textContent = `Found ${fields.length} form field(s).`;
+      } catch {
+        statusText.textContent = 'Could not read this PDF form (it may be encrypted or damaged).';
+      }
+    }
+
+    chooseBtn.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', (e) => { if (e.target !== chooseBtn) fileInput.click(); });
+    fileInput.addEventListener('change', (e) => loadPdf(e.target.files[0]));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      loadPdf(e.dataTransfer.files[0]);
+    });
+
+    saveBtn.addEventListener('click', async () => {
+      if (!sourceBytes) return;
+      saveBtn.disabled = true;
+      resetDownload();
+      statusText.textContent = 'Saving filled PDF...';
+
+      try {
+        const pdfDoc = await PDFDocument.load(sourceBytes, { ignoreEncryption: true });
+        const form = pdfDoc.getForm();
+
+        for (const item of fieldControls) {
+          if (item.kind === 'text') {
+            form.getTextField(item.name).setText(item.control.value);
+          } else if (item.kind === 'checkbox') {
+            const cb = form.getCheckBox(item.name);
+            item.control.checked ? cb.check() : cb.uncheck();
+          } else if (item.kind === 'dropdown') {
+            if (item.control.value) form.getDropdown(item.name).select(item.control.value);
+          } else if (item.kind === 'radio') {
+            if (item.control.value) form.getRadioGroup(item.name).select(item.control.value);
+          }
+        }
+
+        if (flattenAfter.checked) {
+          form.flatten();
+        }
+
+        const outBytes = await pdfDoc.save();
+        const blob = new Blob([outBytes], { type: 'application/pdf' });
+        activeDownloadUrl = URL.createObjectURL(blob);
+        downloadLink.href = activeDownloadUrl;
+        downloadLink.download = sourceName;
+        downloadLink.textContent = `Download PDF (${Math.max(1, Math.round(blob.size / 1024))} KB)`;
+        downloadLink.style.display = 'inline-flex';
+        statusText.textContent = flattenAfter.checked
+          ? 'Form filled and flattened.'
+          : 'Form filled and ready to download.';
+      } catch {
+        statusText.textContent = 'Could not save one or more form fields.';
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
