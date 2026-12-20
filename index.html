@@ -331,6 +331,13 @@
       transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
     }
     .tool-icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    .tool-icon--glyph .icon-glyph {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      user-select: none;
+    }
     .tool-icon--red { background-color: var(--icon-red-bg); color: var(--icon-red-fg); }
     .tool-icon--yellow { background-color: var(--icon-yellow-bg); color: var(--icon-yellow-fg); }
     .tool-icon--navy { background-color: var(--icon-navy-bg); color: var(--icon-navy-fg); }
@@ -502,7 +509,7 @@
         </div>
         <div class="controls-meta">
           <button type="button" class="reset-filters-btn" id="resetFiltersBtn">Reset</button>
-          <span class="tool-count" id="toolCount">Showing 35 of 35 categories</span>
+          <span class="tool-count" id="toolCount">Showing 36 of 36 categories</span>
         </div>
       </div>
 
@@ -602,7 +609,7 @@
           <h3>Edit Metadata</h3>
           <p>View, update, or remove hidden title, author, and keyword tags.</p>
         </a>
-        <a href="extract-pages.html" class="tool-tile" data-category="organize" data-name="extract pages save selected pdf">
+        <a href="extract-pdf-pages.html" class="tool-tile" data-category="organize" data-name="extract pdf pages save selected">
           <div class="tool-tile-top"><div class="tool-icon tool-icon--red" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></div></div>
           <h3>Extract Pages</h3>
           <p>Pick specific pages and save them as a brand new PDF file.</p>
@@ -654,8 +661,6 @@
           <h3>JPG to WebP</h3>
           <p>Convert JPG photos into lean WebP images for the web.</p>
         </a>
-
-        <!-- New Tools -->
         <a href="fill-pdf-form.html" class="tool-tile" data-category="edit" data-name="fill pdf form acroform fields checkbox dropdown">
           <div class="tool-tile-top"><div class="tool-icon tool-icon--green" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h10M7 17h5"/><path d="m16 8 1.5 1.5L20 7"/></svg></div></div>
           <h3>Fill PDF Form</h3>
@@ -681,10 +686,15 @@
           <h3>Merge Images</h3>
           <p>Stack, align, or grid multiple photos into one image locally.</p>
         </a>
-        <a href="pdf-translator.html" class="tool-tile" data-category="convert" data-name="pdf translator translate language multilingual txt">
-          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div></div>
+        <a href="pdf-translator.html" class="tool-tile" data-category="convert" data-name="pdf translator translate language multilingual txt wen 文">
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--navy tool-icon--glyph" aria-hidden="true"><span class="icon-glyph">文</span></div></div>
           <h3>PDF Translator</h3>
           <p>Extract PDF text locally and translate via endpoint or export.</p>
+        </a>
+        <a href="new-pdf.html" class="tool-tile" data-category="organize" data-name="new pdf blank document create a4 letter legal">
+          <div class="tool-tile-top"><div class="tool-icon tool-icon--red" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15h6"/></svg></div></div>
+          <h3>New PDF</h3>
+          <p>Create a fresh blank PDF with custom size, orientation, and pages.</p>
         </a>
       </div>
 
@@ -704,26 +714,29 @@
     <div class="footer-expanded" id="footerExpanded">
       <div class="footer-cols">
         <div>
-          <h4>Popular Tools</h4>
+          <h4>Organize &amp; Create</h4>
           <ul>
             <li><a href="merge-pdf.html">Merge PDF</a></li>
-            <li><a href="compress-pdf.html">Compress PDF</a></li>
-            <li><a href="fill-pdf-form.html">Fill PDF Form</a></li>
-            <li><a href="extract-pages.html">Extract Pages</a></li>
+            <li><a href="split-pdf.html">Split PDF</a></li>
+            <li><a href="extract-pdf-pages.html">Extract Pages</a></li>
+            <li><a href="new-pdf.html">New PDF</a></li>
+            <li><a href="merge-images.html">Merge Images</a></li>
           </ul>
         </div>
         <div>
-          <h4>Convert &amp; Optimize</h4>
+          <h4>Convert, Edit &amp; Optimize</h4>
           <ul>
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="fill-pdf-form.html">Fill PDF Form</a></li>
             <li><a href="image-enhancer.html">Image Enhancer</a></li>
             <li><a href="pdf-summarizer.html">PDF Summarizer</a></li>
-            <li><a href="merge-images.html">Merge Images</a></li>
             <li><a href="pdf-translator.html">PDF Translator</a></li>
           </ul>
         </div>
         <div>
-          <h4>About pdfspa.com</h4>
+          <h4>Security &amp; About</h4>
           <ul>
+            <li><a href="remove-watermark.html">Remove Watermark</a></li>
             <li><a href="privacy-policy.html">Privacy Guarantee</a></li>
             <li><a href="terms-and-conditions.html">Terms and Conditions</a></li>
             <li><a href="contact-us.html">Contact Us</a></li>
