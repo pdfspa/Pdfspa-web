@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Summarizer — pdfspa.com</title>
+  <meta name="description" content="Extract text and generate a local summary from PDF files in your browser. Zero uploads, zero sign-ups, zero paywalls." />
+  <link rel="icon" type="image/png" sizes="64x64" href="pdfspaNEW.png?v=20261219-2" />
+  <link rel="apple-touch-icon" href="pdfspaNEW.png?v=20261219-2" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.min.mjs" type="module"></script>
+  <style>
+    :root {
+      --bg-cream: #FAF9F6;
+      --bg-mint: #E8F1EE;
+      --surface: #FFFFFF;
+      --accent: #2E6F5E;
+      --accent-dark: #1E4E41;
+      --brand-charcoal: #1A1D1B;
+      --brand-red: #C82333;
+      --text-main: #1F2421;
+      --text-muted: #52605A;
+      --border: #D5E2DD;
+      --header-h: 72px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: rgba(250, 249, 246, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 920px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--brand-charcoal);
+      font-weight: 800;
+      font-size: 1.6rem;
+      line-height: 1;
+      letter-spacing: -0.025em;
+    }
+    .brand-mark-frame {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); display: block; }
+    .brand-olive { color: var(--accent); }
+    .brand-tld { color: var(--brand-red); font-size: 1.25rem; }
+    .priv-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--bg-mint);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    main { max-width: 920px; margin: 28px auto; padding: 0 20px; }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+    }
+    h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; text-align: center; }
+    .sub { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 20px; text-align: center; }
+
+    .dropzone {
+      border: 2px dashed #94A3B8;
+      border-radius: 14px;
+      padding: 30px 20px;
+      background: var(--bg-cream);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--bg-mint); }
+
+    .btn {
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 10px 16px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn--secondary {
+      background: var(--bg-mint);
+      color: var(--accent-dark);
+      border: 1.5px solid var(--accent);
+    }
+    .btn--secondary:hover { background: var(--accent); color: #fff; }
+
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+    select {
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+    }
+
+    .stats {
+      margin-top: 18px;
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .stats.active { display: flex; }
+    .stat-pill {
+      background: var(--bg-mint);
+      border: 1px solid var(--border);
+      color: var(--accent-dark);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .output-grid {
+      margin-top: 20px;
+      display: none;
+      gap: 16px;
+    }
+    .output-grid.active { display: grid; }
+    .box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .box h2 { font-size: 1rem; font-weight: 800; color: var(--accent-dark); margin-bottom: 10px; }
+    .summary-list { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem; }
+    .keywords { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .kw {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      color: var(--text-main);
+    }
+    textarea.raw-text {
+      width: 100%;
+      min-height: 180px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      resize: vertical;
+    }
+
+    .status { margin-top: 14px; font-size: 0.92rem; font-weight: 600; color: var(--accent-dark); text-align: center; }
+    .footer-nav { margin-top: 20px; text-align: center; }
+    .back-link { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 720px) {
+      :root { --header-h: 64px; }
+      .brand-logo { font-size: 1.32rem; gap: 9px; }
+      .brand-mark-frame { width: 41px; height: 41px; border-radius: 10px; }
+      .brand-tld { font-size: 1.05rem; }
+      .priv-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="pdfspa.com Home">
+        <span class="brand-mark-frame">
+          <img src="pdfspaNEW.png?v=20261219-2" alt="pdfspa.com Logo" width="46" height="46" />
+        </span>
+        <span>pdf<span class="brand-olive">spa</span><span class="brand-tld">.com</span></span>
+      </a>
+      <span class="priv-pill">100% Local Processing</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>PDF Summarizer</h1>
+      <p class="sub">Extract text locally and build a quick key-point summary in your browser. Zero uploads.</p>
+
+      <div class="dropzone" id="dropzone">
+        <p id="fileLabel" style="font-weight: 700;">Drag &amp; drop a text-based PDF here</p>
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin: 4px 0 12px;">Scanned/image-only PDFs may have little or no selectable text</p>
+        <button type="button" class="btn" id="chooseBtn">Choose PDF</button>
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden />
+      </div>
+
+      <div class="controls">
+        <select id="lengthSelect" aria-label="Summary Length">
+          <option value="5">Short (5 key points)</option>
+          <option value="8" selected>Standard (8 key points)</option>
+          <option value="12">Detailed (12 key points)</option>
+        </select>
+        <button type="button" class="btn" id="summarizeBtn" disabled>Summarize PDF</button>
+        <button type="button" class="btn btn--secondary" id="copyBtn" disabled>Copy Summary</button>
+        <button type="button" class="btn btn--secondary" id="downloadBtn" disabled>Download .TXT</button>
+      </div>
+
+      <div class="stats" id="statsBar">
+        <span class="stat-pill" id="statPages">0 pages</span>
+        <span class="stat-pill" id="statWords">0 words</span>
+        <span class="stat-pill" id="statRead">~0 min read</span>
+      </div>
+
+      <div class="output-grid" id="outputGrid">
+        <section class="box">
+          <h2>Key Takeaways (Local Extractive Summary)</h2>
+          <ul class="summary-list" id="summaryList"></ul>
+          <div class="keywords" id="keywordsWrap"></div>
+        </section>
+
+        <section class="box">
+          <h2>Extracted Document Text</h2>
+          <textarea class="raw-text" id="rawText" readonly aria-label="Extracted PDF text"></textarea>
+        </section>
+      </div>
+
+      <p class="status" id="statusText"></p>
+      <div class="footer-nav">
+        <a href="index.html" class="back-link">&larr; Back to all categories</a>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.min.mjs';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.worker.min.mjs';
+
+    const STOPWORDS = new Set([
+      'the','and','for','are','but','not','you','all','can','her','was','one','our','out','day','get','has','him',
+      'his','how','man','new','now','old','see','two','way','who','boy','did','its','let','put','say','she','too',
+      'use','that','with','have','this','will','your','from','they','been','were','said','each','which','their',
+      'time','if','up','do','so','no','into','than','then','them','these','some','would','like','into','could',
+      'also','more','other','about','many','over','such','only','when','where','after','before','between','through',
+      'using','used','page','pdf','document','file'
+    ]);
+
+    const dropzone = document.getElementById('dropzone');
+    const chooseBtn = document.getElementById('chooseBtn');
+    const fileInput = document.getElementById('fileInput');
+    const fileLabel = document.getElementById('fileLabel');
+    const lengthSelect = document.getElementById('lengthSelect');
+    const summarizeBtn = document.getElementById('summarizeBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const statsBar = document.getElementById('statsBar');
+    const statPages = document.getElementById('statPages');
+    const statWords = document.getElementById('statWords');
+    const statRead = document.getElementById('statRead');
+    const outputGrid = document.getElementById('outputGrid');
+    const summaryList = document.getElementById('summaryList');
+    const keywordsWrap = document.getElementById('keywordsWrap');
+    const rawText = document.getElementById('rawText');
+    const statusText = document.getElementById('statusText');
+
+    let extractedText = '';
+    let pageCount = 0;
+    let baseName = 'pdf-summary';
+    let lastBullets = [];
+
+    function tokenize(text) {
+      return (text.toLowerCase().match(/[a-z0-9]{3,}/g) || []).filter((w) => !STOPWORDS.has(w));
+    }
+
+    function buildSummary(text, targetCount) {
+      const cleaned = text.replace(/\s+/g, ' ').trim();
+      const words = cleaned ? cleaned.split(/\s+/) : [];
+      const freq = new Map();
+      for (const tok of tokenize(cleaned)) {
+        freq.set(tok, (freq.get(tok) || 0) + 1);
+      }
+
+      const topKeywords = Array.from(freq.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8)
+        .map(([w]) => w);
+
+      const sentences = cleaned
+        .split(/(?<=[.!?])\s+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 45 && s.length <= 360);
+
+      const scored = sentences.map((sentence, idx) => {
+        const toks = tokenize(sentence);
+        const score = toks.reduce((acc, t) => acc + (freq.get(t) || 0), 0) / Math.max(1, toks.length);
+        const leadBonus = idx < 3 ? 1.15 : 1;
+        return { sentence, idx, score: score * leadBonus };
+      });
+
+      const selected = scored
+        .sort((a, b) => b.score - a.score)
+        .slice(0, Math.min(targetCount, scored.length))
+        .sort((a, b) => a.idx - b.idx)
+        .map((x) => x.sentence);
+
+      return { bullets: selected, keywords: topKeywords, wordCount: words.length };
+    }
+
+    function renderSummary() {
+      if (!extractedText.trim()) {
+        statusText.textContent = 'No selectable text found in this PDF (it may be a scanned image).';
+        return;
+      }
+
+      const target = Number(lengthSelect.value);
+      const { bullets, keywords, wordCount } = buildSummary(extractedText, target);
+      lastBullets = bullets;
+
+      statPages.textContent = `${pageCount} page${pageCount === 1 ? '' : 's'}`;
+      statWords.textContent = `${wordCount.toLocaleString()} words`;
+      statRead.textContent = `~${Math.max(1, Math.round(wordCount / 220))} min read`;
+      statsBar.classList.add('active');
+
+      summaryList.innerHTML = '';
+      if (bullets.length) {
+        bullets.forEach((b) => {
+          const li = document.createElement('li');
+          li.textContent = b;
+          summaryList.appendChild(li);
+        });
+      } else {
+        const li = document.createElement('li');
+        li.textContent = extractedText.slice(0, 400);
+        summaryList.appendChild(li);
+      }
+
+      keywordsWrap.innerHTML = '';
+      keywords.forEach((kw) => {
+        const span = document.createElement('span');
+        span.className = 'kw';
+        span.textContent = kw;
+        keywordsWrap.appendChild(span);
+      });
+
+      rawText.value = extractedText;
+      outputGrid.classList.add('active');
+      copyBtn.disabled = false;
+      downloadBtn.disabled = false;
+      statusText.textContent = 'Summary generated locally in your browser.';
+    }
+
+    async function loadPdf(file) {
+      if (!file || (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf')) {
+        statusText.textContent = 'Please select a valid PDF file.';
+        return;
+      }
+
+      baseName = file.name.replace(/\.pdf$/i, '') + '-summary';
+      fileLabel.textContent = file.name;
+      statusText.textContent = 'Extracting text locally...';
+      summarizeBtn.disabled = true;
+      copyBtn.disabled = true;
+      downloadBtn.disabled = true;
+
+      try {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+        pageCount = pdf.numPages;
+        const pages = [];
+
+        for (let p = 1; p <= pageCount; p++) {
+          const page = await pdf.getPage(p);
+          const content = await page.getTextContent();
+          const line = content.items.map((item) => item.str).join(' ').replace(/\s+/g, ' ').trim();
+          if (line) pages.push(line);
+        }
+
+        extractedText = pages.join('\n\n');
+        summarizeBtn.disabled = !extractedText.trim();
+        renderSummary();
+      } catch {
+        statusText.textContent = 'Could not read this PDF (it may be encrypted or corrupted).';
+      }
+    }
+
+    chooseBtn.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', (e) => { if (e.target !== chooseBtn) fileInput.click(); });
+    fileInput.addEventListener('change', (e) => loadPdf(e.target.files[0]));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      loadPdf(e.dataTransfer.files[0]);
+    });
+
+    summarizeBtn.addEventListener('click', renderSummary);
+    lengthSelect.addEventListener('change', () => { if (extractedText) renderSummary(); });
+
+    copyBtn.addEventListener('click', async () => {
+      const payload = lastBullets.map((b) => `- ${b}`).join('\n');
+      try {
+        await navigator.clipboard.writeText(payload);
+        statusText.textContent = 'Summary copied to clipboard.';
+      } catch {
+        statusText.textContent = 'Clipboard permission blocked; copy from the text box below.';
+      }
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const content = [
+        `Summary: ${baseName}`,
+        `Pages: ${pageCount}`,
+        '',
+        'Key Takeaways:',
+        ...lastBullets.map((b) => `- ${b}`),
+        '',
+        'Extracted Text:',
+        extractedText
+      ].join('\n');
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${baseName}.txt`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      statusText.textContent = `Downloaded ${baseName}.txt.`;
+    });
+  </script>
+</body>
+</html>
