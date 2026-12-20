@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Enhancer — pdfspa.com</title>
+  <meta name="description" content="Sharpen, brighten, and enhance images locally in your browser. Zero uploads, zero sign-ups, zero paywalls." />
+  <link rel="icon" type="image/png" sizes="64x64" href="pdfspaNEW.png?v=20261219-2" />
+  <link rel="apple-touch-icon" href="pdfspaNEW.png?v=20261219-2" />
+  <style>
+    :root {
+      --bg-cream: #FAF9F6;
+      --bg-mint: #E8F1EE;
+      --surface: #FFFFFF;
+      --accent: #2E6F5E;
+      --accent-dark: #1E4E41;
+      --brand-charcoal: #1A1D1B;
+      --brand-red: #C82333;
+      --text-main: #1F2421;
+      --text-muted: #52605A;
+      --border: #D5E2DD;
+      --header-h: 72px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: rgba(250, 249, 246, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 960px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--brand-charcoal);
+      font-weight: 800;
+      font-size: 1.6rem;
+      line-height: 1;
+      letter-spacing: -0.025em;
+    }
+    .brand-mark-frame {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); display: block; }
+    .brand-olive { color: var(--accent); }
+    .brand-tld { color: var(--brand-red); font-size: 1.25rem; }
+    .priv-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--bg-mint);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    main { max-width: 960px; margin: 28px auto; padding: 0 20px; }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+    }
+    h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; text-align: center; }
+    .sub { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 20px; text-align: center; }
+
+    .dropzone {
+      border: 2px dashed #94A3B8;
+      border-radius: 14px;
+      padding: 30px 20px;
+      background: var(--bg-cream);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--bg-mint); }
+
+    .btn {
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 10px 16px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn--secondary {
+      background: var(--bg-mint);
+      color: var(--accent-dark);
+      border: 1.5px solid var(--accent);
+    }
+    .btn--secondary:hover { background: var(--accent); color: #fff; }
+
+    .workspace { display: none; margin-top: 22px; gap: 20px; }
+    .workspace.active { display: grid; grid-template-columns: 290px 1fr; align-items: start; }
+
+    .panel {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .slider-group { display: flex; flex-direction: column; gap: 4px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    .preset-row, .export-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    select {
+      flex: 1;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+    }
+
+    .preview-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    canvas { max-width: 100%; height: auto; border-radius: 10px; background: #fff; border: 1px solid var(--border); }
+    .meta { margin-top: 8px; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+    .status { margin-top: 14px; font-size: 0.92rem; font-weight: 600; color: var(--accent-dark); text-align: center; }
+    .footer-nav { margin-top: 20px; text-align: center; }
+    .back-link { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 820px) {
+      .workspace.active { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      :root { --header-h: 64px; }
+      .brand-logo { font-size: 1.32rem; gap: 9px; }
+      .brand-mark-frame { width: 41px; height: 41px; border-radius: 10px; }
+      .brand-tld { font-size: 1.05rem; }
+      .priv-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="pdfspa.com Home">
+        <span class="brand-mark-frame">
+          <img src="pdfspaNEW.png?v=20261219-2" alt="pdfspa.com Logo" width="46" height="46" />
+        </span>
+        <span>pdf<span class="brand-olive">spa</span><span class="brand-tld">.com</span></span>
+      </a>
+      <span class="priv-pill">100% Local Processing</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>Image Enhancer</h1>
+      <p class="sub">Adjust brightness, contrast, saturation, and edge sharpness locally in your browser.</p>
+
+      <div class="dropzone" id="dropzone">
+        <p id="fileLabel" style="font-weight: 700;">Drag &amp; drop a JPG, PNG, or WebP image here</p>
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin: 4px 0 12px;">Zero uploads — processed on your device</p>
+        <button type="button" class="btn" id="chooseBtn">Choose Image</button>
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden />
+      </div>
+
+      <div class="workspace" id="workspace">
+        <aside class="panel">
+          <div class="preset-row">
+            <button type="button" class="btn btn--secondary" id="autoBtn">Auto Enhance</button>
+            <button type="button" class="btn btn--secondary" id="resetBtn">Reset</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Brightness</span><span id="brightnessVal">100%</span></div>
+            <input type="range" id="brightness" min="50" max="160" value="100" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Contrast</span><span id="contrastVal">100%</span></div>
+            <input type="range" id="contrast" min="50" max="160" value="100" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Saturation</span><span id="saturationVal">100%</span></div>
+            <input type="range" id="saturation" min="0" max="180" value="100" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Sharpness</span><span id="sharpnessVal">0%</span></div>
+            <input type="range" id="sharpness" min="0" max="100" value="0" />
+          </div>
+
+          <div class="export-row">
+            <select id="formatSelect" aria-label="Export Format">
+              <option value="image/png">PNG (Lossless)</option>
+              <option value="image/jpeg">JPG (92%)</option>
+              <option value="image/webp">WebP (92%)</option>
+            </select>
+            <button type="button" class="btn" id="downloadBtn">Download</button>
+          </div>
+        </aside>
+
+        <div class="preview-box">
+          <canvas id="previewCanvas"></canvas>
+          <p class="meta" id="metaText"></p>
+        </div>
+      </div>
+
+      <p class="status" id="statusText"></p>
+      <div class="footer-nav">
+        <a href="index.html" class="back-link">&larr; Back to all categories</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const dropzone = document.getElementById('dropzone');
+    const chooseBtn = document.getElementById('chooseBtn');
+    const fileInput = document.getElementById('fileInput');
+    const fileLabel = document.getElementById('fileLabel');
+    const workspace = document.getElementById('workspace');
+    const canvas = document.getElementById('previewCanvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const metaText = document.getElementById('metaText');
+    const statusText = document.getElementById('statusText');
+
+    const sliders = {
+      brightness: document.getElementById('brightness'),
+      contrast: document.getElementById('contrast'),
+      saturation: document.getElementById('saturation'),
+      sharpness: document.getElementById('sharpness')
+    };
+    const vals = {
+      brightness: document.getElementById('brightnessVal'),
+      contrast: document.getElementById('contrastVal'),
+      saturation: document.getElementById('saturationVal'),
+      sharpness: document.getElementById('sharpnessVal')
+    };
+
+    const autoBtn = document.getElementById('autoBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const formatSelect = document.getElementById('formatSelect');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    let sourceImg = null;
+    let sourceBaseName = 'enhanced-image';
+    let renderTimer = null;
+
+    function syncLabels() {
+      Object.keys(sliders).forEach((k) => {
+        vals[k].textContent = `${sliders[k].value}%`;
+      });
+    }
+
+    function applySharpen(imageData, amount) {
+      if (amount <= 0) return imageData;
+      const strength = amount / 100;
+      const { width: w, height: h, data: src } = imageData;
+      const out = new Uint8ClampedArray(src.length);
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const idx = (y * w + x) * 4;
+          if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+            out[idx] = src[idx];
+            out[idx + 1] = src[idx + 1];
+            out[idx + 2] = src[idx + 2];
+            out[idx + 3] = src[idx + 3];
+            continue;
+          }
+          for (let c = 0; c < 3; c++) {
+            const center = src[idx + c];
+            const neighbors =
+              src[((y - 1) * w + x) * 4 + c] +
+              src[((y + 1) * w + x) * 4 + c] +
+              src[(y * w + (x - 1)) * 4 + c] +
+              src[(y * w + (x + 1)) * 4 + c];
+            const sharpened = center * (1 + 4 * strength) - neighbors * strength;
+            out[idx + c] = Math.max(0, Math.min(255, sharpened));
+          }
+          out[idx + 3] = src[idx + 3];
+        }
+      }
+      return new ImageData(out, w, h);
+    }
+
+    function renderCanvas() {
+      if (!sourceImg) return;
+      syncLabels();
+
+      const w = sourceImg.naturalWidth;
+      const h = sourceImg.naturalHeight;
+      canvas.width = w;
+      canvas.height = h;
+
+      const b = sliders.brightness.value;
+      const c = sliders.contrast.value;
+      const s = sliders.saturation.value;
+      const sharp = Number(sliders.sharpness.value);
+
+      ctx.save();
+      ctx.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
+      ctx.drawImage(sourceImg, 0, 0, w, h);
+      ctx.restore();
+
+      if (sharp > 0) {
+        const frame = ctx.getImageData(0, 0, w, h);
+        ctx.putImageData(applySharpen(frame, sharp), 0, 0);
+      }
+
+      metaText.textContent = `${w} × ${h} px • Brightness ${b}% • Contrast ${c}% • Saturation ${s}% • Sharpness ${sharp}%`;
+    }
+
+    function scheduleRender() {
+      clearTimeout(renderTimer);
+      renderTimer = setTimeout(renderCanvas, 30);
+    }
+
+    function loadFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        statusText.textContent = 'Please select a valid image file.';
+        return;
+      }
+      sourceBaseName = file.name.replace(/\.[^.]+$/, '') + '-enhanced';
+      fileLabel.textContent = file.name;
+      statusText.textContent = '';
+
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        sourceImg = img;
+        workspace.classList.add('active');
+        renderCanvas();
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        statusText.textContent = 'Could not decode that image.';
+      };
+      img.src = url;
+    }
+
+    chooseBtn.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', (e) => { if (e.target !== chooseBtn) fileInput.click(); });
+    fileInput.addEventListener('change', (e) => loadFile(e.target.files[0]));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      loadFile(e.dataTransfer.files[0]);
+    });
+
+    Object.values(sliders).forEach((el) => el.addEventListener('input', scheduleRender));
+
+    autoBtn.addEventListener('click', () => {
+      sliders.brightness.value = 108;
+      sliders.contrast.value = 114;
+      sliders.saturation.value = 116;
+      sliders.sharpness.value = 28;
+      renderCanvas();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      sliders.brightness.value = 100;
+      sliders.contrast.value = 100;
+      sliders.saturation.value = 100;
+      sliders.sharpness.value = 0;
+      renderCanvas();
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      if (!sourceImg) return;
+      renderCanvas();
+      const mime = formatSelect.value;
+      const ext = mime === 'image/jpeg' ? 'jpg' : mime === 'image/webp' ? 'webp' : 'png';
+      const quality = mime === 'image/png' ? undefined : 0.92;
+
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${sourceBaseName}.${ext}`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        statusText.textContent = `Downloaded ${sourceBaseName}.${ext} (${Math.max(1, Math.round(blob.size / 1024))} KB).`;
+      }, mime, quality);
+    });
+  </script>
+</body>
+</html>
